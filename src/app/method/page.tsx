@@ -13,6 +13,16 @@ const one = (x: number) => (100 * x).toFixed(1);
 const num = (n: number) => n.toLocaleString("en-US");
 const span = (v: { low: number; high: number }) => `${pc(v.low)}% to ${pc(v.high)}%`;
 
+type Score = { value: number; low: number; high: number };
+/** One bar per way of guessing. The first one is the model. */
+const Bars = ({ rows }: { rows: [string, Score][] }) => (
+  <dl className="scores">
+    {rows.map(([k, v], i) => (
+      <div key={k}><dt>{k}</dt><dd><span className={`bar ${i ? "" : "win"}`} aria-hidden><i style={{ transform: `scaleX(${v.value})` }} /></span><b>{one(v.value)}%</b><span className="range">{span(v)}</span></dd></div>
+    ))}
+  </dl>
+);
+
 /** One dot per study. The first `hot` dots mention the topic. */
 function Dots({ total, hot, label }: { total: number; hot: number; label: string }) {
   const cols = 79, rows = Math.ceil(total / cols);
@@ -97,13 +107,14 @@ export default function Method() {
         <div className="prose">
           <p>This one is AI. It learned from {num(results.train_studies)} studies to name a study’s topic, out of eight, from its points alone. I scored it on {num(results.test_studies)} studies it had never seen.</p>
         </div>
-        <dl className="scores">
-          {([["The model, using every point", named.model], ["One area, the best one lit", named.one_area_best], ["One area, picked at random", named.one_area_average], [`Always saying “${results.most_common_topic}”`, named.most_common_topic]] as const).map(([k, v], i) => (
-            <div key={k}><dt>{k}</dt><dd><span className={`bar ${i ? "" : "win"}`} aria-hidden><i style={{ transform: `scaleX(${v.value})` }} /></span><b>{pc(v.value)}%</b><span className="range">{span(v)}</span></dd></div>
-          ))}
-        </dl>
+        <Bars rows={[["The model, using every point", all.model], [`Always saying “${results.most_common_topic}”`, all.most_common_topic]]} />
         <div className="prose">
-          <p>These bars use the {num(results.test_with_named_area)} test studies with a point near a named area, with 95% ranges. The whole pattern beats any one area. It is still wrong more often than right.</p>
+          <p>Both bars use all {num(results.test_studies)} studies, with 95% ranges. “{TOPIC[results.most_common_topic]}” is the most common topic. The model is still wrong more often than right.</p>
+          <h3>Does the whole pattern beat one area?</h3>
+          <p>One area can only guess when a study has a point near it. So these bars use the {num(results.test_with_named_area)} test studies with a point near a named area, and the model’s score shifts a little.</p>
+        </div>
+        <Bars rows={[["The model, using every point", named.model], ["One area, the best one lit", named.one_area_best], ["One area, picked at random", named.one_area_average]]} />
+        <div className="prose">
           <h3>Where it misses</h3>
           <p>It leans on “memory”. It is weakest on {weakest.slice(0, 2).join(", ")} and {weakest[2]}.</p>
         </div>
