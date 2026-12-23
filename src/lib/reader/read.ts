@@ -40,6 +40,7 @@ const WHEN =
 
 const NOT =
   /\b(?:not|n['’]t|cannot|never|no\s+(?:proof|evidence|sign|guarantee)|rather\s+than|myth|isn['’]t|doesn['’]t|don['’]t|can['’]t|didn['’]t|wrong\s+to|mistake|too\s+simple|oversimpl\w+|leap)\b/;
+const MYTH = /\b(?:myth|wrong\s+to|mistake|too\s+simple|oversimpl\w+|leap|fallacy)\b/;
 const MAYBE = /\b(?:may|might|could|possibly|perhaps|one\s+possib\w+|among\s+other|consistent\s+with)\b/;
 
 const STRUCTURE =
@@ -47,6 +48,10 @@ const STRUCTURE =
 const BRAIN = /\b(?:brains?|cortex|cortical|neural|neuro\w*|f?MRI|scans?|scanners?|lobes?|gyrus|sulcus|subcortical)\b/;
 const OTHER_AREA =
   /\b(?:zona incerta|habenula|claustrum|(?:[a-z-]+\s+){0,2}(?:cortex|gyrus|sulcus|lobule|lobes?|nucleus|nuclei|striatum|thalamus|colliculus|cerebell\w+|brainstem|junction))\b/;
+
+// "The amygdala controls fear" gives an area the whole job. "Plays a part in" does not.
+const WHOLE_JOB = /\b(?:responsible\s+for|in\s+charge\s+of|the\s+seat\s+of|(?:is|are)\s+where\s+(?:we|you)|controls?|governs?|generates?|produces?|houses?)\b/;
+const PART_OF = /\b(?:helps?|part|partly|parts?|role|one\s+of|among|contributes?|along\s+with|together\s+with|network|many|several|other)\b/;
 
 /** Words whose plain meaning is a state of mind, even when there are no counts for them. */
 const STATE =
@@ -69,7 +74,7 @@ export function read(raw: string, lex: Lexicon): Reading {
   const text = raw.slice(0, 1200);
   let areas = findAll(text, lex.areas);
   let topics = findAll(text, lex.topics);
-  const out = (verdict: Verdict, rule: string, why: string, weak: Span[] = [], area = areas[0] ?? null, topic = topics[0] ?? null): Reading =>
+  const out = (verdict: Verdict, rule: string, why: string, weak: Span[] = [], area: Hit | null = areas[0] ?? null, topic: Hit | null = topics[0] ?? null): Reading =>
     ({ verdict, rule, why, weak, area, topic });
 
   const nick = text.match(NICKNAME);
@@ -86,6 +91,11 @@ export function read(raw: string, lex: Lexicon): Reading {
     }
   }
 
+  // A named feeling beats a loose word ("emotion") or a thing people were shown ("faces").
+  const rank = new Map(lex.topics.map((t) => [t.id, t.rank ?? 1]));
+  const pick = (ok: (t: Hit) => boolean): Hit | undefined =>
+    topics.filter(ok).sort((a, b) => rank.get(b.id)! - rank.get(a.id)! || a.start - b.start)[0];
+
   const acts = all(ACT, text);
   const hasArea = areas.length > 0;
   const state = topics.length > 0 || STATE.test(text);
@@ -93,6 +103,8 @@ export function read(raw: string, lex: Lexicon): Reading {
   if (!hasArea && !BRAIN.test(text) && !OTHER_AREA.test(text))
     return out("not-this-kind", "no-brain", "It doesn’t name a brain area.");
   if (!hasArea) {
+    if (acts.length && state && findAll(text, [{ id: "broad", words: lex.tooBroad ?? [] }]).length)
+      return out("cant-tell", "too-broad", "The area it names is too big, or too loosely defined, for one count.");
     if (OTHER_AREA.test(text) && acts.length && state)
       return out("cant-tell", "unknown-area", "It names a brain area I have no study counts for.");
     if (state && /scan|MRI|brain/i.test(text) && (INFER.test(text) || acts.length || /\bshow/i.test(text)))
@@ -100,7 +112,9 @@ export function read(raw: string, lex: Lexicon): Reading {
     return out("not-this-kind", "no-area-no-claim", "It doesn’t say that one brain area was active.");
   }
 
-  if (NOT.test(text) && state && (acts.length || nickSpan))
+  // "does not prove", "is a myth": a warning. "They weren't bored: X lit up, so they were scared" is still a leap.
+  const claims = all(INFER, text).some((i) => i.start > areas[0].start && !NOT.test(text.slice(Math.max(0, i.start - 28), i.start + 4)));
+  if (NOT.test(text) && (!claims || MYTH.test(text)) && state && (acts.length || nickSpan))
     return out("fair", "says-not", "It warns against reading a feeling from one area, or says the link was not there.");
 
   const identity = nickSpan && /\b(?:is|are|as|called|,)\s+(?:the|a|our|your)?\s*(?:brain['’]s\s+)?["“]?$/i.test(text.slice(0, nickSpan.start));
@@ -110,7 +124,12 @@ export function read(raw: string, lex: Lexicon): Reading {
     const inf = text.match(INFER);
     if (inf) return out("cant-tell", "no-activity", "It names an area and a feeling, but never says the area was active.");
     const gl = text.match(GLOSS);
-    if (gl) return out("not-this-kind", "background", "It describes what an area is linked to. It doesn’t read anyone’s mind from a scan.");
+    const job = text.match(WHOLE_JOB);
+    if (job && !PART_OF.test(text)) {
+      const t = pick((x) => x.start >= job.index!);
+      if (t && areas[0].end <= job.index!) return out("too-strong", "one-job", "It gives the area one job. Most areas have many.", [{ start: job.index!, end: t.end }], areas[0], t);
+    }
+    if (gl || (PART_OF.test(text) && topics.length)) return out("fair", "background", "It says the area is linked to the feeling or takes part in it. It doesn’t read anyone’s mind from a scan.");
     return out("cant-tell", "no-activity", "It names an area and a feeling, but never says how they are connected.");
   }
 
@@ -125,7 +144,7 @@ export function read(raw: string, lex: Lexicon): Reading {
   // 1. "... lit up, so / which means / proving ... FEELING"
   for (const inf of all(INFER, text)) {
     if (inf.start < Math.min(area.end, act.end)) continue;
-    const t = topics.find((x) => x.start >= inf.start && (!nickSpan || x.start !== nickSpan.start));
+    const t = pick((x) => x.start >= inf.start && (!nickSpan || x.start !== nickSpan.start));
     const stateAfter = STATE.test(text.slice(inf.end));
     if (!t && !stateAfter) continue;
     if (MAYBE.test(text.slice(inf.start))) return out("fair", "hedged", "It offers the feeling as one possibility, not as a fact.", [], area, t ?? null);
@@ -136,7 +155,7 @@ export function read(raw: string, lex: Lexicon): Reading {
   // 2. "They loved it because / : the insula lit up"
   for (const b of all(BACKED_BY, text)) {
     if (b.start > leapFrom) continue;
-    const t = topics.find((x) => x.end <= b.start) ?? (/we\s+know|tell|judging|according|based/i.test(text.slice(b.start, b.end)) ? topics.find((x) => x.end <= leapFrom) : undefined);
+    const t = pick((x) => x.end <= b.start) ?? (/we\s+know|tell|judging|according|based/i.test(text.slice(b.start, b.end)) ? topics.find((x) => x.end <= leapFrom) : undefined);
     if (!t || WHEN.test(text.slice(0, t.start))) continue;
     return out("too-strong", "feeling-because-area", "It uses the area as the proof of the feeling. One area can’t show that.", [{ start: 0, end: b.end }], area, t);
   }
@@ -148,7 +167,9 @@ export function read(raw: string, lex: Lexicon): Reading {
     // "Fear lights up the brain's fear center": the feeling itself was tested.
     const tested = topics.find((x) => x.id === t.id && x !== t);
     if (tested) return out("fair", "tested-feeling", "The feeling or task came first and the area was measured. That is what a scan study can show.", [], area, tested);
-    return out("too-strong", "nickname", "The nickname gives the area one job. Most areas have many.", [nickSpan], area, t);
+    const guessed = area.start === nickSpan.start;
+    const its = lex.areas.find((a) => a.id === area.id)?.name;
+    return out("too-strong", "nickname", `The nickname gives the area one job. Most areas have many.${guessed ? ` It doesn’t say which area it means, so I counted the ${its}, which the nickname is often used for.` : ""}`, [nickSpan], area, t);
   }
 
   if (!topics.length) {
@@ -159,7 +180,7 @@ export function read(raw: string, lex: Lexicon): Reading {
   // 4. "the insula, which is associated with love, lit up when they heard the phone"
   const gloss = all(GLOSS, text).find((g) => topics.some((t) => t.start >= g.start && t.start - g.end < 60));
   if (gloss) {
-    const t = topics.find((x) => x.start >= gloss.start)!;
+    const t = pick((x) => x.start >= gloss.start && x.start - gloss.end < 60)!;
     const tested = topics.find((x) => x.id === t.id && (x.end <= gloss.start || x.start > t.end + 25));
     if (tested) return out("fair", "tested-feeling", "The feeling or task came first and the area was measured. That is what a scan study can show.", [], area, tested);
     return out("too-strong", "hint", "It names one feeling beside the area, so the reader makes the leap. The area does many jobs.", [{ start: gloss.start, end: t.end }], area, t);
