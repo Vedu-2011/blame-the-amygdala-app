@@ -1,0 +1,95 @@
+import { expect, test, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import counts from "../../src/data/counts.json" with { type: "json" };
+
+const area = (id: string) => counts.areas.find((a) => a.id === id)!;
+const watch = (page: Page) => { const bad: string[] = []; page.on("pageerror", (e) => bad.push(String(e))); page.on("console", (m) => m.type() === "error" && bad.push(m.text())); return bad; };
+const noSideways = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+const clean = async (page: Page) => expect((await new AxeBuilder({ page: page as never }).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" ")}`)).toEqual([]);
+
+test("one tap fixes the famous claim, with both halves, and it copies", async ({ page, context, baseURL }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: baseURL });
+  const bad = watch(page), start = Date.now();
+  await page.goto("/");
+  await page.getByRole("button", { name: "Fix this claim" }).click();
+  const honest = page.locator(".honest-text");
+  await expect(honest).toBeVisible();
+  await expect(page.getByRole("button", { name: /copy/i }).first()).toBeEnabled();
+  expect(Date.now() - start).toBeLessThan(10_000);
+  const said = (await honest.innerText()).replace(/\s+/g, " ").trim();
+  const both = (counts.both as Record<string, Record<string, number>>).insula.love, lit = area("insula").lit, all = counts.topics.find((t) => t.id === "love")!.mention;
+  const pct = (x: number) => x.toFixed(1).replace(/\.0$/, "");
+  expect(said).toContain(`${pct((100 * both) / lit)}%`);
+  expect(said).toContain(`${pct((100 * all) / counts.studies)}%`);
+  expect(said).toMatch(/never|don.t mention/i);
+  await page.getByRole("button", { name: /copy/i }).first().click();
+  expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\s+/g, " ")).toContain(said.slice(0, 60));
+  await noSideways(page);
+  expect(bad).toEqual([]);
+});
+
+test("a pasted sentence is fixed and nothing leaves the browser", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const sent: string[] = []; page.on("request", (r) => sent.push(r.url()));
+  await page.getByLabel(/Paste a sentence/).fill("The amygdala lit up, so the voters were afraid of the candidate.");
+  await page.getByRole("button", { name: "Check it" }).click();
+  await expect(page.locator(".results")).toContainText(/too strong/i);
+  await expect(page.locator(".results")).toContainText(area("amygdala").lit.toLocaleString("en-US"));
+  await page.waitForTimeout(500);
+  expect(sent).toEqual([]);
+  expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, ""]);
+  await page.getByLabel(/Paste a sentence/).fill("");
+  await page.getByRole("button", { name: "Check it" }).click();
+  await expect(page.getByText("Paste a sentence first.")).toBeVisible();
+});
+
+test("the fair and the off-topic sentences are left alone", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /A fair one/ }).click();
+  await expect(page.locator(".results")).toContainText(/fair as written/i);
+  await page.getByRole("button", { name: /No area named/ }).click();
+  await expect(page.locator(".results")).toContainText(/can.t tell/i);
+  await page.getByLabel(/Paste a sentence/).fill("The bakery on the corner opens at seven.");
+  await page.getByRole("button", { name: "Check it" }).click();
+  await expect(page.locator(".results")).toContainText(/not this kind/i);
+});
+
+test("guess the study: you, then the model, then the next one", async ({ page }) => {
+  const bad = watch(page);
+  await page.goto("/guess/");
+  const pick = page.getByRole("group", { name: "Pick a topic" }).getByRole("button");
+  await expect(pick.first()).toBeEnabled();
+  await noSideways(page);
+  await pick.first().click();
+  await expect(page.locator(".verdicts")).toContainText("You said");
+  await expect(page.locator(".paper a")).toHaveAttribute("href", /^https:/);
+  await expect(page.locator(".chances li").first()).toContainText("%");
+  await clean(page);
+  await page.getByRole("button", { name: "Next study" }).click();
+  await expect(page.getByRole("heading", { name: "What was this study about?" })).toBeFocused();
+  expect(bad).toEqual([]);
+});
+
+for (const path of ["/", "/guess/", "/method/", "/extension/"])
+  test(`${path} has no axe problems and no sideways scroll`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const bad = watch(page);
+    await page.goto(path, { waitUntil: "networkidle" });
+    await clean(page); await noSideways(page);
+    if (path === "/") {
+      await page.getByRole("button", { name: "Fix this claim" }).click();
+      await page.getByRole("button", { name: /A leap/ }).click();
+      await expect(page.locator(".results")).toContainText(/too strong/i);
+      await clean(page);
+    }
+    expect(bad).toEqual([]);
+  });
+
+test("reduced motion shows the fixed sentence at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Fix this claim" }).click();
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && Number(a.effect?.getTiming().duration) > 50).length)).toBe(0);
+  expect(await page.locator(".honest-text .line").evaluateAll((l) => l.map((e) => getComputedStyle(e).opacity))).toEqual(["1", "1", "1"]);
+});

@@ -15,7 +15,7 @@ type Props = {
 let cloud: Promise<Int8Array> | null = null;
 const loadCloud = () => (cloud ??= fetch("/brain.bin").then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("no cloud")))).then((b) => new Int8Array(b)));
 
-/** The brain is drawn from 12,000 real reported points. Nothing here is modelled by hand. */
+/** The brain is drawn from 24,000 real reported points. Nothing here is modelled by hand. */
 export function Brain({ spots = [], glow = 11, dark = false, label, className }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const live = useRef({ spots, glow, lit: 0 });

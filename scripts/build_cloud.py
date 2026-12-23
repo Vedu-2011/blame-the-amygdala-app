@@ -1,4 +1,4 @@
-"""Makes public/brain.bin: 12,000 reported points picked at random (fixed seed) from the NeuroQuery table.
+"""Makes public/brain.bin: 24,000 reported points picked at random (fixed seed) from the NeuroQuery table.
 Each point is 3 signed bytes: x, y, z in millimeters (MNI space). It is a picture, not a result."""
 import csv, gzip, random, sys, os
 from collections import Counter
@@ -15,5 +15,5 @@ with gzip.open(src, "rt") as f:
 pts = {p for p in pts if busy[(p[0] // 5, p[1] // 5, p[2] // 5)] >= 14}
 pts = sorted(pts); random.Random(2026).shuffle(pts)
 with open("public/brain.bin", "wb") as f:
-    for p in pts[:12000]: f.write(bytes((v + 256) % 256 for v in p))
-print(len(pts), "points in busy blocks; kept 12000")
+    for p in pts[:24000]: f.write(bytes((v + 256) % 256 for v in p))
+print(len(pts), "points in busy blocks; kept 24000")

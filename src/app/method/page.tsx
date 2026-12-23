@@ -7,7 +7,7 @@ import readerResults from "@/data/reader-results.json";
 
 export const metadata: Metadata = { title: "Method", description: "Why one brain area can’t name a feeling, how the counts, the sentence rules and the model work, and where they fail." };
 
-const test = readerResults as unknown as Omit<typeof readerResults, "sealed"> & { sealed: null | { right: number; total: number; baseline: number } };
+const test = readerResults as unknown as Omit<typeof readerResults, "sealed"> & { sealed: null | { right: number; total: number; baseline: number; low: number; high: number; strong: number; caught: number; wrong_flags: number; baseline_wrong_flags: number; without_home_quote: { right: number; total: number; baseline: number } } };
 const pc = (x: number) => Math.round(100 * x);
 const one = (x: number) => (100 * x).toFixed(1);
 const num = (n: number) => n.toLocaleString("en-US");
@@ -79,10 +79,15 @@ export default function Method() {
           </dl>
           <p>The rules run on your device. What you paste is never sent or saved.</p>
           <h3>Does it work?</h3>
-          <p>I tested it on real sentences from public web pages. On the {test.open.total} I built it with, it gets {test.open.right} right. That isn’t a fair score, because I fixed the rules by looking at them. The first version got {test.open.first_try}.</p>
+          <p>I tested it on real sentences from public web pages.</p>
           {test.sealed
-            ? <p><strong>On {test.sealed.total} sentences kept sealed until the rules were finished, it got {test.sealed.right} right.</strong> A simple check, which flags any sentence naming both an area and a feeling, got {test.sealed.baseline}.</p>
+            ? <>
+              <p><strong>On {test.sealed.total} sentences kept sealed until the rules were finished, it got {test.sealed.right} right.</strong> A simple check, which flags any sentence naming both an area and a feeling, got {test.sealed.baseline}.</p>
+              <p>It caught {test.sealed.caught} of the {test.sealed.strong} sentences that were too strong, and wrongly flagged {test.sealed.wrong_flags} others. The simple check wrongly flagged {test.sealed.baseline_wrong_flags}.</p>
+              <p>{test.sealed.total} sentences is a small test: the 95% range is {pc(test.sealed.low)}% to {pc(test.sealed.high)}%. One of them was the iPhone claim on the home page, which I had already seen. Without it the scores are {test.sealed.without_home_quote.right} and {test.sealed.without_home_quote.baseline} of {test.sealed.without_home_quote.total}.</p>
+            </>
             : <p>Another 40 are sealed for one final score. It hasn’t been run yet.</p>}
+          <p>On the {test.open.total} I built it with, it gets {test.open.right}. That isn’t a fair score, because I fixed the rules by looking at them. The first version got {test.open.first_try}.</p>
           <p>An AI labelled the sentences as too strong, fair or neither, and a second AI session agreed on {test.labels.same} of {test.labels.sentences}. No expert has checked those labels.</p>
         </div>
       </section>

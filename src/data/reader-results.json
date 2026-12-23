@@ -1,6 +1,29 @@
 {
   "about": "Filled by npm run data from score_reader.mjs and label_agreement.json. first_try was measured on Dec 23 before any rule was changed for these sentences.",
-  "open": { "right": 39, "total": 40, "first_try": 21, "baseline": 23 },
-  "sealed": null,
-  "labels": { "same": 76, "sentences": 80 }
+  "open": {
+    "right": 39,
+    "total": 40,
+    "first_try": 21,
+    "baseline": 23
+  },
+  "sealed": {
+    "right": 29,
+    "total": 40,
+    "baseline": 17,
+    "low": 0.5716474916687543,
+    "high": 0.8389214656685691,
+    "strong": 13,
+    "caught": 8,
+    "wrong_flags": 3,
+    "baseline_wrong_flags": 19,
+    "without_home_quote": {
+      "right": 28,
+      "total": 39,
+      "baseline": 16
+    }
+  },
+  "labels": {
+    "same": 76,
+    "sentences": 80
+  }
 }
