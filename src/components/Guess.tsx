@@ -1,11 +1,12 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { counts } from "@/lib/counts";
 import { guessTopic, TOPIC, type Model, type P3 } from "@/lib/model";
 import { Brain } from "./Brain";
 
 type Study = { id: string | number; title: string; link: string; topic: string; points: P3[] };
-type Pack = { labels: string[]; studies: Study[] };
+type Pack = { labels: string[]; right: number; studies: Study[] };
 
 /** Named areas with a reported point within 8 mm, most specific ones only. */
 const JOINED = new Set(["insula", "acc", "striatum"]);
@@ -57,11 +58,13 @@ export function Guess() {
           <>
             <h1 ref={answer} tabIndex={-1}>{TOPIC[study.topic]}</h1>
             <p className="verdicts">
-              You said {TOPIC[mine].toLowerCase()}, {mine === study.topic ? "right" : "not this time"}. The model said {TOPIC[model.topic].toLowerCase()}, {model.topic === study.topic ? "right" : "wrong"}.
+              You said {TOPIC[mine].toLowerCase()}. {mine === model.topic ? `So did the model. ${mine === study.topic ? "Both right." : "Both wrong."}`
+                : `The model said ${TOPIC[model.topic].toLowerCase()}. ${mine === study.topic ? "You were right." : model.topic === study.topic ? "The model was right." : "Both wrong."}`}
             </p>
             <p className="paper"><a href={study.link}>{study.title}</a></p>
+            <p className="small">Of the eight topics, {TOPIC[study.topic].toLowerCase()} is the only one its title or abstract mentions.</p>
             <ol className="chances" aria-label="How sure the model was">
-              {model.ranked.slice(0, 4).map((r) => (
+              {model.ranked.filter((r, i) => i < 3 || r.topic === study.topic).slice(0, 4).map((r) => (
                 <li key={r.topic} className={r.topic === study.topic ? "is-true" : ""}>
                   <span>{TOPIC[r.topic]}</span><i aria-hidden><b style={{ transform: `scaleX(${r.chance})` }} /></i><span>{Math.round(r.chance * 100)}%</span>
                 </li>
@@ -72,6 +75,7 @@ export function Guess() {
               <button type="button" className="btn" onClick={next}>Next study</button>
               <p className="small">You {tally.you}, model {tally.model}, out of {tally.seen}. Nothing is saved.</p>
             </div>
+            <p className="small">The model has never seen these studies. It gets {data!.pack.right} of the {data!.pack.studies.length} here right. <Link href="/method/#model">See how it does</Link>.</p>
           </>
         )}
       </div>

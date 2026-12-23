@@ -6,7 +6,8 @@ export const TOPIC: Record<string, string> = {
 };
 
 /** The trained topic model, run on this device. It sees only where the points are. Same arithmetic as lib/model.mjs in the data repo. */
-export function guessTopic(m: Model, points: P3[]): { topic: string; ranked: { topic: string; chance: number }[] } {
+export function guessTopic(m: Model, points: P3[]): { topic: string; ranked: { topic: string; chance: number }[] } | null {
+  if (!points?.length || !points.every((p) => p.length === 3 && p.every(Number.isFinite))) return null;
   const d2 = 2 * m.blur * m.blur;
   const x = m.grid.map(([a, b, c]) => {
     let sum = 0;

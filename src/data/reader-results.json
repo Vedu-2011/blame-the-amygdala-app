@@ -1,0 +1,6 @@
+{
+  "about": "Filled by npm run data from score_reader.mjs and label_agreement.json. first_try was measured on Dec 23 before any rule was changed for these sentences.",
+  "open": { "right": 39, "total": 40, "first_try": 21, "baseline": 23 },
+  "sealed": null,
+  "labels": { "same": 76, "sentences": 80 }
+}

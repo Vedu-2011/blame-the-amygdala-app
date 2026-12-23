@@ -62,13 +62,12 @@ export function halves(areaId: string, topicId: string): Halves | null {
   const p = (100 * both) / a.lit, all = (100 * t.mention) / counts.studies;
   const mention = show(p);
   const never = p >= 10 ? String(100 - Number(mention)) : (100 - Number(mention)).toFixed(1);
-  // Studies near the area against all the other studies: a plain two-share z test, 95%.
-  const n2 = counts.studies - a.lit, b2 = t.mention - both;
-  const pool = t.mention / counts.studies;
-  const z = (both / a.lit - b2 / n2) / Math.sqrt(pool * (1 - pool) * (1 / a.lit + 1 / n2) || 1);
+  // The data repo's rule: say "more" or "less" only when the whole 95% range (Wilson) is on that side of the usual share.
+  const n = a.lit, k = both / n, z = 1.96, d = 1 + (z * z) / n, mid = k + (z * z) / (2 * n), half = z * Math.sqrt((k * (1 - k)) / n + (z * z) / (4 * n * n));
+  const low = (mid - half) / d, high = (mid + half) / d, usual = t.mention / counts.studies;
   // Same cut-off as the data repo: too few studies to compare.
   const few = a.lit < 100 || t.mention < 100 || both < 10;
-  const compare = few ? "few" : z > 1.96 ? "more" : z < -1.96 ? "less" : "same";
+  const compare = few ? "few" : low > usual ? "more" : high < usual ? "less" : "same";
   const i = counts.topics.indexOf(t);
   const nevers = counts.distances.map((d) => 100 - (100 * counts.bothBy[areaId][d][i]) / a.litBy[d]).sort((x, y) => x - y);
   const digits = p >= 10 ? 0 : 1;

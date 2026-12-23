@@ -124,3 +124,20 @@ section.game { position: relative; background: var(--night); color: var(--light)
 .ext-how { background: var(--night); color: var(--light); display: grid; gap: 32px; } .ext-how a { color: #ffd640; }
 .steps { margin: 0; padding-left: 1.3em; display: grid; gap: 14px; font: 500 clamp(19px, 1.7vw, 25px)/1.4 var(--read); max-width: 40ch; } .steps::marker, .steps li::marker { font: 800 1em var(--head); color: #ffd640; }
 code { font: 600 .92em ui-monospace, monospace; }
+
+/* Method */
+.method-top { min-height: 78svh; display: grid; align-content: center; }
+.method { display: grid; gap: clamp(28px, 4vw, 56px); } .method h2 { max-width: 17em; } .method h3 { font-size: clamp(24px, 2.2vw, 34px); margin-top: 16px; }
+.method.plain { background: var(--paper); } .method.dark { background: var(--night); color: var(--light); } .method.dark a:not(.btn) { color: #ffd640; }
+.prose { display: grid; gap: 18px; max-width: 62ch; }
+.dots { width: 100%; max-width: 1180px; height: auto; } .dots path { stroke-width: 7; stroke-linecap: round; fill: none; } .dots .cold { stroke: #6b3440; } .dots .hot { stroke: #ffd640; }
+@media (max-width: 760px) { .dots path { stroke-width: 8.4; } }
+.answers { display: grid; gap: 4px 0; } .answers dt { font: 800 21px/1.3 var(--head); margin-top: 10px; }
+.scores { display: grid; gap: 16px; max-width: 980px; font: 500 17px/1.3 var(--head); }
+.scores > div { display: grid; grid-template-columns: minmax(0, 17em) minmax(0, 1fr); gap: 6px 20px; align-items: center; }
+.scores dd { display: grid; grid-template-columns: minmax(60px, 1fr) 3em 7.5em; gap: 12px; align-items: center; } .scores b { text-align: right; } .scores .range { color: var(--field); font-variant-numeric: tabular-nums; }
+.dark .bar { background: var(--night-2); } .dark .bar i { background: var(--field); } .dark .bar.win i { background: #ffd640; }
+@media (max-width: 700px) { .scores > div { grid-template-columns: minmax(0, 1fr); } }
+.limits, .sources { margin: 0; padding-left: 1.1em; display: grid; gap: 14px; max-width: 62ch; }
+details { max-width: 62ch; } summary { font: 700 19px/1.3 var(--head); cursor: pointer; padding: 12px 0; } details p { padding-top: 8px; }
+.nav a[aria-current="page"]:not(.name) { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .3em; }

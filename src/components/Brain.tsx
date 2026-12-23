@@ -50,7 +50,7 @@ export function Brain({ spots = [], glow = 11, dark = false, label, className }:
         return [w / 2 - u * s, h * 0.49 - (c * ct - v * st) * s, v * ct + c * st] as const;
       };
       const { spots: sp, glow: g, lit } = live.current, hot: (readonly [number, number, number])[] = [];
-      const step = w < 480 ? 2 : 1;
+      const step = w < 480 ? 6 : 3; // x, y, z per dot
       for (let i = 0; i < pts.length; i += step) {
         const x = pts[i], y = pts[i + 1], z = pts[i + 2], p = put(x, y, z);
         let near = false;

@@ -14,7 +14,7 @@ export const EVERYDAY: Record<string, string[]> = {
   addiction: ["addict", "addicting", "craved", "craves", "hooked", "hooked on"],
   empathy: ["empathetically", "empathise", "sympathy"],
   trust: ["trusted", "trusts"],
-  rejection: ["left out", "excluded", "heartbreak"],
+  rejection: ["left out", "felt excluded", "feeling excluded", "being excluded", "socially excluded", "heartbreak"],
   lying: ["lie", "lies", "lied", "lying", "liar"],
   memory: ["remembers", "nostalgia", "nostalgic", "memorizing", "memorising"],
   attention: ["focused", "paying attention", "distracted"],

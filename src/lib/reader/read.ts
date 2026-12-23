@@ -26,7 +26,7 @@ const ACT =
   /\b(?:lit|lights?|lighting|lighted)(?:\s+\w+){0,2}?\s+up\b|\b(?:light|lit)\s+(?=the\b)|\b(?:hyper|over|re)?-?(?:activ(?:e|ity|ities|ation|ations|ated|ates|ate|ating)|engag(?:e|es|ed|ing)|recruit(?:s|ed)?|fir(?:es|ed|ing)(?:\s+up)?|respon(?:d|ds|ded|se|ses|ding)|react(?:s|ed|ion|ions)?|spik(?:e|es|ed)|surg(?:e|es|ed)|ignit(?:es|ed)|switch(?:es|ed) on|turn(?:s|ed) on|kick(?:s|ed) in|blood flow|trigger(?:s|ed)?|stimulat(?:es|ed)|flar(?:es|ed)|glow(?:s|ed)?|buzz(?:es|ed|ing)?)\b/;
 
 const INFER =
-  /\b(?:which|that|this|it)\s+(?:means?|meant|proves?|proved|shows?|showed|suggests?|suggested|reveals?|revealed|indicates?|indicated|explains?|tells?\s+us)\b|\b(?:mean(?:s|t|ing)|prov(?:es|ed|ing|en)|proof|show(?:s|ed|ing)?\s+(?:that\s+)?(?=they|people|he|she|we|you|consumers|users|participants|subjects|volunteers|the\s)|suggest(?:s|ed|ing)?|reveal(?:s|ed|ing)?|indicat(?:es|ed|ing|ion)|evidence\s+(?:that|of|for)|signal(?:l?ed|l?ing)|signals\s+(?!that|which|to|from|are|in|and)|reflect(?:s|ed|ing)?|interpreted\s+as|taken\s+as|signif(?:y|ies|ying)|betray(?:s|ed|ing)?|demonstrat(?:es|ed|ing)|confirm(?:s|ed|ing)?|a\s+(?:sure\s+)?(?:sign|marker|signature|hallmark|measure)\s+(?:of|that)|therefore|thus|hence|consequently|in\s+short|in\s+other\s+words|instead|tells?\s+us|is\s+why|that['’]s\s+why)\b|(?:,|;)?\s*\bso\b(?!\s+(?:much|many|far|called|that\s+the\s+scanner))(?=[\s,])/;
+  /\b(?:which|that|this|it)\s+(?:means?|meant|proves?|proved|shows?|showed|suggests?|suggested|reveals?|revealed|indicates?|indicated|explains?|tells?\s+us)\b|\b(?:mean(?:s|t|ing)|prov(?:es|ed|ing|en)|proof|show(?:s|ed|ing)?\s+(?:that\s+)?(?=they|people|he|she|we|you|consumers|users|participants|subjects|volunteers|the\s)|suggest(?:s|ed|ing)?|reveal(?:s|ed|ing)?|indicat(?:es|ed|ing|ion)|evidence\s+(?:that|of|for)|signal(?:l?ed|l?ing)|signals\s+(?!that|which|to|from|are|in|and)|reflect(?:s|ed|ing)?|interpreted\s+as|taken\s+as|signif(?:y|ies|ying)|betray(?:s|ed|ing)?|demonstrat(?:es|ed|ing)|confirm(?:s|ed|ing)?|a\s+(?:sure\s+)?(?:sign|marker|signature|hallmark|measure)\s+(?:of|that)|(?:conclud|inferr?|deduc)(?:es?|s|ed)?\s+that|therefore|thus|hence|consequently|in\s+short|in\s+other\s+words|instead|tells?\s+us|is\s+why|that['’]s\s+why)\b|(?:,|;)?\s*\bso\b(?!\s+(?:much|many|far|called|that\s+the\s+scanner))(?=[\s,])/;
 
 // "They loved X because the insula lit up": the feeling comes first, the scan is offered as the proof.
 const BACKED_BY =
@@ -50,14 +50,19 @@ const OTHER_AREA =
   /\b(?:zona incerta|habenula|claustrum|(?:[a-z-]+\s+){0,2}(?:cortex|gyrus|sulcus|lobule|lobes?|nucleus|nuclei|striatum|thalamus|colliculus|cerebell\w+|brainstem|junction))\b/;
 
 // "The amygdala controls fear" gives an area the whole job. "Plays a part in" does not.
-const WHOLE_JOB = /\b(?:responsible\s+for|in\s+charge\s+of|the\s+seat\s+of|(?:is|are)\s+where\s+(?:we|you)|controls?|governs?|generates?|produces?|houses?)\b/;
+const WHOLE_JOB = /\b(?:responsible\s+for|in\s+charge\s+of|the\s+seat\s+of|(?:is|are)\s+where\s+(?:we|you)|(?:is|are)\s+where\s+(?=(?:\w+\s+){1,3}(?:lives?|resides?|happens?|(?:is|are)\s+(?:stored|made)|comes?\s+from)\b)|controls?|governs?|generates?|produces?|houses?)\b/;
 // "Fear memories are stored in the amygdala."
-const KEPT_IN = /\b(?:stored|encoded|housed|lives?|resides?|contained|found|made)\s+(?:in|by)\b/;
+const KEPT_IN = /\b(?:stored|encoded|housed|lives?|resides?|contained|found|made)\s+(?:in|by)\b|\b(?:generated|controlled|governed|produced|created)\s+by\b/;
+// "The seat of empathy: the anterior insula."
+const SEAT = /\bthe\s+(?:seat|home)\s+of\s+/;
 // "The hippocampus is the brain's storyteller."
 const PET_NAME = /\b(?:is|are|as|called|dubbed|nicknamed|or|,)\s+["“]?(?:the|your|our)\s+brain['’]s\s+(?!(?:largest|biggest|smallest|main|most|outer|inner|own|left|right|two|surface|response|ability|activity)\b)["“‘]?[a-z-]+(?:\s+[a-z-]+)?/;
 // "amygdala (anxiety)"
 const TAG = /^\s*\(\s*$/;
 const PART_OF = /\b(?:helps?|part|partly|parts?|role|one\s+of|among|contributes?|along\s+with|together\s+with|network|many|several|other)\b/;
+
+/** The job is shared. Narrower than PART_OF, because "the lateral part of the amygdala" is only a place. */
+const SHARED = /\b(?:partly|partially|in\s+part|helps?|one\s+of|among|along\s+with|together\s+with|networks?|several|other)\b/;
 
 /** Words whose plain meaning is a state of mind, even when there are no counts for them. */
 const STATE =
@@ -144,14 +149,24 @@ export function read(raw: string, lex: Lexicon): Reading {
     return out("too-strong", "tag", "It labels the area with one feeling. The area does many jobs.", [{ start: tag.start, end: tag.end }], a, tag);
   }
   const job = text.match(WHOLE_JOB);
+  // "Fear does not live in the amygdala": the "not" must sit just before the job.
+  const denied = (m: RegExpMatchArray) => NOT.test(text.slice(Math.max(0, m.index! - 24), m.index! + m[0].length));
+  if (job && denied(job)) return out("fair", "says-not", "It says the area does not have that job to itself.");
   if (job && areas[0].end <= job.index! && !PART_OF.test(text.slice(areas[0].end))) {
     const t = pick((x) => x.start >= job.index! && x.start - job.index! < 90);
     if (t) return out("too-strong", "one-job", "It gives the area one job. Most areas have many.", [{ start: job.index!, end: t.end }], areas[0], t);
   }
   const kept = text.match(KEPT_IN);
-  if (kept) {
+  if (kept && denied(kept) && topics.length) return out("fair", "says-not", "It says the area does not have that job to itself.");
+  if (kept && !SHARED.test(text) && !(acts.length && acts[0].start < kept.index!)) {
     const t = pick((x) => x.end <= kept.index! && kept.index! - x.end < 30), a = areas.find((x) => x.start > kept.index!);
     if (t && a) return out("too-strong", "one-job", "It gives the area one job. Most areas have many.", [{ start: t.start, end: kept.index! + kept[0].length }], a, t);
+  }
+
+  const seat = text.match(SEAT);
+  if (seat && !denied(seat) && !SHARED.test(text)) {
+    const t = pick((x) => x.start >= seat.index! && x.start - seat.index! - seat[0].length < 20);
+    if (t) return out("too-strong", "one-job", "It gives the area one job. Most areas have many.", [{ start: seat.index!, end: t.end }], areas[0], t);
   }
 
   if (!acts.length) {
@@ -171,6 +186,14 @@ export function read(raw: string, lex: Lexicon): Reading {
   const act = acts.find((a) => Math.abs(a.start - area.end) < 80) ?? acts[0] ?? area;
   const leapFrom = Math.min(area.start, act.start);
   const seen = Math.max(area.end, Math.min(act.end, area.end + 80));
+
+  // 0. "When your amygdala lights up, you are feeling afraid": the area is the condition, the feeling is the conclusion.
+  const comma = text.indexOf(",");
+  if (/^\W*(?:when(?:ever)?|if)\b/i.test(text) && comma >= Math.max(area.end, act.end)) {
+    const t = pick((x) => x.start > comma), rest = text.slice(comma + 1);
+    if (!topics.some((x) => x.end <= comma) && /^\s*(?:then\s+)?(?:you|we|they|he|she|people|someone|the\s+person)(?:['’]re|['’]s)?\b/i.test(rest) && (t || STATE.test(rest)) && !MAYBE.test(rest) && !NOT.test(rest))
+      return out("too-strong", "area-so-feeling", "It starts from the area and concludes the feeling. One area can’t show that.", [{ start: comma, end: text.length }], area, t ?? null);
+  }
 
   // 1. "... lit up, so / which means / proving ... FEELING"
   for (const inf of all(INFER, text)) {
