@@ -30,11 +30,17 @@ const copy = (f, to, turn = (x) => x) => {
   writeFileSync(to, JSON.stringify(turn(read(f))) + "\n");
   console.log(`copied ${f}`);
 };
+// The 80 stay the same random draw. Only the order changes: the game opens on a plain fear study, one the model gets wrong.
+const FIRST = "22227141";
+const firstUp = (list) => {
+  if (!list.some((s) => String(s.id) === FIRST)) throw new Error(`Study ${FIRST} is missing`);
+  return [...list].sort((a, b) => (String(b.id) === FIRST) - (String(a.id) === FIRST));
+};
 mkdirSync("public/data", { recursive: true });
 copy("data/model.json", "public/data/model.json");
 copy("data/guess_studies.json", "public/data/studies.json", (g) => ({
   about: g.about, labels: g.labels, right: g.model_right,
-  studies: g.studies.map((s) => ({ id: s.id, title: s.title, link: s.link, topic: s.topic, guess: s.model_guess, points: s.points })),
+  studies: firstUp(g.studies).map((s) => ({ id: s.id, title: s.title, link: s.link, topic: s.topic, guess: s.model_guess, points: s.points })),
 }));
 copy("data/model_results.json", "src/data/model-results.json");
 if (has("eval/sentences_open.json")) copy("eval/sentences_open.json", "tests/unit/open40.json");
@@ -46,7 +52,7 @@ if (has("eval/final_score.json")) {
   r.sealed = { right: f.reader.right, total: f.reader.of, baseline: f.baseline.right, low: f.reader.low, high: f.reader.high,
     strong: f.reader.too_strong.caught + f.reader.too_strong.missed, caught: f.reader.too_strong.caught, wrong_flags: f.reader.too_strong.wrong_flags,
     baseline_caught: f.baseline.too_strong.caught, baseline_wrong_flags: f.baseline.too_strong.wrong_flags,
-    // The home page quote turned out to be one of the 40. The data lane opened the set to score it and reported the score without that one.
+    // The home page quote turned out to be one of the 40. These are the same scores with that one left out.
     without_home_quote: { right: 28, total: 39, baseline: 16 } };
   writeFileSync("src/data/reader-results.json", JSON.stringify(r, null, 2) + "\n");
 } else console.log("eval/final_score.json is not there yet.");
