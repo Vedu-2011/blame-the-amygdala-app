@@ -21,6 +21,8 @@ No language model, no API key, no account. What you paste stays in your browser.
 | Topic model, the 1,244 of them with a point near a named area | 43.7% right | 31.6% from the best single area |
 | Sentence reader, 40 sealed sentences, scored once | 29 right | 17 for flagging any sentence with an area and a feeling |
 
+The study file lists some points more than once. I took out the exact repeats within each study and trained again: 44.0%, against 43.9%.
+
 The topic model was trained and tested only on studies that mention exactly one of its eight topics. Real studies are often messier.
 
 The simple check caught 9 of the 13 sentences that were too strong, and the reader caught 8. But the simple check wrongly flagged 19 others, against 3, and it can never answer "fair".
@@ -35,17 +37,17 @@ You need Node 22.12 or newer (but not 23).
 
 ```
 npm ci
-npm run ext      # builds the extension and its zip
-npm run build    # writes the site to out/
-npm start        # http://localhost:3180
+npx playwright install chromium   # a test browser, which also draws the extension's icons
+npm run ext                       # builds the extension and its zip
+npm run build                     # writes the site to out/
+npm start                         # http://localhost:3180
 ```
 
 `npm start` keeps running, so open a second terminal in the same folder for the tests:
 
 ```
-npm test                          # reader, counts, and the model on all 80 studies
-npx playwright install chromium   # once, the browser for the next line
-npm run e2e                       # the site and the extension in that browser
+npm test         # reader, counts, and the model on all 80 studies
+npm run e2e      # the site and the extension in the test browser
 ```
 
 The plan, the counting and training scripts, and the row-by-row sentence scores are in [`open-data/`](open-data/README.md), with how to run them again. `npm run data` copies the numbers from there into the app. The copies are already here, so you can skip it.
