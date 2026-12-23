@@ -28,7 +28,7 @@ Insula and love rests on 28 studies, and its range includes the share for all st
 ## 2. The trained model
 It gets a study's points and nothing else, and names one of eight topics. Trained on 4,428 studies. Scored on 1,459 studies it had never seen. The settings were fixed before that score, and running `run.sh` again repeats the same score.
 
-**Added after the results (`checks/no_repeats.py`):** the released file lists 51,060 points more than once for the same study. Without those repeats, a newly trained model scores 44.0% on the same studies (642 right, against 641). The table below is the first score.
+**Added after the results (`checks/no_repeats.py`):** 51,060 rows in the released file repeat a point already listed for the same study. Without them, a newly trained model scores 44.0% on the same studies (642 right, against 641). The table below is the first score.
 
 | | All 1,459 test studies | The 1,244 with a point near a named area |
 |---|---|---|

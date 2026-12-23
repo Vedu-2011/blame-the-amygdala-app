@@ -46,7 +46,7 @@ Insula and love rests on {at('insula','love')['both']} studies, and its range in
 ## 2. The trained model
 It gets a study's points and nothing else, and names one of eight topics. Trained on {r['train_studies']:,} studies. Scored on {r['test_studies']:,} studies it had never seen. The settings were fixed before that score, and running `run.sh` again repeats the same score.
 
-**Added after the results (`checks/no_repeats.py`):** the released file lists {rep['repeated_rows']:,} points more than once for the same study. Without those repeats, a newly trained model scores {P(rep['without_repeats']['value'])} on the same studies ({rep['without_repeats']['right']} right, against {rep['as_released']['right']}). The table below is the first score.
+**Added after the results (`checks/no_repeats.py`):** {rep['repeated_rows']:,} rows in the released file repeat a point already listed for the same study. Without them, a newly trained model scores {P(rep['without_repeats']['value'])} on the same studies ({rep['without_repeats']['right']} right, against {rep['as_released']['right']}). The table below is the first score.
 
 | | All {r['test_studies']:,} test studies | The {r['test_with_named_area']:,} with a point near a named area |
 |---|---|---|
