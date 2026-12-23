@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 // The browser presses the real toolbar button (Extensions.triggerAction), so this is the shipped build with its shipped permissions.
-// Playwright's Chromium 151 build never starts extension workers on this Mac; a newer Playwright build does. Set CHROMIUM_PATH to one.
+// Chromium 151 (Playwright 1.62) often misses the toolbar press; the build that comes with 1.66.1 doesn't. CHROMIUM_PATH tries another one.
 const browser = process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : { channel: "chromium" };
 test("marks the leaps, leaves the fair ones, sends nothing, clears", async ({ viewport }) => {
   const dir = resolve("dist/extension");
