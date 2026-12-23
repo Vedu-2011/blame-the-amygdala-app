@@ -1,1 +1,35 @@
-export default function P() { return <section><h1>Soon</h1></section>; }
+import type { Metadata } from "next";
+import { RunHere } from "@/components/RunHere";
+export const metadata: Metadata = { title: "Chrome extension", description: "Click it on any article. Brain claims that go too far are marked, with the honest sentence beside each." };
+
+export default function Extension() {
+  return (
+    <>
+      <section className="ext-top">
+        <h1>Fix the article you’re reading</h1>
+        <RunHere />
+      </section>
+      <section className="ext-page">
+        <article className="sample">
+          <p className="small">A made-up article I wrote for testing. The study in it isn’t real.</p>
+          <h2>What your brain does in the checkout line</h2>
+          <p>Twenty shoppers were scanned while they looked at photos of sale signs. The nucleus accumbens lit up, proving that they were addicted to discounts.</p>
+          <p>Next they saw pictures of long lines. When shoppers felt anxious about the wait, their amygdala became more active.</p>
+          <p>Then came the store’s logo. The insula, which is associated with disgust, flared up at the sight of it.</p>
+          <p>The hippocampus is a small curved structure deep in the temporal lobe. It got its name from the Greek word for seahorse.</p>
+          <p>The sound of a cash register set off the brain’s fear center.</p>
+        </article>
+      </section>
+      <section className="ext-how">
+        <h2>Add it to Chrome</h2>
+        <ol className="steps">
+          <li><a href="/blame-the-amygdala-extension.zip" download>Download the extension</a> and unzip it.</li>
+          <li>Open <code>chrome://extensions</code> and turn on Developer mode.</li>
+          <li>Press Load unpacked and pick the unzipped folder.</li>
+          <li>Open an article and click the struck-out A in the toolbar.</li>
+        </ol>
+        <p className="why">It reads a page only when you click it, and only on your device. It asks for no access to your history or your other tabs, and it sends nothing anywhere. Click again to clear the marks.</p>
+      </section>
+    </>
+  );
+}

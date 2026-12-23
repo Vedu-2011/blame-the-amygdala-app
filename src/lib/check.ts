@@ -33,7 +33,7 @@ export function check(text: string): Checked[] {
   for (let i = 0; i < list.length; i++) {
     const s = list[i], next = list[i + 1];
     let reading = read(s.text, lexicon), body = s.text;
-    if (next && CARRIES_ON.test(next.text) && reading.verdict !== "not-this-kind" && reading.verdict !== "too-strong") {
+    if (next && CARRIES_ON.test(next.text) && (reading.verdict !== "not-this-kind" || reading.rule === "only-activity") && reading.verdict !== "too-strong") {
       const joined = text.slice(s.start, next.start + next.text.length);
       const r = read(joined, lexicon);
       if (r.verdict === "too-strong") { reading = r; body = joined; i++; }

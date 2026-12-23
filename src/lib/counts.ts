@@ -25,7 +25,7 @@ export const lexicon: Lexicon = {
       name: t.label,
       rank: t.id === "emotion" ? 1 : FEELINGS.has(t.id) ? 2 : 0,
       // "anxious" on its own belongs to "anxiety"; fear words belong to the wider list.
-      words: [...(t.id === "fear_anxiety" ? t.words.filter((w) => !/^(anxi|worr)/.test(w)) : t.words), ...(EVERYDAY[t.id] ?? [])],
+      words: [...(t.id === "fear_anxiety" ? t.words.filter((w) => !/^(anxi|worr)/.test(w)) : t.id === "vision" ? t.words.filter((w) => w !== "seeing") : t.words), ...(EVERYDAY[t.id] ?? [])],
     })),
 };
 
@@ -41,6 +41,17 @@ export type Halves = {
   /** Lowest and highest share that never mention it, over the four distances. */
   range: [string, string];
 };
+
+/** The topic that stands out most near an area: raised at all, then furthest above its usual share. */
+export function standout(areaId: string): string | null {
+  const a = area(areaId);
+  if (!a) return null;
+  const best = counts.topics
+    .filter((t) => !HIDE.has(t.id) && t.mention >= 100 && (counts.both[areaId]?.[t.id] ?? 0) >= 10)
+    .map((t) => ({ id: t.id, gap: counts.both[areaId][t.id] / a.lit - t.mention / counts.studies }))
+    .sort((x, y) => y.gap - x.gap)[0];
+  return best && best.gap > 0 ? best.id : null;
+}
 
 const show = (x: number) => (x >= 10 ? String(Math.round(x)) : x.toFixed(1));
 

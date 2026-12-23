@@ -1,0 +1,39 @@
+import { chromium, expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+
+// The browser presses the real toolbar button (Extensions.triggerAction), so this is the shipped build with its shipped permissions.
+// Playwright's Chromium 151 build never starts extension workers on this Mac; a newer Playwright build does. Set CHROMIUM_PATH to one.
+const browser = process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : { channel: "chromium" };
+test("marks the leaps, leaves the fair ones, sends nothing, clears", async ({ viewport }) => {
+  const dir = resolve("dist/extension");
+  const m = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
+  expect(m.permissions).toEqual(["activeTab", "scripting"]);
+  expect(m.host_permissions).toBeUndefined();
+  const ctx = await chromium.launchPersistentContext("", { ...browser, headless: true, viewport, args: [`--disable-extensions-except=${dir}`, `--load-extension=${dir}`, "--enable-unsafe-extension-debugging", "--mute-audio"] });
+  const sw = ctx.serviceWorkers()[0] ?? (await ctx.waitForEvent("serviceworker"));
+  const id = new URL(sw.url()).host;
+  const page = await ctx.newPage();
+  await page.goto("http://localhost:3180/extension/", { waitUntil: "networkidle" });
+  const before = await page.locator(".sample").innerHTML();
+  const asked: string[] = [];
+  page.on("request", (r) => asked.push(r.url()));
+  const cdp = await ctx.browser()!.newBrowserCDPSession();
+  const { targetInfos } = await cdp.send("Target.getTargets", { filter: [{ type: "tab" }] });
+  const tab = targetInfos.find((t) => t.url.includes("/extension"))!;
+  const click = () => cdp.send("Extensions.triggerAction" as any, { id, targetId: tab.targetId } as any);
+  await click();
+  await expect(page.locator(".bar span")).toHaveText("3 brain claims go too far here");
+  await expect(page.locator(".note")).toHaveCount(3);
+  for (const n of await page.locator(".note").all()) { await expect(n).toContainText("% mention"); await expect(n).toContainText("never mention it."); }
+  expect(await page.locator(".sample").innerHTML()).toBe(before);
+  expect(asked).toEqual([]);
+  const boxes = (await Promise.all((await page.locator(".note").all()).map((n) => n.boundingBox()))).map((b) => b!);
+  for (let i = 1; i < boxes.length; i++) expect(boxes[i].y).toBeGreaterThanOrEqual(boxes[i - 1].y + boxes[i - 1].height);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await page.locator(".note").first().scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `test-results/ext-${viewport!.width}.png` });
+  await click();
+  await expect(page.locator(".bar")).toHaveCount(0);
+  await ctx.close();
+});

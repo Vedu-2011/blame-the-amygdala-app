@@ -29,7 +29,7 @@ export function Result({ c }: { c: Checked }) {
       {fix && (
         <p className="honest-text">{fix.kept} {fix.odds} <strong>{fix.rest}</strong></p>
       )}
-      <p className="why">{r.why}{TIP[r.rule] ? ` ${TIP[r.rule]}` : ""}</p>
+      <p className="why">{r.why}{TIP[r.rule] ? ` ${TIP[r.rule]}` : ""}{fix?.swapped ? ` I have no counts for the feeling it names, so this shows the topic that stands out most in studies of the ${fix.halves.area.label}.` : ""}</p>
       {h && <p className="why">For scale: {lower(bothHalves(h).odds)} {bothHalves(h).rest}</p>}
       {fix && (
         <>

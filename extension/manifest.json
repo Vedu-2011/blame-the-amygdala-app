@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Blame the Amygdala",
+  "version": "1.0.0",
+  "description": "Marks sentences that read a feeling off one brain area, and shows the honest sentence beside each. Nothing leaves your device.",
+  "permissions": ["activeTab", "scripting"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Check the brain claims on this page", "default_icon": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" } },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}

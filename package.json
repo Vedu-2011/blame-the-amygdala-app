@@ -11,6 +11,7 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "data": "node scripts/sync-data.mjs",
+    "reader": "node scripts/build-reader.mjs",
     "ext": "node scripts/build-extension.mjs"
   },
   "dependencies": {

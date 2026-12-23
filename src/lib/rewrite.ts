@@ -1,7 +1,9 @@
-import { halves, type Halves } from "./counts";
+import { halves, standout, type Halves } from "./counts";
 import type { Reading } from "./reader/types";
 
-export type Fix = { kept: string; odds: string; rest: string; full: string; halves: Halves };
+export type Fix = { kept: string; odds: string; rest: string; full: string; halves: Halves;
+  /** True when the sentence's own feeling has no counts and the area's most raised topic is shown instead. */
+  swapped: boolean };
 
 const the = (label: string) => (/^(Broca|Wernicke)/.test(label) ? label : `the ${label}`);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -33,12 +35,14 @@ function keep(text: string, r: Reading, label: string): string {
 }
 
 export function fix(text: string, r: Reading): Fix | null {
-  if (r.verdict !== "too-strong" || !r.area || !r.topic) return null;
-  const h = halves(r.area.id, r.topic.id);
+  if (r.verdict !== "too-strong" || !r.area ) return null;
+  const own = r.topic && halves(r.area.id, r.topic.id), other = own ? null : standout(r.area.id);
+  const h = own || (other ? halves(r.area.id, other) : null);
   if (!h) return null;
   // No scan in the sentence means no scan in the rewrite.
-  const jobOnly = r.rule === "one-job" || (r.rule === "nickname" && !/\b(?:lit|light|activ|fir(?:e|ing)|respon|react|spik|scan|MRI|engag|surg|trigger|flar|glow|buzz|stimul|switch|turn|kick)/i.test(text));
+  const jobOnly = ["one-job", "pet-name", "tag"].includes(r.rule) || (r.rule === "nickname" && !/\b(?:lit|light|activ|fir(?:e|ing)|respon|react|spik|scan|MRI|engag|surg|trigger|flar|glow|buzz|stimul|switch|turn|kick)/i.test(text));
   const kept = jobOnly ? `${cap(the(h.area.label))} turns up in studies of many different things.` : keep(text, r, h.area.label);
   const { odds, rest } = bothHalves(h);
-  return { kept, odds, rest, full: `${kept} ${odds} ${rest}`, halves: h };
+  const swapped = !own;
+  return { kept, odds, rest, full: `${kept} ${odds} ${rest}`, halves: h, swapped };
 }

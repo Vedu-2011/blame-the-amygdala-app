@@ -25,6 +25,9 @@ export const EVERYDAY: Record<string, string[]> = {
   faces: ["face", "faces"],
   language: ["talking", "speaking"],
   movement: ["moving", "tapped"],
+  smell: ["smelled", "smelling", "smelt"],
+  hearing: ["heard", "listened"],
+  food: ["ate", "hungrier", "snack", "snacks"],
 };
 /** States of mind come before things people were shown, when a sentence has both. */
 export const FEELINGS = new Set(["fear_anxiety", "anxiety", "anger", "disgust", "sadness", "happiness", "love", "sexual", "emotion", "stress",

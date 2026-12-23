@@ -96,3 +96,31 @@ footer { background: var(--ink); color: var(--light); padding: 40px var(--pad); 
   .hero { min-height: max(100svh, 640px); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Guess the study */
+section.game { position: relative; background: var(--night); color: var(--light); min-height: 100svh; padding: 96px var(--pad) 48px; display: grid; align-items: center; overflow: clip; }
+.game-brain { position: absolute; right: 0; top: 60px; width: 58vw; height: calc(100% - 80px); }
+.game-words { position: relative; display: grid; gap: 20px; max-width: min(560px, 100%); justify-items: start; }
+.game h1 { font-size: clamp(42px, 6vw, 108px); line-height: .92; letter-spacing: -.05em; }
+.game .small { color: var(--field); } .game a { color: #ffd640; }
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: min(440px, 100%); }
+.picks button { border: 0; border-radius: 9px; background: var(--night-2); color: var(--light); font: 700 18px/1.2 var(--head); text-align: left; padding: 17px 18px 13px; min-height: 48px; cursor: pointer; transition: transform .14s var(--out), background-color .14s, color .14s; }
+.picks button:active { transform: scale(.97); } .picks button:disabled { opacity: .5; cursor: default; }
+@media (hover: hover) { .picks button:not(:disabled):hover { background: var(--field); color: var(--ink); } }
+.game :focus-visible { outline-color: #ffd640; }
+.verdicts { font: 600 clamp(19px, 1.6vw, 24px)/1.35 var(--head); }
+.paper { font: 500 italic 19px/1.45 var(--read); }
+.chances { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; width: min(440px, 100%); font: 600 16px/1.2 var(--head); }
+.chances li { display: grid; grid-template-columns: 7.2em 1fr 3em; gap: 10px; align-items: center; } .chances span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.chances i { height: 14px; border-radius: 3px; background: var(--night-2); overflow: hidden; } .chances b { display: block; height: 100%; background: var(--field); transform-origin: 0 50%; }
+.chances .is-true { color: #ffd640; } .chances .is-true b { background: #ffd640; }
+@media (max-width: 760px) { section.game { align-items: start; padding-top: 78px; } .game-brain { position: relative; top: 0; width: 100%; height: 36svh; } .game .btn { min-height: 48px; } }
+
+/* Extension */
+.ext-top { min-height: 78svh; display: grid; align-content: center; justify-items: start; gap: clamp(24px, 4vh, 48px); }
+.ext-top h1, .method-top h1 { font-size: clamp(48px, 9.4vw, 176px); line-height: .9; letter-spacing: -.055em; max-width: 8em; }
+.ext-page { background: var(--paper); }
+.sample { max-width: 640px; display: grid; gap: 20px; font-size: 20px; } .sample h2 { font-size: clamp(30px, 3.4vw, 48px); }
+.ext-how { background: var(--night); color: var(--light); display: grid; gap: 32px; } .ext-how a { color: #ffd640; }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 14px; font: 500 clamp(19px, 1.7vw, 25px)/1.4 var(--read); max-width: 40ch; } .steps::marker, .steps li::marker { font: 800 1em var(--head); color: #ffd640; }
+code { font: 600 .92em ui-monospace, monospace; }
