@@ -1,0 +1,112 @@
+{
+ "amygdala": {
+  "studies": 13459,
+  "lit": 1580,
+  "mention_fear": 371,
+  "never": 1209,
+  "emotion": 674,
+  "never_but_emotion": 416,
+  "fear_or_emotion": 787,
+  "all_fear": 1183,
+  "all_fear_or_emotion": 3080,
+  "never_share_by_mm": {
+   "6": 0.7531,
+   "8": 0.7652,
+   "10": 0.7929,
+   "12": 0.8148
+  }
+ },
+ "insula": {
+  "love_all": 109,
+  "lit_6mm": 1693,
+  "lit_8mm": 2916,
+  "lit_10mm": 4409,
+  "lit_12mm": 5722,
+  "love_8mm": 28
+ },
+ "topic_model": {
+  "held_out": 3373,
+  "one_topic": 1459,
+  "all": {
+   "right": 641,
+   "of": 1459,
+   "best_single_answer": "memory",
+   "single_right": 288
+  },
+  "without": {
+   "fear": {
+    "right": 622,
+    "of": 1343,
+    "best_single_answer": "memory",
+    "single_right": 288
+   },
+   "pain": {
+    "right": 630,
+    "of": 1386,
+    "best_single_answer": "memory",
+    "single_right": 288
+   },
+   "reward": {
+    "right": 607,
+    "of": 1334,
+    "best_single_answer": "memory",
+    "single_right": 288
+   },
+   "memory": {
+    "right": 448,
+    "of": 1171,
+    "best_single_answer": "language",
+    "single_right": 258
+   },
+   "language": {
+    "right": 498,
+    "of": 1201,
+    "best_single_answer": "memory",
+    "single_right": 288
+   },
+   "movement": {
+    "right": 513,
+    "of": 1241,
+    "best_single_answer": "memory",
+    "single_right": 288
+   },
+   "vision": {
+    "right": 545,
+    "of": 1217,
+    "best_single_answer": "memory",
+    "single_right": 288
+   },
+   "social": {
+    "right": 624,
+    "of": 1320,
+    "best_single_answer": "memory",
+    "single_right": 288
+   }
+  },
+  "said_memory": 542,
+  "train": 4428,
+  "named_area": {
+   "of": 1244,
+   "model": 544,
+   "best_single_area": 393
+  }
+ },
+ "sentences": {
+  "all": {
+   "of": 40,
+   "reader": 29,
+   "rule": 17
+  },
+  "fair": {
+   "of": 14,
+   "reader": 12,
+   "rule": 0
+  },
+  "not_fair": {
+   "of": 26,
+   "reader": 17,
+   "rule": 17
+  },
+  "rule_ever_said_fair": false
+ }
+}

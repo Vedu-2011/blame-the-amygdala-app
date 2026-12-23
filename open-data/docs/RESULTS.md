@@ -6,6 +6,8 @@ Written by `scripts/results.py` from the result files. The rules were fixed in [
 
 **The other half, which has to be shown with it:** those words are 2.67 times as common in amygdala studies as in all studies (23.5% against 8.8%). The link is real. But these counts don't support reading a feeling from a lit-up amygdala.
 
+**Fear or emotion (added after the results, `checks/soft_spots.py`):** of the 1,209 amygdala studies that never mention fear, threat or anxiety, 416 do mention an emotion word. Count either one and it is 787 of 1,580 (49.8%), against 22.9% of all studies (3,080).
+
 Going the other way, the amygdala was lit in 31.4% of the 1,183 studies that mention those words, against 11.7% of all studies.
 
 | Claim | Studies with the area lit | Also mention it | Share | Share of all studies | Times as common | Times as common at 6, 10, 12 mm |
@@ -19,7 +21,7 @@ Going the other way, the amygdala was lit in 31.4% of the 1,183 studies that men
 | Broca's area: language | 1,743 | 719 | 41.3% (39.0% to 43.6%) | 19.9% | 2.07 | 2.29, 1.86, 1.71 |
 | Fusiform gyrus: faces | 915 | 160 | 17.5% (15.2% to 20.1%) | 9.7% | 1.80 | 1.75, 1.73, 1.72 |
 
-Insula and love rests on 28 studies, and its range includes the share for all studies, so at 8 mm we can't say love is more common there. At 10 mm it is 48 of 4,409, just above the usual share. At any distance about 99% of these studies never mention love.
+Insula and love rests on 28 studies, and its range includes the share for all studies, so at 8 mm we can't say love is more common there. At 10 mm it is 48 of 4,409, just above the usual share. At any distance about 99% of these studies never mention love. The insula is lit in 21.7% of all studies at 8 mm and 32.8% at 10 mm.
 
 "Mention" means the words appear in the study's title or abstract. It does not mean the study is about that topic.
 
@@ -48,7 +50,7 @@ The model beats the most common topic by 24.2 points (21.3 to 27.1), the best si
 | vision | 96 | 242 | 39.7% |
 | social | 17 | 139 | 12.2% |
 
-The average over the eight topics is 36.5%. The model is weak on fear, pain and social, and leans towards memory. In the training studies, "fear" is the best single guess for a lit amygdala, and it is right for only 20.6% of them.
+The average over the eight topics is 36.5%. The model is weak on fear, pain and social, and leans towards memory: it gave that answer for 542 of the 1,459. Leave out the 288 memory studies and it gets 448 of 1,171 (38.3%), against 22.0% for always saying "language" (added after the results, `checks/soft_spots.py`). In the training studies, "fear" is the best single guess for a lit amygdala, and it is right for only 20.6% of them.
 
 The browser version gives the same answer as the Python one on all 3,373 held-out studies (`node eval/check_browser_model.mjs`). In the 80 studies of the guessing game, drawn at random from held-out studies with 3 to 60 points, the model gets 37 right.
 
@@ -63,6 +65,8 @@ Sentences were taken in hash order, at most the first three from a page. I skipp
 Too strong sentences: caught 8, missed 5, and 3 wrong flags (simple rule: 9, 4 and 19). "Can't tell": 1. Counting only "too strong" against the rest, which is a fairer match, the reader gets 32 of 40 and the simple rule 17: a difference of 37.5 points (20.0 to 55.0). This last comparison was added after a review and before the sealed score. With 40 sentences the range is wide.
 
 One of the 40, the well-known "love your iPhone" line, was not new to the reader: the app's builder had picked it independently as the home-page example and a test. I found this before scoring. On the other 39, the reader gets 28 right and the simple rule 16.
+
+By label: on the 14 fair sentences the reader gets 12 and the simple rule 0. On the other 26, the ones the rule could get right, they tie: 17 each.
 
 ## 4. Checked by a second session
 A separate AI session recounted everything from the raw files with its own code (`checks/recount/`). All 8,280 count cells matched. So did the model's score, the baselines, the ranges and the score for each topic. It also retrained on the training studies alone and got the same answers. It is an AI check, not an expert's. It did not check the area centers against the atlas, the settings search, or the sentence labels.

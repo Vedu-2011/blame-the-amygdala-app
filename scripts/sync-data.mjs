@@ -1,9 +1,8 @@
 // Copies the finished numbers out of the data repo into the shapes the app reads. Never edit src/data by hand.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { join } from "node:path";
 
-const from = process.env.AMYGDALA_DATA ?? join(homedir(), "Hackathons/_data/amygdala");
+const from = process.env.AMYGDALA_DATA ?? "open-data";
 const read = (f) => JSON.parse(readFileSync(join(from, f), "utf8"));
 const c = read("data/counts.json");
 const main = String(c.main_distance);
@@ -21,7 +20,6 @@ writeFileSync("src/data/counts.json", JSON.stringify({
   tooBroad: c.too_broad,
 }) + "\n");
 console.log(`counts: ${c.areas.length} areas, ${c.topics.length} topics, ${c.studies} studies, ${main} mm`);
-if (!existsSync(join(from, "docs/CONTRACT.md"))) console.log("CONTRACT.md is not there yet.");
 
 // The model, the 80 held-out studies and the test results arrive later than the counts.
 const has = (f) => existsSync(join(from, f));

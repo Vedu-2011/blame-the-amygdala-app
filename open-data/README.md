@@ -4,11 +4,13 @@ Everything behind the numbers in Blame the Amygdala, so you can read it and run 
 
 ## What to open first
 
-- `docs/PREREG.md`: the plan I set before counting. Sections 0 to 8 are the plan. Section 9 was added later and says so.
-- `docs/RESULTS.md`: every result, with its limits.
+- `docs/PREREG.md`: the plan, written before the counting. Sections 0 to 8 are the plan. Section 9 was added later and says so.
+- `docs/RESULTS.md`: the results, with their limits. A few numbers were added after the first results, and each one says so or comes from `checks/soft_spots.py`.
 - `data/counts.csv`: one row for each area, topic and distance.
 - `eval/final_score.json`: the 40 sealed sentences, row by row. Under `rows`: the label, what my reader said, and what the simple rule said.
 - `eval/open_score.json`: the same for the 40 sentences the reader was built with. That isn't a fair test.
+
+In the plan and the results, "I" is Claude Code, the AI tool that wrote them.
 
 ## Run it again
 
@@ -18,7 +20,7 @@ You need Python 3.12 and Node. From the top folder of this repo:
 bash open-data/run.sh
 ```
 
-It installs the Python packages in `open-data/.venv`, counts, trains the model, checks that the browser model gives the same answers, and writes `docs/RESULTS.md`. Then `git diff --stat open-data` shows what changed. On my kind of computer (a Mac with an Apple chip) nothing does. On another kind, the last digits of the model may differ.
+It installs the Python packages in `open-data/.venv`, counts, trains the model, checks that the browser model gives the same answers, runs the extra counts, and writes `docs/RESULTS.md`. Then `git diff --stat open-data` shows what changed. On my kind of computer (a Mac with an Apple chip) nothing does. On another kind, the last digits of the model may differ.
 
 To score the 40 open sentences:
 
@@ -40,7 +42,7 @@ cd open-data
 ## What you can't check from here
 
 - **That the plan came first.** The dates are in the history of a private repo. There, sections 0 to 8 were committed on Dec 23, 2026 at 7:10 AM Pacific, before the counts, and haven't changed since. This public repo can't prove that, so you have my word for it.
-- **The sealed score.** The texts of those 40 sentences aren't here, so you can read each row but not score it again. The reader that was scored is an earlier version. Its rules for reading a sentence are the same today. Only the code that writes the fairer sentence changed, so its fingerprint (`reader_sha256`) is different now.
+- **The sealed score.** The texts of those 40 sentences aren't in this folder, so you can read each row but not score it again. One of them, the iPhone line, is on the home page. The reader that was scored is an earlier version, commit `21f2052` in the public repo (the plan calls it `05049d9`, its name in the private one). Run `npm run reader` there and you get the fingerprint in `final_score.json`. Since then the rules for reading a sentence haven't changed, only the code that writes the fairer sentence.
 - **The labels.** An AI session wrote them, and a second one agreed on 76 of 80. No person has checked them.
 
 The plan wasn't blind either. A rough trial earlier that day had already shown which way the answer went. The plan says this too.
@@ -55,8 +57,10 @@ The plan wasn't blind either. A rough trial earlier that day had already shown w
 | Left out | Why | Where to get it |
 |---|---|---|
 | The 40 sealed sentences | They are other people's words | The pages I searched are in `eval/pages.txt` |
+| The key and the locked file for those 40 | They would open the sentences | Not shared. `eval/seal.mjs` shows how the 80 were split, but it needs these files to run |
+| Five scratch scripts from the second count | Nothing here needs them | Not shared |
 | The web pages | They belong to their publishers | Same list |
-| The AAL3 brain atlas | It has its own license | [GIN, the lab that makes it](https://www.gin.cnrs.fr/en/tools/aal/) |
+| The AAL3 brain atlas | It has its own license (GNU GPL) | [GIN, the lab that makes it](https://www.gin.cnrs.fr/en/tools/aal/) |
 | The CIT168 brain atlas | It has its own license (CC BY 4.0) | [OSF](https://osf.io/jkzwp/) |
 
 You don't need the atlases to run anything above. The area centers I took from them are in `config/areas.json`. `scripts/build_areas.py` downloads both and works the centers out again: `cd open-data && .venv/bin/python scripts/build_areas.py`.

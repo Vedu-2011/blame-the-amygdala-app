@@ -5,4 +5,5 @@ cd "$(dirname "$0")"
 .venv/bin/python scripts/counts.py
 .venv/bin/python -W ignore scripts/model.py final
 node eval/check_browser_model.mjs
+.venv/bin/python checks/soft_spots.py > /dev/null
 .venv/bin/python scripts/results.py

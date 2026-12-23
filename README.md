@@ -40,7 +40,7 @@ npm test         # reader, counts, and the model on all 80 studies
 npm run e2e      # needs a build, and Playwright's Chromium
 ```
 
-The plan, the counting and training scripts, and the row-by-row sentence scores are in [`open-data/`](open-data/README.md), with how to run them again. `AMYGDALA_DATA=open-data npm run data` copies the numbers from there into the app. The copies are already here, so you can skip it.
+The plan, the counting and training scripts, and the row-by-row sentence scores are in [`open-data/`](open-data/README.md), with how to run them again. `npm run data` copies the numbers from there into the app. The copies are already here, so you can skip it.
 
 ## Sources
 

@@ -11,7 +11,7 @@ def at(a,t,mm=8):
 P=lambda v:f'{100*v:.1f}%'
 def row(name,a,t):
     v=at(a,t);return f"| {name} | {v['lit']:,} | {v['both']:,} | {P(v['share'])} ({P(v['lo'])} to {P(v['hi'])}) | {P(v['base'])} | {v['x']:.2f} | {', '.join(f"{at(a,t,m)['x']:.2f}" for m in (6,10,12))} |"
-am=at('amygdala','fear_anxiety');none=[1-at('amygdala','fear_anxiety',m)['share'] for m in c['distances']];j=T.index('fear_anxiety')
+am=at('amygdala','fear_anxiety');none=[1-at('amygdala','fear_anxiety',m)['share'] for m in c['distances']];j=T.index('fear_anxiety');ss=J('data/soft_spots.json');sa,sm,sn,si=ss['amygdala'],ss['topic_model']['without']['memory'],ss['sentences'],ss['insula']
 M=lambda d:f"{P(d['value'])} ({P(d['low'])} to {P(d['high'])})"
 Q=lambda d:f"{100*d['value']:.1f} points ({100*d['low']:.1f} to {100*d['high']:.1f})"
 a,n=r['all_test'],r['named_area_test'];ag=r['area_guesses']['amygdala']
@@ -22,6 +22,8 @@ Written by `scripts/results.py` from the result files. The rules were fixed in [
 **Of {am['lit']:,} brain-scan studies that reported a point within 8 mm of the center of the amygdala, {P(1-am['share'])} never mention fear, threat or anxiety in the title or abstract.** Only {am['both']} do. At 6, 10 and 12 mm the answer stays between {P(min(none))} and {P(max(none))}.
 
 **The other half, which has to be shown with it:** those words are {am['x']:.2f} times as common in amygdala studies as in all studies ({P(am['share'])} against {P(am['base'])}). The link is real. But these counts don't support reading a feeling from a lit-up amygdala.
+
+**Fear or emotion (added after the results, `checks/soft_spots.py`):** of the {sa['never']:,} amygdala studies that never mention fear, threat or anxiety, {sa['never_but_emotion']} do mention an emotion word. Count either one and it is {sa['fear_or_emotion']} of {sa['lit']:,} ({P(sa['fear_or_emotion']/sa['lit'])}), against {P(sa['all_fear_or_emotion']/N)} of all studies ({sa['all_fear_or_emotion']:,}).
 
 Going the other way, the amygdala was lit in {P(am['both']/am['all'])} of the {am['all']:,} studies that mention those words, against {P(am['lit']/N)} of all studies.
 
@@ -36,7 +38,7 @@ Going the other way, the amygdala was lit in {P(am['both']/am['all'])} of the {a
 {row("Broca's area: language",'broca','language')}
 {row('Fusiform gyrus: faces','fusiform','faces')}
 
-Insula and love rests on {at('insula','love')['both']} studies, and its range includes the share for all studies, so at 8 mm we can't say love is more common there. At 10 mm it is {at('insula','love',10)['both']} of {at('insula','love',10)['lit']:,}, just above the usual share. At any distance about 99% of these studies never mention love.
+Insula and love rests on {at('insula','love')['both']} studies, and its range includes the share for all studies, so at 8 mm we can't say love is more common there. At 10 mm it is {at('insula','love',10)['both']} of {at('insula','love',10)['lit']:,}, just above the usual share. At any distance about 99% of these studies never mention love. The insula is lit in {P(si['lit_8mm']/N)} of all studies at 8 mm and {P(si['lit_10mm']/N)} at 10 mm.
 
 "Mention" means the words appear in the study's title or abstract. It does not mean the study is about that topic.
 
@@ -58,7 +60,7 @@ The model beats the most common topic by {Q(a['model_minus_most_common'])}, the 
 |---|---|---|---|
 """+'\n'.join(f"| {k} | {v['right']} | {v['studies']} | {P(v['share'])} |" for k,v in r['recall_by_topic'].items())+f"""
 
-The average over the eight topics is {P(r['average_recall'])}. The model is weak on fear, pain and social, and leans towards memory. In the training studies, "fear" is the best single guess for a lit amygdala, and it is right for only {P(ag['agree'])} of them.
+The average over the eight topics is {P(r['average_recall'])}. The model is weak on fear, pain and social, and leans towards memory: it gave that answer for {ss['topic_model']['said_memory']} of the {r['test_studies']:,}. Leave out the {r['recall_by_topic']['memory']['studies']} memory studies and it gets {sm['right']} of {sm['of']:,} ({P(sm['right']/sm['of'])}), against {P(sm['single_right']/sm['of'])} for always saying "{sm['best_single_answer']}" (added after the results, `checks/soft_spots.py`). In the training studies, "fear" is the best single guess for a lit amygdala, and it is right for only {P(ag['agree'])} of them.
 
 The browser version gives the same answer as the Python one on all 3,373 held-out studies (`node eval/check_browser_model.mjs`). In the 80 studies of the guessing game, drawn at random from held-out studies with 3 to 60 points, the model gets {g['model_right']} right.
 
@@ -77,6 +79,8 @@ if f.exists():
 Too strong sentences: caught {q['too_strong']['caught']}, missed {q['too_strong']['missed']}, and {q['too_strong']['wrong_flags']} wrong flags (simple rule: {b['too_strong']['caught']}, {b['too_strong']['missed']} and {b['too_strong']['wrong_flags']}). "Can't tell": {q['cant_tell']}. Counting only "too strong" against the rest, which is a fairer match, the reader gets {q['two_way']['right']} of 40 and the simple rule {b['two_way']['right']}: a difference of {Q(z['two_way_reader_minus_baseline'])}. This last comparison was added after a review and before the sealed score. With 40 sentences the range is wide.
 
 One of the 40, the well-known "love your iPhone" line, was not new to the reader: the app's builder had picked it independently as the home-page example and a test. I found this before scoring. On the other {len(q39)}, the reader gets {sum(x['reader']==x['truth'] for x in q39)} right and the simple rule {sum(x['baseline']==x['truth'] for x in q39)}.
+
+By label: on the {sn['fair']['of']} fair sentences the reader gets {sn['fair']['reader']} and the simple rule {sn['fair']['rule']}. On the other {sn['not_fair']['of']}, the ones the rule could get right, they tie: {sn['not_fair']['reader']} each.
 """
 else: s+="**The final score on the 40 sealed sentences has not been run yet.** It is run once, when the app's reader is finished.\n"
 s+=f"""
