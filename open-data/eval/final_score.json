@@ -1,0 +1,326 @@
+{
+ "set": "sealed 40, scored once",
+ "reader_sha256": "e80b12c1f4f3efc8c5836e2d3bb969601db2ef923d9f55796979e41b6e81b3c3",
+ "reader": {
+  "right": 29,
+  "of": 40,
+  "value": 0.725,
+  "low": 0.5716474916687543,
+  "high": 0.8389214656685691,
+  "two_way": {
+   "right": 32,
+   "value": 0.8,
+   "low": 0.6524239261814334,
+   "high": 0.8950013502683313
+  },
+  "cant_tell": 1,
+  "too_strong": {
+   "caught": 8,
+   "missed": 5,
+   "wrong_flags": 3
+  },
+  "truth_then_answer": {
+   "fair": {
+    "fair": 12,
+    "too_strong": 2
+   },
+   "neither": {
+    "neither": 9,
+    "fair": 3,
+    "too_strong": 1
+   },
+   "too_strong": {
+    "too_strong": 8,
+    "fair": 3,
+    "neither": 1,
+    "cant_tell": 1
+   }
+  }
+ },
+ "baseline": {
+  "right": 17,
+  "of": 40,
+  "value": 0.425,
+  "low": 0.2850916852481588,
+  "high": 0.5780519956394001,
+  "two_way": {
+   "right": 17,
+   "value": 0.425,
+   "low": 0.2850916852481588,
+   "high": 0.5780519956394001
+  },
+  "cant_tell": 0,
+  "too_strong": {
+   "caught": 9,
+   "missed": 4,
+   "wrong_flags": 19
+  },
+  "truth_then_answer": {
+   "fair": {
+    "too_strong": 14
+   },
+   "neither": {
+    "neither": 8,
+    "too_strong": 5
+   },
+   "too_strong": {
+    "too_strong": 9,
+    "neither": 4
+   }
+  }
+ },
+ "reader_minus_baseline": {
+  "value": 0.3,
+  "low": 0.125,
+  "high": 0.475
+ },
+ "two_way_reader_minus_baseline": {
+  "value": 0.375,
+  "low": 0.2,
+  "high": 0.55
+ },
+ "win": true,
+ "note": "The baseline never says fair, so it cannot get those right. two_way counts only too strong against the rest, which is a fairer match. 40 sentences is a small test, so the interval is wide. Labels were made by an AI session, not an expert.",
+ "rows": [
+  {
+   "id": "001b011019",
+   "truth": "fair",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "0228bc7716",
+   "truth": "neither",
+   "reader": "neither",
+   "baseline": "neither"
+  },
+  {
+   "id": "02972133bc",
+   "truth": "neither",
+   "reader": "neither",
+   "baseline": "neither"
+  },
+  {
+   "id": "02c71c1383",
+   "truth": "fair",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "0320cd9ca7",
+   "truth": "fair",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "039af8f56d",
+   "truth": "neither",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "04e70816e6",
+   "truth": "too_strong",
+   "reader": "too_strong",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "0699f4f715",
+   "truth": "too_strong",
+   "reader": "too_strong",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "06b9bfedf6",
+   "truth": "neither",
+   "reader": "neither",
+   "baseline": "neither"
+  },
+  {
+   "id": "06c2eccf36",
+   "truth": "neither",
+   "reader": "too_strong",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "07ed5c1c5f",
+   "truth": "neither",
+   "reader": "neither",
+   "baseline": "neither"
+  },
+  {
+   "id": "0890812fde",
+   "truth": "fair",
+   "reader": "too_strong",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "08f5cbfc7b",
+   "truth": "fair",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "098f6c6b1e",
+   "truth": "fair",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "0b4954bf49",
+   "truth": "fair",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "0bb63c7fdc",
+   "truth": "neither",
+   "reader": "neither",
+   "baseline": "neither"
+  },
+  {
+   "id": "0c436327bb",
+   "truth": "neither",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "0f75f69103",
+   "truth": "fair",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "0fe8934e03",
+   "truth": "neither",
+   "reader": "neither",
+   "baseline": "neither"
+  },
+  {
+   "id": "104f315918",
+   "truth": "fair",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "11d74c2c7a",
+   "truth": "neither",
+   "reader": "neither",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "12c39815b4",
+   "truth": "neither",
+   "reader": "neither",
+   "baseline": "neither"
+  },
+  {
+   "id": "135aea546c",
+   "truth": "fair",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "140eb1d91b",
+   "truth": "fair",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "1822133b93",
+   "truth": "neither",
+   "reader": "neither",
+   "baseline": "neither"
+  },
+  {
+   "id": "1a1e2a843b",
+   "truth": "fair",
+   "reader": "too_strong",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "1c7c7ced4a",
+   "truth": "fair",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "1df8a9db88",
+   "truth": "neither",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "2160c809b5",
+   "truth": "fair",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "26b46c6ccc",
+   "truth": "too_strong",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "3587a7495d",
+   "truth": "too_strong",
+   "reader": "fair",
+   "baseline": "neither"
+  },
+  {
+   "id": "3d6e049901",
+   "truth": "too_strong",
+   "reader": "too_strong",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "4187a1482c",
+   "truth": "too_strong",
+   "reader": "neither",
+   "baseline": "neither"
+  },
+  {
+   "id": "462af42430",
+   "truth": "too_strong",
+   "reader": "too_strong",
+   "baseline": "neither"
+  },
+  {
+   "id": "4ad24bf5bf",
+   "truth": "too_strong",
+   "reader": "cant_tell",
+   "baseline": "neither"
+  },
+  {
+   "id": "87e97066c5",
+   "truth": "too_strong",
+   "reader": "too_strong",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "91697b8015",
+   "truth": "too_strong",
+   "reader": "too_strong",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "919be39e34",
+   "truth": "too_strong",
+   "reader": "too_strong",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "cc2a5c79d7",
+   "truth": "too_strong",
+   "reader": "fair",
+   "baseline": "too_strong"
+  },
+  {
+   "id": "e1e66bf13d",
+   "truth": "too_strong",
+   "reader": "too_strong",
+   "baseline": "too_strong"
+  }
+ ]
+}

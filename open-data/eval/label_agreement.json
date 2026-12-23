@@ -1,0 +1,24 @@
+{
+ "sentences": 80,
+ "same": 76,
+ "share": 0.95,
+ "kappa": 0.925,
+ "first_rows_second_columns": {
+  "too_strong": {
+   "too_strong": 26,
+   "fair": 1,
+   "neither": 0
+  },
+  "fair": {
+   "too_strong": 0,
+   "fair": 26,
+   "neither": 1
+  },
+  "neither": {
+   "too_strong": 0,
+   "fair": 2,
+   "neither": 24
+  }
+ },
+ "who": "Both labellers are AI sessions (Claude Code). The first labels are the ones used. No expert and no person has checked them."
+}

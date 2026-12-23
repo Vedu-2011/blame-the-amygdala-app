@@ -40,7 +40,7 @@ npm test         # reader, counts, and the model on all 80 studies
 npm run e2e      # needs a build, and Playwright's Chromium
 ```
 
-The counts, model and test sentences come from a separate data repo. `npm run data` copies them in. The copies are already here, so you can skip it.
+The plan, the counting and training scripts, and the row-by-row sentence scores are in [`open-data/`](open-data/README.md), with how to run them again. `AMYGDALA_DATA=open-data npm run data` copies the numbers from there into the app. The copies are already here, so you can skip it.
 
 ## Sources
 
@@ -56,6 +56,7 @@ The study data isn't mine. It comes from NeuroQuery and stays under its own BSD-
 - `public/brain.bin`: the brain, drawn from reported points
 - `src/data/counts.json`: counts I made from it. The extension and `public/extension-page.js` carry a copy.
 - `public/data/model.json`: the model I trained on it
+- `open-data/raw/`, `open-data/data/` and `open-data/eval/browser_check.json`: the data files I used, and what I made from them
 
 The extension zip holds both license texts. The 40 sentences in `tests/unit/open40.json` are short quotes from public web pages, each with its link. They belong to their authors, not to me.
 

@@ -1,0 +1,1102 @@
+{
+ "atlas": "AAL3v1 (Rolls, Huang, Lin, Feng & Joliot 2020, NeuroImage 206:116189)",
+ "areas": [
+  {
+   "id": "amygdala",
+   "label": "amygdala",
+   "centers": [
+    [
+     -24,
+     -2,
+     -18
+    ],
+    [
+     28,
+     0,
+     -18
+    ]
+   ],
+   "source": "AAL3 Amygdala",
+   "names": [
+    "amygdala",
+    "amygdalae",
+    "amygdalas",
+    "amygdaloid"
+   ]
+  },
+  {
+   "id": "hippocampus",
+   "label": "hippocampus",
+   "centers": [
+    [
+     -26,
+     -22,
+     -12
+    ],
+    [
+     28,
+     -20,
+     -12
+    ]
+   ],
+   "source": "AAL3 Hippocampus",
+   "names": [
+    "hippocampus",
+    "hippocampal",
+    "hippocampi"
+   ]
+  },
+  {
+   "id": "parahippocampal",
+   "label": "parahippocampal gyrus",
+   "centers": [
+    [
+     -20,
+     -18,
+     -22
+    ],
+    [
+     24,
+     -16,
+     -22
+    ]
+   ],
+   "source": "AAL3 ParaHippocampal",
+   "names": [
+    "parahippocampal gyrus",
+    "parahippocampal cortex",
+    "parahippocampal"
+   ]
+  },
+  {
+   "id": "insula_front",
+   "label": "front insula",
+   "centers": [
+    [
+     -34,
+     16,
+     -2
+    ],
+    [
+     38,
+     16,
+     -4
+    ]
+   ],
+   "source": "AAL3 Insula, front half (split at its average y)",
+   "names": [
+    "anterior insula",
+    "front insula",
+    "anterior insular cortex",
+    "frontal insula"
+   ]
+  },
+  {
+   "id": "insula_back",
+   "label": "back insula",
+   "centers": [
+    [
+     -38,
+     -8,
+     6
+    ],
+    [
+     40,
+     -8,
+     6
+    ]
+   ],
+   "source": "AAL3 Insula, back half",
+   "names": [
+    "posterior insula",
+    "back insula",
+    "posterior insular cortex"
+   ]
+  },
+  {
+   "id": "acc_upper",
+   "label": "upper front cingulate",
+   "centers": [
+    [
+     -4,
+     26,
+     24
+    ],
+    [
+     8,
+     28,
+     22
+    ]
+   ],
+   "source": "AAL3 ACC_sup",
+   "names": [
+    "dorsal anterior cingulate",
+    "dorsal anterior cingulate cortex",
+    "dacc"
+   ]
+  },
+  {
+   "id": "acc_front",
+   "label": "front cingulate",
+   "centers": [
+    [
+     -4,
+     44,
+     8
+    ],
+    [
+     8,
+     44,
+     12
+    ]
+   ],
+   "source": "AAL3 ACC_pre",
+   "names": [
+    "pregenual anterior cingulate",
+    "rostral anterior cingulate"
+   ]
+  },
+  {
+   "id": "acc_lower",
+   "label": "lower front cingulate",
+   "centers": [
+    [
+     -4,
+     30,
+     -6
+    ],
+    [
+     6,
+     32,
+     -4
+    ]
+   ],
+   "source": "AAL3 ACC_sub",
+   "names": [
+    "subgenual anterior cingulate",
+    "subgenual cingulate",
+    "subgenual cortex"
+   ]
+  },
+  {
+   "id": "cingulate_mid",
+   "label": "middle cingulate",
+   "centers": [
+    [
+     -6,
+     -16,
+     40
+    ],
+    [
+     8,
+     -10,
+     38
+    ]
+   ],
+   "source": "AAL3 Cingulate_Mid",
+   "names": [
+    "midcingulate",
+    "mid-cingulate",
+    "middle cingulate"
+   ]
+  },
+  {
+   "id": "cingulate_back",
+   "label": "back cingulate",
+   "centers": [
+    [
+     -6,
+     -44,
+     24
+    ],
+    [
+     8,
+     -44,
+     20
+    ]
+   ],
+   "source": "AAL3 Cingulate_Post",
+   "names": [
+    "posterior cingulate",
+    "posterior cingulate cortex",
+    "pcc"
+   ]
+  },
+  {
+   "id": "precuneus",
+   "label": "precuneus",
+   "centers": [
+    [
+     -8,
+     -58,
+     46
+    ],
+    [
+     10,
+     -58,
+     42
+    ]
+   ],
+   "source": "AAL3 Precuneus",
+   "names": [
+    "precuneus"
+   ]
+  },
+  {
+   "id": "vmpfc",
+   "label": "lower middle prefrontal cortex",
+   "centers": [
+    [
+     -6,
+     52,
+     -8
+    ],
+    [
+     8,
+     50,
+     -8
+    ]
+   ],
+   "source": "AAL3 Frontal_Med_Orb",
+   "names": [
+    "ventromedial prefrontal cortex",
+    "vmpfc",
+    "ventral medial prefrontal cortex"
+   ]
+  },
+  {
+   "id": "dmpfc",
+   "label": "upper middle prefrontal cortex",
+   "centers": [
+    [
+     -6,
+     48,
+     30
+    ],
+    [
+     8,
+     50,
+     28
+    ]
+   ],
+   "source": "AAL3 Frontal_Sup_Medial",
+   "names": [
+    "dorsomedial prefrontal cortex",
+    "dmpfc"
+   ]
+  },
+  {
+   "id": "ofc",
+   "label": "orbitofrontal cortex",
+   "centers": [
+    [
+     -24,
+     34,
+     -18
+    ],
+    [
+     28,
+     38,
+     -18
+    ]
+   ],
+   "source": "AAL3 OFCmed+OFCant+OFCpost+OFClat",
+   "names": [
+    "orbitofrontal cortex",
+    "orbitofrontal",
+    "orbital frontal cortex",
+    "ofc"
+   ]
+  },
+  {
+   "id": "dlpfc",
+   "label": "upper outer prefrontal cortex",
+   "centers": [
+    [
+     -36,
+     32,
+     30
+    ],
+    [
+     38,
+     32,
+     30
+    ]
+   ],
+   "source": "AAL3 Frontal_Mid_2",
+   "names": [
+    "dorsolateral prefrontal cortex",
+    "dlpfc",
+    "dorsolateral prefrontal"
+   ]
+  },
+  {
+   "id": "broca",
+   "label": "Broca's area",
+   "centers": [
+    [
+     -48,
+     12,
+     18
+    ],
+    [
+     -46,
+     28,
+     12
+    ]
+   ],
+   "source": "AAL3 left Frontal_Inf_Oper and left Frontal_Inf_Tri (two centers)",
+   "names": [
+    "broca's area",
+    "broca’s area",
+    "broca area",
+    "left inferior frontal gyrus"
+   ]
+  },
+  {
+   "id": "ifg_right",
+   "label": "right inferior frontal gyrus",
+   "centers": [
+    [
+     50,
+     14,
+     20
+    ],
+    [
+     50,
+     28,
+     12
+    ]
+   ],
+   "source": "AAL3 right Frontal_Inf_Oper and right Frontal_Inf_Tri (two centers)",
+   "names": [
+    "right inferior frontal gyrus",
+    "right inferior frontal cortex"
+   ]
+  },
+  {
+   "id": "wernicke",
+   "label": "Wernicke's area",
+   "centers": [
+    [
+     -54,
+     -36,
+     14
+    ]
+   ],
+   "source": "AAL3 left Temporal_Sup, back half",
+   "names": [
+    "wernicke's area",
+    "wernicke’s area",
+    "wernicke area"
+   ]
+  },
+  {
+   "id": "auditory",
+   "label": "hearing cortex",
+   "centers": [
+    [
+     -42,
+     -20,
+     8
+    ],
+    [
+     46,
+     -18,
+     10
+    ]
+   ],
+   "source": "AAL3 Heschl",
+   "names": [
+    "auditory cortex",
+    "heschl's gyrus"
+   ]
+  },
+  {
+   "id": "motor",
+   "label": "motor cortex",
+   "centers": [
+    [
+     -38,
+     -6,
+     50
+    ],
+    [
+     42,
+     -10,
+     50
+    ]
+   ],
+   "source": "AAL3 Precentral",
+   "names": [
+    "motor cortex",
+    "primary motor cortex",
+    "precentral gyrus"
+   ]
+  },
+  {
+   "id": "sma",
+   "label": "supplementary motor area",
+   "centers": [
+    [
+     -6,
+     4,
+     60
+    ],
+    [
+     8,
+     -2,
+     60
+    ]
+   ],
+   "source": "AAL3 Supp_Motor_Area",
+   "names": [
+    "supplementary motor area"
+   ]
+  },
+  {
+   "id": "somatosensory",
+   "label": "touch cortex",
+   "centers": [
+    [
+     -42,
+     -24,
+     48
+    ],
+    [
+     42,
+     -26,
+     52
+    ]
+   ],
+   "source": "AAL3 Postcentral",
+   "names": [
+    "somatosensory cortex",
+    "postcentral gyrus",
+    "sensory cortex"
+   ]
+  },
+  {
+   "id": "visual_primary",
+   "label": "primary visual cortex",
+   "centers": [
+    [
+     -8,
+     -80,
+     6
+    ],
+    [
+     16,
+     -74,
+     8
+    ]
+   ],
+   "source": "AAL3 Calcarine",
+   "names": [
+    "visual cortex",
+    "primary visual cortex",
+    "calcarine"
+   ]
+  },
+  {
+   "id": "occipital_outer",
+   "label": "outer visual cortex",
+   "centers": [
+    [
+     -32,
+     -82,
+     14
+    ],
+    [
+     38,
+     -80,
+     18
+    ]
+   ],
+   "source": "AAL3 Occipital_Mid",
+   "names": [
+    "lateral occipital cortex",
+    "middle occipital gyrus"
+   ]
+  },
+  {
+   "id": "fusiform",
+   "label": "fusiform gyrus",
+   "centers": [
+    [
+     -32,
+     -42,
+     -22
+    ],
+    [
+     34,
+     -40,
+     -22
+    ]
+   ],
+   "source": "AAL3 Fusiform",
+   "names": [
+    "fusiform gyrus",
+    "fusiform",
+    "fusiform face area",
+    "fusiform cortex"
+   ]
+  },
+  {
+   "id": "temporal_pole",
+   "label": "temporal pole",
+   "centers": [
+    [
+     -38,
+     14,
+     -26
+    ],
+    [
+     46,
+     14,
+     -26
+    ]
+   ],
+   "source": "AAL3 Temporal_Pole_Sup+Temporal_Pole_Mid",
+   "names": [
+    "temporal pole",
+    "temporal poles"
+   ]
+  },
+  {
+   "id": "temporal_mid",
+   "label": "middle temporal gyrus",
+   "centers": [
+    [
+     -56,
+     -34,
+     -4
+    ],
+    [
+     58,
+     -38,
+     -2
+    ]
+   ],
+   "source": "AAL3 Temporal_Mid",
+   "names": [
+    "middle temporal gyrus"
+   ]
+  },
+  {
+   "id": "temporal_sup",
+   "label": "superior temporal gyrus",
+   "centers": [
+    [
+     -54,
+     -22,
+     6
+    ],
+    [
+     58,
+     -24,
+     6
+    ]
+   ],
+   "source": "AAL3 Temporal_Sup",
+   "names": [
+    "superior temporal gyrus",
+    "superior temporal cortex"
+   ]
+  },
+  {
+   "id": "angular",
+   "label": "angular gyrus",
+   "centers": [
+    [
+     -44,
+     -62,
+     34
+    ],
+    [
+     46,
+     -62,
+     38
+    ]
+   ],
+   "source": "AAL3 Angular",
+   "names": [
+    "angular gyrus"
+   ]
+  },
+  {
+   "id": "supramarginal",
+   "label": "supramarginal gyrus",
+   "centers": [
+    [
+     -56,
+     -34,
+     30
+    ],
+    [
+     58,
+     -32,
+     34
+    ]
+   ],
+   "source": "AAL3 SupraMarginal",
+   "names": [
+    "supramarginal gyrus"
+   ]
+  },
+  {
+   "id": "tpj",
+   "label": "temporoparietal junction",
+   "centers": [
+    [
+     -52,
+     -58,
+     25
+    ],
+    [
+     54,
+     -52,
+     23
+    ]
+   ],
+   "source": "Dufour et al. 2013, PLoS ONE 8(9):e75468, https://doi.org/10.1371/journal.pone.0075468 (centers of the left and right TPJ search regions for a false-belief task)",
+   "names": [
+    "temporoparietal junction",
+    "temporo-parietal junction",
+    "temporal parietal junction",
+    "tpj"
+   ]
+  },
+  {
+   "id": "parietal_sup",
+   "label": "superior parietal lobule",
+   "centers": [
+    [
+     -24,
+     -60,
+     58
+    ],
+    [
+     26,
+     -60,
+     60
+    ]
+   ],
+   "source": "AAL3 Parietal_Sup",
+   "names": [
+    "superior parietal lobule",
+    "superior parietal cortex"
+   ]
+  },
+  {
+   "id": "parietal_inf",
+   "label": "inferior parietal lobule",
+   "centers": [
+    [
+     -44,
+     -48,
+     46
+    ],
+    [
+     46,
+     -48,
+     48
+    ]
+   ],
+   "source": "AAL3 Parietal_Inf",
+   "names": [
+    "inferior parietal lobule",
+    "inferior parietal cortex",
+    "intraparietal sulcus"
+   ]
+  },
+  {
+   "id": "caudate",
+   "label": "caudate",
+   "centers": [
+    [
+     -12,
+     10,
+     10
+    ],
+    [
+     16,
+     10,
+     10
+    ]
+   ],
+   "source": "AAL3 Caudate",
+   "names": [
+    "caudate",
+    "caudate nucleus"
+   ]
+  },
+  {
+   "id": "putamen",
+   "label": "putamen",
+   "centers": [
+    [
+     -24,
+     2,
+     2
+    ],
+    [
+     28,
+     4,
+     2
+    ]
+   ],
+   "source": "AAL3 Putamen",
+   "names": [
+    "putamen"
+   ]
+  },
+  {
+   "id": "pallidum",
+   "label": "pallidum",
+   "centers": [
+    [
+     -18,
+     -2,
+     -2
+    ],
+    [
+     20,
+     -2,
+     -2
+    ]
+   ],
+   "source": "AAL3 Pallidum",
+   "names": [
+    "pallidum",
+    "globus pallidus",
+    "ventral pallidum"
+   ]
+  },
+  {
+   "id": "accumbens",
+   "label": "nucleus accumbens",
+   "centers": [
+    [
+     -8,
+     12,
+     -8
+    ],
+    [
+     10,
+     12,
+     -8
+    ]
+   ],
+   "source": "AAL3 N_Acc",
+   "names": [
+    "nucleus accumbens",
+    "accumbens",
+    "ventral striatum"
+   ]
+  },
+  {
+   "id": "thalamus",
+   "label": "thalamus",
+   "centers": [
+    [
+     -12,
+     -18,
+     6
+    ],
+    [
+     12,
+     -18,
+     6
+    ]
+   ],
+   "source": "AAL3 all Thal_ parts joined",
+   "names": [
+    "thalamus",
+    "thalamic"
+   ]
+  },
+  {
+   "id": "hypothalamus",
+   "label": "hypothalamus",
+   "centers": [
+    [
+     -4,
+     -4,
+     -9
+    ],
+    [
+     5,
+     -4,
+     -9
+    ]
+   ],
+   "source": "Pauli, Nili & Tyszka 2018, Scientific Data 5:180063 (CIT168 atlas), HTH",
+   "names": [
+    "hypothalamus",
+    "hypothalamic"
+   ]
+  },
+  {
+   "id": "vta",
+   "label": "ventral tegmental area",
+   "centers": [
+    [
+     -2,
+     -20,
+     -18
+    ],
+    [
+     4,
+     -20,
+     -16
+    ]
+   ],
+   "source": "AAL3 VTA",
+   "names": [
+    "ventral tegmental area",
+    "vta",
+    "ventral tegmentum"
+   ]
+  },
+  {
+   "id": "substantia_nigra",
+   "label": "substantia nigra",
+   "centers": [
+    [
+     -8,
+     -16,
+     -14
+    ],
+    [
+     10,
+     -16,
+     -14
+    ]
+   ],
+   "source": "AAL3 SN_pc+SN_pr",
+   "names": [
+    "substantia nigra"
+   ]
+  },
+  {
+   "id": "cerebellum",
+   "label": "cerebellum",
+   "centers": [
+    [
+     -14,
+     -44,
+     -18
+    ],
+    [
+     18,
+     -44,
+     -20
+    ],
+    [
+     -22,
+     -60,
+     -24
+    ],
+    [
+     26,
+     -60,
+     -24
+    ],
+    [
+     -36,
+     -68,
+     -30
+    ],
+    [
+     38,
+     -68,
+     -30
+    ],
+    [
+     -26,
+     -56,
+     -50
+    ],
+    [
+     26,
+     -58,
+     -50
+    ]
+   ],
+   "source": "AAL3 Cerebellum_4_5, 6, Crus1 and 8 (eight centers; the cerebellum is large)",
+   "names": [
+    "cerebellum",
+    "cerebellar"
+   ]
+  },
+  {
+   "id": "insula",
+   "label": "insula",
+   "centers": [
+    [
+     -34,
+     16,
+     -2
+    ],
+    [
+     38,
+     16,
+     -4
+    ],
+    [
+     -38,
+     -8,
+     6
+    ],
+    [
+     40,
+     -8,
+     6
+    ]
+   ],
+   "source": "All centers of: insula_front, insula_back",
+   "names": [
+    "insula",
+    "insular cortex",
+    "insulae",
+    "insular"
+   ],
+   "joined_from": [
+    "insula_front",
+    "insula_back"
+   ]
+  },
+  {
+   "id": "acc",
+   "label": "anterior cingulate cortex",
+   "centers": [
+    [
+     -4,
+     26,
+     24
+    ],
+    [
+     8,
+     28,
+     22
+    ],
+    [
+     -4,
+     44,
+     8
+    ],
+    [
+     8,
+     44,
+     12
+    ],
+    [
+     -4,
+     30,
+     -6
+    ],
+    [
+     6,
+     32,
+     -4
+    ]
+   ],
+   "source": "All centers of: acc_upper, acc_front, acc_lower",
+   "names": [
+    "anterior cingulate cortex",
+    "anterior cingulate",
+    "acc"
+   ],
+   "joined_from": [
+    "acc_upper",
+    "acc_front",
+    "acc_lower"
+   ]
+  },
+  {
+   "id": "striatum",
+   "label": "striatum",
+   "centers": [
+    [
+     -12,
+     10,
+     10
+    ],
+    [
+     16,
+     10,
+     10
+    ],
+    [
+     -24,
+     2,
+     2
+    ],
+    [
+     28,
+     4,
+     2
+    ],
+    [
+     -8,
+     12,
+     -8
+    ],
+    [
+     10,
+     12,
+     -8
+    ]
+   ],
+   "source": "All centers of: caudate, putamen, accumbens",
+   "names": [
+    "striatum",
+    "dorsal striatum",
+    "striatal"
+   ],
+   "joined_from": [
+    "caudate",
+    "putamen",
+    "accumbens"
+   ]
+  }
+ ],
+ "too_broad": [
+  "prefrontal cortex",
+  "frontal cortex",
+  "frontal lobe",
+  "frontal lobes",
+  "temporal lobe",
+  "parietal lobe",
+  "parietal cortex",
+  "occipital lobe",
+  "limbic system",
+  "cortex",
+  "neocortex",
+  "brainstem",
+  "brain stem",
+  "midbrain",
+  "basal ganglia",
+  "reward center",
+  "reward centre",
+  "reward centers",
+  "reward centres",
+  "reward system",
+  "pleasure center",
+  "pleasure centre",
+  "pleasure centers",
+  "pleasure centres",
+  "fear center",
+  "fear centre",
+  "default mode network",
+  "left brain",
+  "right brain",
+  "left hemisphere",
+  "right hemisphere",
+  "reptilian brain",
+  "lizard brain",
+  "cingulate cortex",
+  "medial prefrontal cortex"
+ ]
+}

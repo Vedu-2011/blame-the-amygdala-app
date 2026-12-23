@@ -1,0 +1,742 @@
+{
+ "skip_phrases_with": [
+  "cortex",
+  "cortices",
+  "cortical",
+  "area",
+  "areas",
+  "region",
+  "regions",
+  "gyrus",
+  "network",
+  "networks",
+  "strip",
+  "fusiform",
+  "bulb",
+  "tract",
+  "sulcus"
+ ],
+ "topics": [
+  {
+   "id": "fear_threat",
+   "label": "fear or threat",
+   "words": [
+    "afraid",
+    "fear",
+    "feared",
+    "fearful",
+    "fearfully",
+    "fears",
+    "frightened",
+    "frightening",
+    "horror",
+    "phobia",
+    "phobias",
+    "phobic",
+    "scared",
+    "scary",
+    "terror",
+    "threat",
+    "threaten",
+    "threatened",
+    "threatening",
+    "threats"
+   ]
+  },
+  {
+   "id": "fear_anxiety",
+   "label": "fear, threat or anxiety",
+   "words": [
+    "afraid",
+    "anxieties",
+    "anxiety",
+    "anxious",
+    "anxiously",
+    "aversive",
+    "fear",
+    "feared",
+    "fearful",
+    "fearfully",
+    "fears",
+    "frightened",
+    "frightening",
+    "horror",
+    "panic",
+    "phobia",
+    "phobias",
+    "phobic",
+    "scared",
+    "scary",
+    "terror",
+    "threat",
+    "threaten",
+    "threatened",
+    "threatening",
+    "threats",
+    "worries",
+    "worry",
+    "worrying"
+   ]
+  },
+  {
+   "id": "anxiety",
+   "label": "anxiety",
+   "words": [
+    "anxieties",
+    "anxiety",
+    "anxious",
+    "anxiously",
+    "worries",
+    "worry",
+    "worrying"
+   ]
+  },
+  {
+   "id": "anger",
+   "label": "anger or aggression",
+   "words": [
+    "aggression",
+    "aggressive",
+    "aggressively",
+    "aggressiveness",
+    "anger",
+    "angered",
+    "angry",
+    "hostile",
+    "hostility",
+    "rage",
+    "violence",
+    "violent"
+   ]
+  },
+  {
+   "id": "disgust",
+   "label": "disgust",
+   "words": [
+    "disgust",
+    "disgusted",
+    "disgusting"
+   ]
+  },
+  {
+   "id": "sadness",
+   "label": "sadness or depression",
+   "words": [
+    "bereaved",
+    "bereavement",
+    "depressed",
+    "depression",
+    "depressions",
+    "depressive",
+    "grief",
+    "sad",
+    "sadness"
+   ]
+  },
+  {
+   "id": "happiness",
+   "label": "happiness or pleasure",
+   "words": [
+    "enjoy",
+    "enjoyable",
+    "enjoyed",
+    "enjoyment",
+    "euphoria",
+    "happier",
+    "happiness",
+    "happy",
+    "joy",
+    "joyful",
+    "pleasant",
+    "pleasantness",
+    "pleasurable",
+    "pleasure"
+   ]
+  },
+  {
+   "id": "love",
+   "label": "love or attachment",
+   "words": [
+    "affection",
+    "affections",
+    "attachment",
+    "caregiving",
+    "compassion",
+    "compassionate",
+    "love",
+    "loved",
+    "loving",
+    "maternal love",
+    "pair bond",
+    "pair bonding",
+    "romantic",
+    "romantically"
+   ]
+  },
+  {
+   "id": "sexual",
+   "label": "sexual desire",
+   "words": [
+    "erotic",
+    "lust",
+    "orgasm",
+    "sexual",
+    "sexual desire",
+    "sexuality",
+    "sexually"
+   ]
+  },
+  {
+   "id": "emotion",
+   "label": "emotion",
+   "words": [
+    "affective",
+    "emotion",
+    "emotional",
+    "emotionally",
+    "emotions",
+    "feeling",
+    "feelings",
+    "negative affect",
+    "positive affect"
+   ]
+  },
+  {
+   "id": "emotion_control",
+   "label": "controlling emotion",
+   "words": [
+    "affect regulation",
+    "cognitive reappraisal",
+    "emotion regulation",
+    "emotional regulation",
+    "reappraisal",
+    "reappraise",
+    "suppress emotion"
+   ]
+  },
+  {
+   "id": "stress",
+   "label": "stress",
+   "words": [
+    "cortisol",
+    "stress",
+    "stressed",
+    "stressful",
+    "stressor",
+    "stressors"
+   ]
+  },
+  {
+   "id": "pain",
+   "label": "pain",
+   "words": [
+    "analgesia",
+    "analgesic",
+    "hyperalgesia",
+    "nociception",
+    "nociceptive",
+    "noxious",
+    "pain",
+    "painful",
+    "painfully",
+    "pains"
+   ]
+  },
+  {
+   "id": "reward",
+   "label": "reward",
+   "words": [
+    "incentive",
+    "incentives",
+    "reinforcement",
+    "reinforcer",
+    "reinforcers",
+    "reward",
+    "rewarded",
+    "rewarding",
+    "rewards"
+   ]
+  },
+  {
+   "id": "money",
+   "label": "money",
+   "words": [
+    "economic",
+    "financial",
+    "monetary",
+    "money"
+   ]
+  },
+  {
+   "id": "addiction",
+   "label": "addiction or craving",
+   "words": [
+    "addicted",
+    "addiction",
+    "addictions",
+    "addictive",
+    "addicts",
+    "alcohol dependence",
+    "alcoholics",
+    "alcoholism",
+    "cocaine",
+    "crave",
+    "craving",
+    "cravings",
+    "drug dependence",
+    "gamblers",
+    "gambling",
+    "heroin",
+    "nicotine",
+    "smokers",
+    "substance dependence"
+   ]
+  },
+  {
+   "id": "empathy",
+   "label": "empathy",
+   "words": [
+    "empathetic",
+    "empathic",
+    "empathize",
+    "empathizing",
+    "empathy"
+   ]
+  },
+  {
+   "id": "social",
+   "label": "other people",
+   "words": [
+    "false belief",
+    "interpersonal",
+    "mental states",
+    "mentalising",
+    "mentalization",
+    "mentalizing",
+    "social",
+    "socially",
+    "theory mind"
+   ]
+  },
+  {
+   "id": "theory_of_mind",
+   "label": "reading other minds",
+   "words": [
+    "false belief",
+    "false beliefs",
+    "mental states",
+    "mentalising",
+    "mentalization",
+    "mentalizing",
+    "perspective taking",
+    "theory mind"
+   ]
+  },
+  {
+   "id": "trust",
+   "label": "trust or cooperation",
+   "words": [
+    "cooperate",
+    "cooperating",
+    "cooperation",
+    "cooperative",
+    "trust",
+    "trusting",
+    "trustworthiness",
+    "trustworthy"
+   ]
+  },
+  {
+   "id": "rejection",
+   "label": "rejection or loneliness",
+   "words": [
+    "cyberball",
+    "loneliness",
+    "lonely",
+    "ostracism",
+    "rejected",
+    "rejection",
+    "social exclusion",
+    "social pain",
+    "social rejection"
+   ]
+  },
+  {
+   "id": "moral",
+   "label": "right and wrong",
+   "words": [
+    "fairness",
+    "guilt",
+    "guilty",
+    "moral",
+    "morality",
+    "morally",
+    "shame",
+    "unfair",
+    "unfairness"
+   ]
+  },
+  {
+   "id": "decision",
+   "label": "making decisions",
+   "words": [
+    "choice",
+    "choices",
+    "deciding",
+    "decision",
+    "decision making",
+    "decisions"
+   ]
+  },
+  {
+   "id": "risk",
+   "label": "taking risks",
+   "words": [
+    "gamble",
+    "gambles",
+    "gambling",
+    "risk averse",
+    "risk aversion",
+    "risk seeking",
+    "risk taking",
+    "risky"
+   ]
+  },
+  {
+   "id": "self_control",
+   "label": "self-control",
+   "words": [
+    "cognitive control",
+    "impulse control",
+    "impulsive",
+    "impulsiveness",
+    "impulsivity",
+    "inhibition",
+    "inhibitory",
+    "inhibitory control",
+    "response inhibition",
+    "self control"
+   ]
+  },
+  {
+   "id": "attention",
+   "label": "attention",
+   "words": [
+    "attending",
+    "attention",
+    "attentional",
+    "attentive",
+    "vigilance"
+   ]
+  },
+  {
+   "id": "working_memory",
+   "label": "working memory",
+   "words": [
+    "memory load",
+    "n back",
+    "short term memory",
+    "verbal working",
+    "working memory"
+   ]
+  },
+  {
+   "id": "memory",
+   "label": "memory",
+   "words": [
+    "autobiographical",
+    "episodic",
+    "forgetting",
+    "memories",
+    "memory",
+    "mnemonic",
+    "recall",
+    "recognition memory",
+    "recollection",
+    "remember",
+    "remembered",
+    "remembering"
+   ]
+  },
+  {
+   "id": "learning",
+   "label": "learning",
+   "words": [
+    "learn",
+    "learned",
+    "learners",
+    "learning",
+    "learns"
+   ]
+  },
+  {
+   "id": "language",
+   "label": "language",
+   "words": [
+    "language",
+    "languages",
+    "lexical",
+    "linguistic",
+    "noun",
+    "nouns",
+    "phonological",
+    "reading",
+    "semantic",
+    "semantics",
+    "sentence",
+    "sentences",
+    "speech",
+    "syntactic",
+    "syntax",
+    "verb",
+    "verbal fluency",
+    "verbs",
+    "words"
+   ]
+  },
+  {
+   "id": "music",
+   "label": "music",
+   "words": [
+    "melodic",
+    "melodies",
+    "melody",
+    "music",
+    "musical",
+    "musician",
+    "musicians"
+   ]
+  },
+  {
+   "id": "hearing",
+   "label": "hearing",
+   "words": [
+    "acoustic",
+    "auditory",
+    "hearing",
+    "listening",
+    "sound",
+    "sounds",
+    "tones"
+   ]
+  },
+  {
+   "id": "vision",
+   "label": "seeing",
+   "words": [
+    "seeing",
+    "viewing",
+    "vision",
+    "visual",
+    "visually"
+   ]
+  },
+  {
+   "id": "faces",
+   "label": "faces",
+   "words": [
+    "face",
+    "faces",
+    "facial"
+   ]
+  },
+  {
+   "id": "movement",
+   "label": "movement",
+   "words": [
+    "finger",
+    "fingers",
+    "grasping",
+    "hand movements",
+    "motor",
+    "movement",
+    "movements",
+    "reaching",
+    "tapping"
+   ]
+  },
+  {
+   "id": "touch",
+   "label": "touch",
+   "words": [
+    "somatosensory",
+    "tactile",
+    "touch",
+    "touched",
+    "touching",
+    "vibrotactile"
+   ]
+  },
+  {
+   "id": "food",
+   "label": "food or hunger",
+   "words": [
+    "appetite",
+    "eating",
+    "flavor",
+    "flavour",
+    "food",
+    "foods",
+    "gustatory",
+    "hunger",
+    "hungry",
+    "satiety",
+    "taste",
+    "tastes",
+    "tasting"
+   ]
+  },
+  {
+   "id": "smell",
+   "label": "smell",
+   "words": [
+    "odor",
+    "odors",
+    "odour",
+    "odours",
+    "olfaction",
+    "olfactory",
+    "smell",
+    "smells"
+   ]
+  },
+  {
+   "id": "sleep",
+   "label": "sleep",
+   "words": [
+    "dream",
+    "dreaming",
+    "dreams",
+    "insomnia",
+    "sleep",
+    "sleepiness",
+    "sleeping"
+   ]
+  },
+  {
+   "id": "self",
+   "label": "thinking about yourself",
+   "words": [
+    "introspection",
+    "self awareness",
+    "self concept",
+    "self esteem",
+    "self evaluation",
+    "self knowledge",
+    "self perception",
+    "self referential",
+    "self reflection",
+    "self related",
+    "self relevant"
+   ]
+  },
+  {
+   "id": "imagination",
+   "label": "imagination or creativity",
+   "words": [
+    "creative",
+    "creatively",
+    "creativity",
+    "imagery",
+    "imagination",
+    "imaginative",
+    "imagine",
+    "imagined",
+    "imagining"
+   ]
+  },
+  {
+   "id": "lying",
+   "label": "lying",
+   "words": [
+    "deceive",
+    "deception",
+    "deceptive",
+    "dishonest",
+    "dishonesty",
+    "honesty",
+    "liars",
+    "lie detection"
+   ]
+  },
+  {
+   "id": "numbers",
+   "label": "numbers and math",
+   "words": [
+    "arithmetic",
+    "calculation",
+    "calculations",
+    "math",
+    "mathematical",
+    "mathematics",
+    "numerical",
+    "numerosity"
+   ]
+  },
+  {
+   "id": "navigation",
+   "label": "finding your way",
+   "words": [
+    "navigate",
+    "navigating",
+    "navigation",
+    "navigational",
+    "route",
+    "routes",
+    "wayfinding"
+   ]
+  },
+  {
+   "id": "surprise",
+   "label": "mistakes or surprise",
+   "words": [
+    "error",
+    "errors",
+    "mistake",
+    "mistakes",
+    "surprise",
+    "surprised",
+    "surprising"
+   ]
+  },
+  {
+   "id": "meditation",
+   "label": "meditation or mindfulness",
+   "words": [
+    "meditating",
+    "meditation",
+    "meditative",
+    "meditators",
+    "mindful",
+    "mindfulness"
+   ]
+  }
+ ],
+ "model_topics": {
+  "fear": [
+   "fear_anxiety"
+  ],
+  "pain": [
+   "pain"
+  ],
+  "reward": [
+   "reward"
+  ],
+  "memory": [
+   "memory",
+   "working_memory"
+  ],
+  "language": [
+   "language"
+  ],
+  "movement": [
+   "movement"
+  ],
+  "vision": [
+   "vision"
+  ],
+  "social": [
+   "social"
+  ]
+ }
+}
