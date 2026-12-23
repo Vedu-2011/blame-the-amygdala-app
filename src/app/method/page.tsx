@@ -98,6 +98,7 @@ export default function Method() {
             </>
             : <p>Another 40 are sealed for one final score. It hasn’t been run yet.</p>}
           <p>On the {test.open.total} I built it with, it gets {test.open.right}. That isn’t a fair score, because I fixed the rules by looking at them. The first version got {test.open.first_try}.</p>
+          {test.sealed && <p>There are two 39s here. One is {test.open.right} right out of the {test.open.total} it was built with. The other is the {test.sealed.total} sealed sentences, minus the home page claim.</p>}
           <p>An AI labelled the sentences as too strong, fair or neither, and a second AI session agreed on {test.labels.same} of {test.labels.sentences}. No expert has checked those labels.</p>
         </div>
       </section>
