@@ -2,6 +2,7 @@
 import json
 from common import R
 J=lambda p:json.load(open(R/p))
+rep=J('data/no_repeats.json')
 c,r,la=J('data/counts.json'),J('data/model_results.json'),J('eval/label_agreement.json');g=J('data/guess_studies.json')
 T=[t['id'] for t in c['topics']];A={a['id']:a for a in c['areas']};N=c['studies']
 def wil(k,n,z=1.96):
@@ -44,6 +45,8 @@ Insula and love rests on {at('insula','love')['both']} studies, and its range in
 
 ## 2. The trained model
 It gets a study's points and nothing else, and names one of eight topics. Trained on {r['train_studies']:,} studies. Scored on {r['test_studies']:,} studies it had never seen. The settings were fixed before that score, and running `run.sh` again repeats the same score.
+
+**Added after the results (`checks/no_repeats.py`):** the released file lists {rep['repeated_rows']:,} points more than once for the same study. Without those repeats, a newly trained model scores {P(rep['without_repeats']['value'])} on the same studies ({rep['without_repeats']['right']} right, against {rep['as_released']['right']}). The table below is the first score.
 
 | | All {r['test_studies']:,} test studies | The {r['test_with_named_area']:,} with a point near a named area |
 |---|---|---|
