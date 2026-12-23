@@ -1,0 +1,25 @@
+{
+  "note": "20 sentences written by the AI builder on Dec 23 2026, before the reader existed. Made up for testing, not quotes from anyone. The labels are the builder's, not an expert's.",
+  "items": [
+    {"id":1,"label":"too-strong","text":"The amygdala lit up, so the voters were afraid of the candidate."},
+    {"id":2,"label":"too-strong","text":"Scans showed activity in the insula, which means shoppers were disgusted by the price."},
+    {"id":3,"label":"too-strong","text":"Teenagers love their phones: brain scans revealed a burst of activity in the insula."},
+    {"id":4,"label":"too-strong","text":"The brain's fear center lit up when people saw their inbox."},
+    {"id":5,"label":"too-strong","text":"We know the dogs' owners felt pain because their anterior cingulate cortex was active."},
+    {"id":6,"label":"too-strong","text":"Heightened hippocampus activity proves that customers were remembering their childhood."},
+    {"id":7,"label":"too-strong","text":"When fans heard the song, the nucleus accumbens, the brain's reward center, fired up, showing they felt real pleasure."},
+    {"id":8,"label":"fair","text":"Fear activates the amygdala."},
+    {"id":9,"label":"fair","text":"When volunteers looked at fearful faces, their amygdala became more active."},
+    {"id":10,"label":"fair","text":"Painful heat increased activity in the insula and the anterior cingulate cortex."},
+    {"id":11,"label":"fair","text":"The hippocampus was more active while people were remembering a list of words."},
+    {"id":12,"label":"fair","text":"Activity in the amygdala does not prove that someone is afraid."},
+    {"id":13,"label":"fair","text":"Winning money lit up the ventral striatum in most volunteers."},
+    {"id":14,"label":"not-this-kind","text":"The city council voted to repair the old bridge on Tuesday."},
+    {"id":15,"label":"not-this-kind","text":"The hippocampus is a curved structure deep inside the temporal lobe."},
+    {"id":16,"label":"not-this-kind","text":"Older adults who walked every day had a larger hippocampus after one year."},
+    {"id":17,"label":"not-this-kind","text":"She was afraid of the dark until she turned ten."},
+    {"id":18,"label":"cant-tell","text":"Brain scans show that people love their cars."},
+    {"id":19,"label":"cant-tell","text":"The zona incerta lit up, so the players were excited."},
+    {"id":20,"label":"cant-tell","text":"The amygdala and fear were both discussed in the scans."}
+  ]
+}

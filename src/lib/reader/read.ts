@@ -1,0 +1,178 @@
+import type { Hit, Lexicon, Reading, Span, Verdict } from "./types";
+
+/**
+ * The sentence reader. Plain rules, no language model, no network.
+ * The question it answers: does the sentence go from "this area was active" to "so they felt X"?
+ * Going from a known feeling or task to the area is the direction studies actually test.
+ */
+
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\?[\s-]+/g, "[\\s-]+");
+const all = (re: RegExp, text: string): Span[] =>
+  [...text.matchAll(new RegExp(re.source, "gi"))].map((m) => ({ start: m.index, end: m.index + m[0].length }));
+
+// "fear center": a nickname that already contains the leap.
+const NICKNAME =
+  /\b(?:brain(?:['’]s)?\s+)?(?:(?:own|so-called)\s+)?["“'‘]?(fear|pleasure|reward|love|pain|disgust|empathy|anger|memory|language|emotion(?:al)?|addiction|happiness|anxiety)[\s-]+(?:cent(?:er|re)s?|hubs?|spots?|headquarters)\b["”'’]?/;
+const NICK_AREA: Record<string, string[]> = {
+  fear: ["amygdala"], anxiety: ["amygdala"], anger: ["amygdala"], emotion: ["amygdala"], emotional: ["amygdala"],
+  pleasure: ["nucleus accumbens", "ventral striatum"], reward: ["nucleus accumbens", "ventral striatum"],
+  addiction: ["nucleus accumbens", "ventral striatum"], happiness: ["nucleus accumbens", "ventral striatum"],
+  love: ["insula", "anterior insula"], disgust: ["insula", "anterior insula"],
+  pain: ["insula", "anterior insula"], empathy: ["insula", "anterior insula"],
+  memory: ["hippocampus"], language: ["broca's area", "inferior frontal gyrus"],
+};
+
+const ACT =
+  /\b(?:lit|lights?|lighting|lighted)(?:\s+\w+){0,2}?\s+up\b|\b(?:light|lit)\s+(?=the\b)|\b(?:hyper|over|re)?-?(?:activ(?:e|ity|ities|ation|ations|ated|ates|ate|ating)|engag(?:e|es|ed|ing)|recruit(?:s|ed)?|fir(?:es|ed|ing)(?:\s+up)?|respon(?:d|ds|ded|se|ses|ding)|react(?:s|ed|ion|ions)?|spik(?:e|es|ed)|surg(?:e|es|ed)|ignit(?:es|ed)|switch(?:es|ed) on|turn(?:s|ed) on|kick(?:s|ed) in|blood flow|trigger(?:s|ed)?|stimulat(?:es|ed)|flar(?:es|ed)|glow(?:s|ed)?|buzz(?:es|ed|ing)?)\b/;
+
+const INFER =
+  /\b(?:which|that|this|it)\s+(?:means?|meant|proves?|proved|shows?|showed|suggests?|suggested|reveals?|revealed|indicates?|indicated|explains?|tells?\s+us)\b|\b(?:mean(?:s|t|ing)|prov(?:es|ed|ing|en)|proof|show(?:s|ed|ing)?\s+(?:that\s+)?(?=they|people|he|she|we|you|consumers|users|participants|subjects|volunteers|the\s)|suggest(?:s|ed|ing)?|reveal(?:s|ed|ing)?|indicat(?:es|ed|ing|ion)|evidence\s+(?:that|of|for)|signal(?:s|led|ling|ing)|signif(?:y|ies|ying)|betray(?:s|ed|ing)?|demonstrat(?:es|ed|ing)|confirm(?:s|ed|ing)?|a\s+(?:sure\s+)?(?:sign|marker|signature|hallmark|measure)\s+(?:of|that)|therefore|thus|hence|consequently|in\s+short|in\s+other\s+words|instead|tells?\s+us|is\s+why|that['’]s\s+why)\b|(?:,|;)?\s*\bso\b(?!\s+(?:much|many|far|called|that\s+the\s+scanner))(?=[\s,])/;
+
+// "They loved X because the insula lit up": the feeling comes first, the scan is offered as the proof.
+const BACKED_BY =
+  /\b(?:because|since|we\s+know|you\s+can\s+tell|judging\s+by|judging\s+from|according\s+to|as\s+shown\s+by|as\s+seen\s+in|based\s+on|evidenced\s+by|thanks\s+to)\b|:|—/;
+
+const GLOSS =
+  /\b(?:(?:is|are|was|were|been|has\s+been|often|also|commonly|long|strongly|closely|usually|typically|a|an|the|brain|region|area|part|parts|areas|regions|one|of|that)\s+)*(?:associated\s+with|linked\s+(?:to|with)|tied\s+to|connected\s+(?:to|with)|related\s+to|known\s+for|responsible\s+for|involved\s+in|(?:region|area|part)\s+(?:for|of)|the\s+seat\s+of|in\s+charge\s+of|where\s+(?:we|you)|(?:that\s+|which\s+)?(?:handles?|controls?|governs?|process(?:es)?|generates?|produces?|regulates?|drives?))\b/;
+
+const WHEN =
+  /\b(?:when(?:ever)?|while|as|during|after|before|in\s+response\s+to|in\s+reaction\s+to|exposed\s+to|shown|show(?:ed)?\s+(?:pictures|photos|images)|(?:who|they|people|participants|volunteers)\s+(?:saw|viewed|watched|heard|felt)|viewing|watching|looking\s+at|listening\s+to|seeing|hearing|asked\s+to|told\s+to|in\s+(?:people|participants|volunteers|patients)\s+(?:who|with))\b/;
+
+const NOT =
+  /\b(?:not|n['’]t|cannot|never|no\s+(?:proof|evidence|sign|guarantee)|rather\s+than|myth|isn['’]t|doesn['’]t|don['’]t|can['’]t|didn['’]t|wrong\s+to|mistake|too\s+simple|oversimpl\w+|leap)\b/;
+const MAYBE = /\b(?:may|might|could|possibly|perhaps|one\s+possib\w+|among\s+other|consistent\s+with)\b/;
+
+const STRUCTURE =
+  /\b(?:larger|bigger|smaller|thicker|thinner|shr[aiu]nk\w*|shrinks?|grew|grows?|volume|size|gr[ae]y\s+matter|white\s+matter|structure|shaped?|located|lies|sits|tissue|lesions?|damage[ds]?|removed|surgery|injur\w+|tumou?rs?|neurons?|cells|receptors?|mice|mouse|rats?|monkeys?|stroke|connect(?:ion|ions|ivity)|wired|wiring|implant\w*|electrodes?)\b/;
+const BRAIN = /\b(?:brains?|cortex|cortical|neural|neuro\w*|f?MRI|scans?|scanners?|lobes?|gyrus|sulcus|subcortical)\b/;
+const OTHER_AREA =
+  /\b(?:zona incerta|habenula|claustrum|(?:[a-z-]+\s+){0,2}(?:cortex|gyrus|sulcus|lobule|lobes?|nucleus|nuclei|striatum|thalamus|colliculus|cerebell\w+|brainstem|junction))\b/;
+
+/** Words whose plain meaning is a state of mind, even when there are no counts for them. */
+const STATE =
+  /\b(?:felt|feel(?:s|ing|ings)?|want(?:s|ed)?|crav\w+|excite\w*|happ(?:y|iness)|joy\w*|sad(?:ness)?|bored|boredom|jealous\w*|guilt\w*|asham\w+|shame|proud|pride|trust\w*|lying|lie[sd]?|hat(?:e|ed|red)|desire\w*|lov(?:e|es|ed|ing)|enjoy\w*|afraid|angry|anger|addict\w*|care[ds]?|believ\w+|think(?:s|ing)?)\b/;
+
+export function findAll(text: string, entries: { id: string; words: string[] }[]): Hit[] {
+  const hits: Hit[] = [];
+  for (const e of entries)
+    for (const w of e.words)
+      for (const m of text.matchAll(new RegExp(`(?<![\\w-])${esc(w)}(?![\\w])`, "gi")))
+        hits.push({ id: e.id, start: m.index, end: m.index + m[0].length, text: m[0] });
+  // Longest match wins where two overlap ("anterior insula" beats "insula").
+  hits.sort((a, b) => b.end - b.start - (a.end - a.start) || a.start - b.start);
+  const kept: Hit[] = [];
+  for (const h of hits) if (!kept.some((k) => h.start < k.end && k.start < h.end)) kept.push(h);
+  return kept.sort((a, b) => a.start - b.start);
+}
+
+export function read(raw: string, lex: Lexicon): Reading {
+  const text = raw.slice(0, 1200);
+  let areas = findAll(text, lex.areas);
+  let topics = findAll(text, lex.topics);
+  const out = (verdict: Verdict, rule: string, why: string, weak: Span[] = [], area = areas[0] ?? null, topic = topics[0] ?? null): Reading =>
+    ({ verdict, rule, why, weak, area, topic });
+
+  const nick = text.match(NICKNAME);
+  const nickSpan = nick ? { start: nick.index!, end: nick.index! + nick[0].length } : null;
+  if (nick && nickSpan) {
+    const word = nick[1].toLowerCase();
+    // The feeling inside "fear center" is part of the nickname, so it is not evidence of a tested feeling.
+    topics = topics.filter((t) => t.start >= nickSpan.end || t.end <= nickSpan.start);
+    const t = findAll(word === "emotional" ? "emotion" : word, lex.topics)[0];
+    if (t) topics.push({ ...t, ...nickSpan, text: nick[0] });
+    if (!areas.length) {
+      const a = lex.areas.find((x) => (NICK_AREA[word] ?? []).some((n) => x.words.includes(n)));
+      if (a) areas = [{ id: a.id, ...nickSpan, text: nick[0] }];
+    }
+  }
+
+  const acts = all(ACT, text);
+  const hasArea = areas.length > 0;
+  const state = topics.length > 0 || STATE.test(text);
+
+  if (!hasArea && !BRAIN.test(text) && !OTHER_AREA.test(text))
+    return out("not-this-kind", "no-brain", "It doesn’t name a brain area.");
+  if (!hasArea) {
+    if (OTHER_AREA.test(text) && acts.length && state)
+      return out("cant-tell", "unknown-area", "It names a brain area I have no study counts for.");
+    if (state && /scan|MRI|brain/i.test(text) && (INFER.test(text) || acts.length || /\bshow/i.test(text)))
+      return out("cant-tell", "no-area", "It leans on brain scans but never says which area was active.");
+    return out("not-this-kind", "no-area-no-claim", "It doesn’t say that one brain area was active.");
+  }
+
+  if (NOT.test(text) && state && (acts.length || nickSpan))
+    return out("fair", "says-not", "It warns against reading a feeling from one area, or says the link was not there.");
+
+  const identity = nickSpan && /\b(?:is|are|as|called|,)\s+(?:the|a|our|your)?\s*(?:brain['’]s\s+)?["“]?$/i.test(text.slice(0, nickSpan.start));
+  if (!acts.length && !identity) {
+    if (STRUCTURE.test(text)) return out("not-this-kind", "structure", "It is about the shape, size or health of the brain, not about what lit up in a scan.");
+    if (!state) return out("not-this-kind", "no-feeling", "It names a brain area but not a feeling or a task.");
+    const inf = text.match(INFER);
+    if (inf) return out("cant-tell", "no-activity", "It names an area and a feeling, but never says the area was active.");
+    const gl = text.match(GLOSS);
+    if (gl) return out("not-this-kind", "background", "It describes what an area is linked to. It doesn’t read anyone’s mind from a scan.");
+    return out("cant-tell", "no-activity", "It names an area and a feeling, but never says how they are connected.");
+  }
+
+  if (STRUCTURE.test(text) && !INFER.test(text) && !nickSpan)
+    return out("not-this-kind", "structure", "It is about the shape, wiring or health of the brain, not only about what lit up in a scan.");
+
+  const area = areas[0];
+  const act = acts.find((a) => Math.abs(a.start - area.end) < 80) ?? acts[0] ?? area;
+  const leapFrom = Math.min(area.start, act.start);
+  const seen = Math.max(area.end, Math.min(act.end, area.end + 80));
+
+  // 1. "... lit up, so / which means / proving ... FEELING"
+  for (const inf of all(INFER, text)) {
+    if (inf.start < Math.min(area.end, act.end)) continue;
+    const t = topics.find((x) => x.start >= inf.start && (!nickSpan || x.start !== nickSpan.start));
+    const stateAfter = STATE.test(text.slice(inf.end));
+    if (!t && !stateAfter) continue;
+    if (MAYBE.test(text.slice(inf.start))) return out("fair", "hedged", "It offers the feeling as one possibility, not as a fact.", [], area, t ?? null);
+    if (!t) return out("cant-tell", "unknown-feeling", "It jumps from an area to a feeling, but I have no study counts for that feeling.", [], area, null);
+    return out("too-strong", "area-so-feeling", "It starts from the area and concludes the feeling. One area can’t show that.", [{ start: inf.start, end: text.length }], area, t);
+  }
+
+  // 2. "They loved it because / : the insula lit up"
+  for (const b of all(BACKED_BY, text)) {
+    if (b.start > leapFrom) continue;
+    const t = topics.find((x) => x.end <= b.start) ?? (/we\s+know|tell|judging|according|based/i.test(text.slice(b.start, b.end)) ? topics.find((x) => x.end <= leapFrom) : undefined);
+    if (!t || WHEN.test(text.slice(0, t.start))) continue;
+    return out("too-strong", "feeling-because-area", "It uses the area as the proof of the feeling. One area can’t show that.", [{ start: 0, end: b.end }], area, t);
+  }
+
+  // 3. "Scans show people love X: ..." with the finding later is covered above. A nickname carries the leap by itself.
+  if (nickSpan) {
+    const t = topics.find((x) => x.start === nickSpan.start) ?? null;
+    if (!t) return out("cant-tell", "unknown-feeling", "The nickname claims a feeling I have no study counts for.", [], area, null);
+    // "Fear lights up the brain's fear center": the feeling itself was tested.
+    const tested = topics.find((x) => x.id === t.id && x !== t);
+    if (tested) return out("fair", "tested-feeling", "The feeling or task came first and the area was measured. That is what a scan study can show.", [], area, tested);
+    return out("too-strong", "nickname", "The nickname gives the area one job. Most areas have many.", [nickSpan], area, t);
+  }
+
+  if (!topics.length) {
+    if (STATE.test(text) && !WHEN.test(text)) return out("cant-tell", "unknown-feeling", "I have no study counts for the feeling in this sentence.", [], area, null);
+    return out("fair", "only-activity", "It says which area was active and stops there.", [], area, null);
+  }
+
+  // 4. "the insula, which is associated with love, lit up when they heard the phone"
+  const gloss = all(GLOSS, text).find((g) => topics.some((t) => t.start >= g.start && t.start - g.end < 60));
+  if (gloss) {
+    const t = topics.find((x) => x.start >= gloss.start)!;
+    const tested = topics.find((x) => x.id === t.id && (x.end <= gloss.start || x.start > t.end + 25));
+    if (tested) return out("fair", "tested-feeling", "The feeling or task came first and the area was measured. That is what a scan study can show.", [], area, tested);
+    return out("too-strong", "hint", "It names one feeling beside the area, so the reader makes the leap. The area does many jobs.", [{ start: gloss.start, end: t.end }], area, t);
+  }
+
+  // 5. The direction studies test: feeling or task first, or "when they felt X".
+  const before = topics.find((t) => t.end <= Math.max(leapFrom, act.start));
+  if (before) return out("fair", "feeling-then-area", "The feeling or task came first and the area was measured. That is what a scan study can show.", [], area, before);
+  const after = topics.find((t) => t.start >= seen);
+  if (after && WHEN.test(text.slice(Math.min(seen, after.start) - 1, after.end)))
+    return out("fair", "area-when-feeling", "It says what people were doing or feeling, then which area was active. That is what a scan study can show.", [], area, after);
+  if (after && /\b(?:equals?|is|was|of)\b/i.test(text.slice(seen, after.start)) === false && /\b(?:to|by|for|with)\b/i.test(text.slice(seen, after.start)))
+    return out("fair", "area-to-stimulus", "It says what people were shown or doing, then which area was active.", [], area, after);
+
+  return out("cant-tell", "unclear", "It names an area and a feeling, but I can’t tell which one it starts from.");
+}
