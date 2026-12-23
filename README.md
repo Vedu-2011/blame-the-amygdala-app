@@ -42,7 +42,15 @@ The counts, model and test sentences come from a separate data repo. `npm run da
 
 ## Sources
 
-Study data: [NeuroQuery](https://github.com/neuroquery/neuroquery_data) by Jérôme Dockès and colleagues, BSD-3-Clause ([paper](https://elifesciences.org/articles/53385)). The licence is in `public/data/NEUROQUERY-LICENSE.txt`. The idea of counting backwards from area to topic comes from [Poldrack, 2006](https://doi.org/10.1016/j.tics.2005.12.004) and [Neurosynth](https://doi.org/10.1038/nmeth.1635). The rest are on /method. None of them reviewed this.
+Study data: [NeuroQuery](https://github.com/neuroquery/neuroquery_data) by Jérôme Dockès and colleagues, BSD-3-Clause ([paper](https://elifesciences.org/articles/53385)). The license is in `public/data/NEUROQUERY-LICENSE.txt`. The idea of counting backwards from area to topic comes from [Poldrack, 2006](https://doi.org/10.1016/j.tics.2005.12.004) and [Neurosynth](https://doi.org/10.1038/nmeth.1635). The rest are on /method. None of them reviewed this.
+
+## License
+
+My code is under the [MIT License](LICENSE).
+
+The study data isn't mine. NeuroQuery's counts, study points and titles, and the brain drawn from them, stay under its own BSD-3-Clause license, copyright 2019 jeromedockes: `src/data/counts.json`, `public/data/studies.json`, `public/brain.bin`. The model in `public/data/model.json` was trained on that data. The extension carries both license texts.
+
+The fonts, Epilogue and Literata, are under the SIL Open Font License. The papers and atlases behind the area centers are credited on /method.
 
 ## How AI was used
 

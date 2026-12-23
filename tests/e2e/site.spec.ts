@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import counts from "../../src/data/counts.json" with { type: "json" };
+import model from "../../src/data/model-results.json" with { type: "json" };
 
 const area = (id: string) => counts.areas.find((a) => a.id === id)!;
 const watch = (page: Page) => { const bad: string[] = []; page.on("pageerror", (e) => bad.push(String(e))); page.on("console", (m) => m.type() === "error" && bad.push(m.text())); return bad; };
@@ -62,7 +63,9 @@ test("guess the study: you, then the model, then the next one", async ({ page })
   await noSideways(page);
   await pick.first().click();
   await expect(page.locator(".verdicts")).toContainText("You said");
-  await expect(page.locator(".paper a")).toHaveAttribute("href", /^https:/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fear");
+  await expect(page.locator(".paper a")).toHaveAttribute("href", "https://pubmed.ncbi.nlm.nih.gov/22227141/");
+  await expect(page.locator(".game-words")).toContainText("with words on its list in this title or abstract");
   await expect(page.locator(".chances li").first()).toContainText("%");
   await clean(page);
   await page.getByRole("button", { name: "Next study" }).click();
@@ -84,6 +87,15 @@ for (const path of ["/", "/guess/", "/method/", "/extension/"])
     }
     expect(bad).toEqual([]);
   });
+
+test("the method page compares the model and always saying memory on the same studies", async ({ page }) => {
+  await page.goto("/method/");
+  const one = (x: number) => `${(100 * x).toFixed(1)}%`;
+  const bars = page.locator("#model dl.scores").first();
+  await expect(bars.locator("b")).toHaveText([one(model.all_test.model.value), one(model.all_test.most_common_topic.value)]);
+  await expect(page.locator("#model")).toContainText(`all ${model.test_studies.toLocaleString("en-US")} studies`);
+  await expect(page.getByText(/always saying .memory/i)).toHaveCount(1);
+});
 
 test("reduced motion shows the fixed sentence at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });

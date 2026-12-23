@@ -8,6 +8,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 await build({ entryPoints: ["extension/src/page.ts", "extension/src/background.ts"], bundle: true, minify: true, format: "iife", target: "chrome114", outdir: out, alias: { "@": "./src" }, legalComments: "none" });
 cpSync("extension/manifest.json", `${out}/manifest.json`);
+cpSync("LICENSE", `${out}/LICENSE.txt`);
 cpSync("public/data/NEUROQUERY-LICENSE.txt", `${out}/NEUROQUERY-LICENSE.txt`);
 // The icon: a struck-out capital A.
 const b = await chromium.launch();

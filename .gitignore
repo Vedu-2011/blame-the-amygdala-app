@@ -12,3 +12,6 @@ next-env.d.ts
 .DS_Store
 # planning notes stay on the Mac
 docs/AUTOPLAN.md
+docs/GATE.md
+CLAUDE.md
+AGENTS.md
