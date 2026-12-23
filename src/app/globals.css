@@ -81,7 +81,7 @@ del { text-decoration: line-through; text-decoration-color: var(--pencil); text-
 
 .fear { background: var(--night); color: var(--light); display: grid; gap: 24px clamp(28px, 5vw, 90px); align-items: center; }
 .fear a:not(.btn) { color: var(--field); }
-.fear .huge { font: 900 clamp(150px, 29vw, 520px)/.74 var(--head); letter-spacing: -.075em; color: #ffd640; padding-top: .1em; }
+.fear .huge { font: 900 clamp(150px, 26vw, 470px)/.74 var(--head); letter-spacing: -.02em; color: #ffd640; padding-top: .1em; }
 .fear h2 { font-size: clamp(28px, 3.3vw, 54px); } .fear div { display: grid; gap: 18px; max-width: 620px; }
 .fear .btn.quiet { background: var(--field); color: var(--ink); }
 @media (min-width: 980px) { .fear { grid-template-columns: auto 1fr; } }

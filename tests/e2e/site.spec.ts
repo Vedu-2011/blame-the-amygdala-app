@@ -18,7 +18,7 @@ test("one tap fixes the famous claim, with both halves, and it copies", async ({
   expect(Date.now() - start).toBeLessThan(10_000);
   const said = (await honest.innerText()).replace(/\s+/g, " ").trim();
   const both = (counts.both as Record<string, Record<string, number>>).insula.love, lit = area("insula").lit, all = counts.topics.find((t) => t.id === "love")!.mention;
-  const pct = (x: number) => x.toFixed(1).replace(/\.0$/, "");
+  const pct = (x: number) => x.toFixed(1);
   expect(said).toContain(`${pct((100 * both) / lit)}%`);
   expect(said).toContain(`${pct((100 * all) / counts.studies)}%`);
   expect(said).toMatch(/never|don.t mention/i);

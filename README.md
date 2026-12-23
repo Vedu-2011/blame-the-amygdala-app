@@ -1,0 +1,46 @@
+# Blame the Amygdala
+
+Paste a sentence that blames one brain area for a feeling. It says whether the sentence goes too far, and rewrites it with counts from 13,459 published brain-scan studies.
+
+"The amygdala lit up, so they were afraid" reads a scan backwards. Scientists call that reverse inference. A study near the amygdala mentions fear, threat or anxiety 23% of the time, against 8.8% of all studies. So it's a real clue, and 77% never mention it. Every rewrite gives both halves.
+
+## What's here
+
+- **Home:** a famous 2011 claim gets fixed, then you fix your own.
+- **Guess the study:** a real study's points light up. You guess the topic, then a trained model guesses, in your browser.
+- **Chrome extension:** click it on a page. It marks brain claims and shows the honest sentence beside each.
+- **/method:** how it counts, how it reads a sentence, both test scores, and the limits.
+
+No language model, no API key, no account. What you paste stays in your browser.
+
+## Results
+
+| Test | Score | Compared with |
+|---|---|---|
+| Topic model, 1,244 unseen studies with a point near a named area | 44% right | 32% from the best single area, 18% always saying "memory" |
+| Sentence reader, 40 sealed sentences, scored once | 29 right | 17 for flagging any sentence with an area and a feeling |
+
+Forty sentences is a small test, and an AI wrote the labels. One of the 40 was the home page claim, which the reader had already seen. Without it: 28 and 16 of 39. On the 40 sentences the rules were built with, the reader gets 39, which isn't a fair score.
+
+## Run it
+
+```
+npm ci
+npm run ext      # builds the extension and its zip
+npm run build    # writes the site to out/
+npm start        # http://localhost:3180
+npm test         # reader, counts, and the model on all 80 studies
+npm run e2e      # needs a build, and Playwright's Chromium
+```
+
+The counts, model and test sentences come from a separate data repo. `npm run data` copies them in. The copies are already here, so you can skip it.
+
+## Sources
+
+Study data: [NeuroQuery](https://github.com/neuroquery/neuroquery_data) by Jérôme Dockès and colleagues, BSD-3-Clause ([paper](https://elifesciences.org/articles/53385)). The licence is in `public/data/NEUROQUERY-LICENSE.txt`. The idea of counting backwards from area to topic comes from [Poldrack, 2006](https://doi.org/10.1016/j.tics.2005.12.004) and [Neurosynth](https://doi.org/10.1038/nmeth.1635). The rest are on /method. None of them reviewed this.
+
+## How AI was used
+
+I built this with Claude Code, an AI coding tool. It wrote the code, ran the counts and labelled the test sentences. The trained model is a small classifier that runs in the browser.
+
+About published, group-level studies only. Not health advice.
