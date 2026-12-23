@@ -1,0 +1,30 @@
+{
+ "rows": 469260,
+ "repeated_rows": 51060,
+ "rows_left": 418200,
+ "studies_with_repeats": 2861,
+ "as_released": {
+  "right": 641,
+  "studies": 1459,
+  "value": 0.4393,
+  "low": 0.414,
+  "high": 0.4654,
+  "named_area": {
+   "value": 0.4373,
+   "low": 0.4092,
+   "high": 0.4646
+  }
+ },
+ "without_repeats": {
+  "right": 642,
+  "studies": 1459,
+  "value": 0.44,
+  "low": 0.4147,
+  "high": 0.4661,
+  "named_area": {
+   "value": 0.4373,
+   "low": 0.4092,
+   "high": 0.4654
+  }
+ }
+}

@@ -39,6 +39,15 @@ cd open-data
 .venv/bin/python checks/recount/r.py
 ```
 
+To train the model again without repeated points:
+
+```
+cd open-data
+.venv/bin/python checks/no_repeats.py
+```
+
+The released file has 469,260 rows of points. The paper counts 418,772. Without exact repeats within a study, 418,200 rows are left, and the model scores 44.0% instead of 43.9%. The answer is saved in `data/no_repeats.json`.
+
 ## What you can't check from here
 
 - **That the plan came first.** The dates are in the history of a private repo. There, sections 0 to 8 were committed on Dec 23, 2026 at 7:10 AM Pacific, before the counts, and haven't changed since. This public repo can't prove that, so you have my word for it.
@@ -49,7 +58,7 @@ The plan wasn't blind either. A rough trial earlier that day had already shown w
 
 ## What I changed for this copy
 
-- In the plan, my name became "the student", twice. Nothing else in it changed.
+- In the plan, my name became "the student", twice, and I added a dated note at the end about the number of points. Nothing else in it changed.
 - The second count and the sentence scorer now find their files inside this repo. The scorer also saves its rows for the open sentences.
 
 ## What I left out

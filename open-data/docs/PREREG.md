@@ -158,3 +158,8 @@ Added Dec 23, 2026, before the sealed sentences were scored:
 - I checked whether the app's code contains any sealed sentence. One does (`87e97066c5`, the well-known "love your iPhone" line). The app's builder picked it independently as the home-page example and as a test, so the reader was built with it.
 - The main score stays all 40, as planned. The score on the other 39 is reported beside it.
 - The reader scored is commit 05049d9 of the app repo, bundled with esbuild.
+
+Added Dec 23, 2026, about the 469,260 points in section 1:
+- 469,260 is the number of rows in the released coordinates file. The paper counts 418,772 locations ([Dockès et al. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7164961/)).
+- 51,060 of those rows repeat a point already listed for the same study. Without them 418,200 are left. That is close to the paper's count but not equal, and I don't know what explains the rest.
+- Repeats can't change the counts, because a study either has a point near an area or it doesn't. To see if they change the model, I took them out, trained again with the same script and settings, and scored it on the same 1,459 studies: 44.0% (642 right) against 43.9% (641 right). The score in the results is still the first one. This is `checks/no_repeats.py`.
