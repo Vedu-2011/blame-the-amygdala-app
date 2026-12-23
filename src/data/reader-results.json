@@ -15,6 +15,7 @@
     "strong": 13,
     "caught": 8,
     "wrong_flags": 3,
+    "baseline_caught": 9,
     "baseline_wrong_flags": 19,
     "without_home_quote": {
       "right": 28,

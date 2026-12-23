@@ -28,10 +28,25 @@ test("marks the leaps, leaves the fair ones, sends nothing, clears", async ({ vi
   for (const n of await page.locator(".note").all()) { await expect(n).toContainText("% mention"); await expect(n).toContainText("never mention it."); }
   expect(await page.locator(".sample").innerHTML()).toBe(before);
   expect(asked).toEqual([]);
-  const boxes = (await Promise.all((await page.locator(".note").all()).map((n) => n.boundingBox()))).map((b) => b!);
-  for (let i = 1; i < boxes.length; i++) expect(boxes[i].y).toBeGreaterThanOrEqual(boxes[i - 1].y + boxes[i - 1].height);
+  const seen = page.locator(".note:visible");
+  if (viewport!.width < 720) {
+    // On a phone the notes would cover the article, so there is one at a time and Next brings the next one.
+    await expect(seen).toHaveCount(1);
+    const first = await seen.innerText();
+    const next = page.getByRole("button", { name: "Next" });
+    await next.click(); // The first press goes to the first claim.
+    await expect(seen).toBeInViewport();
+    expect(await seen.innerText()).toBe(first);
+    await next.click();
+    await expect(seen).toHaveCount(1);
+    expect(await seen.innerText()).not.toBe(first);
+  } else {
+    await expect(seen).toHaveCount(3);
+    const boxes = (await Promise.all((await seen.all()).map((n) => n.boundingBox()))).map((b) => b!);
+    for (let i = 1; i < boxes.length; i++) expect(boxes[i].y).toBeGreaterThanOrEqual(boxes[i - 1].y + boxes[i - 1].height);
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  await page.locator(".note").first().scrollIntoViewIfNeeded();
+  await seen.first().scrollIntoViewIfNeeded();
   await page.screenshot({ path: `test-results/ext-${viewport!.width}.png` });
   await click();
   await expect(page.locator(".bar")).toHaveCount(0);

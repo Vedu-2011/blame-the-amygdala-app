@@ -11,7 +11,7 @@ export default function Extension() {
       </section>
       <section className="ext-page">
         <article className="sample">
-          <p className="small">A made-up article I wrote for testing. The study in it isn’t real.</p>
+          <p className="small">A made-up article for testing. The study in it isn’t real.</p>
           <h2>What your brain does in the checkout line</h2>
           <p>Twenty shoppers were scanned while they looked at photos of sale signs. The nucleus accumbens lit up, proving that they were addicted to discounts.</p>
           <p>Next they saw pictures of long lines. When shoppers felt anxious about the wait, their amygdala became more active.</p>

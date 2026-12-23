@@ -18,7 +18,7 @@ describe("rewrites", () => {
   });
   it("keeps the finding and drops the leap", () => {
     expect(one("The amygdala lit up, so the voters were afraid of the candidate.").fix!.kept).toBe("The amygdala lit up.");
-    expect(one("The brain's fear center lit up when people saw their inbox.").fix!.kept).toBe("The amygdala lit up when people saw their inbox.");
+    expect(one("The brain's fear center lit up when people saw their inbox.").fix!.kept).toBe("The amygdala (if that’s what “fear center” means) lit up when people saw their inbox.");
     expect(one("When fans heard the song, the nucleus accumbens, the brain's reward center, fired up.").fix!.kept).toBe("When fans heard the song, the nucleus accumbens fired up.");
     expect(one("The insula, which is associated with love, lit up when they heard the phone.").fix!.kept).toBe("The insula lit up when they heard the phone.");
     expect(one("They loved the ad because the insula lit up.").fix!.kept).toBe("The insula lit up.");

@@ -1,4 +1,5 @@
 import { check, type Checked } from "../../src/lib/check";
+import { compareLine, whyLine } from "../../src/lib/rewrite";
 
 /** Reads the page's own text, marks the leaps, and puts the honest sentence beside each one. Click again to clear. */
 const ID = "blame-the-amygdala";
@@ -7,18 +8,27 @@ const SKIP = "script,style,noscript,textarea,input,select,code,pre,nav,button,[c
 type W = Window & { __bta?: { clear(): void } };
 const w = window as W;
 
-type Found = { c: Checked; range: Range; block: HTMLElement };
+type Found = { c: Checked; range: Range; block: HTMLElement; nodes: Text[] };
 
-function blocks(): HTMLElement[] {
-  const root = document.body, all = root.querySelectorAll<HTMLElement>("p,li,blockquote,h1,h2,h3,h4,figcaption,dd,td");
-  return [...all].filter((e) => !e.closest(SKIP) && !e.querySelector("p,li,blockquote,td") && (e.textContent ?? "").trim().length > 20 && e.getClientRects().length > 0).slice(0, 4000);
+const BLOCK = "p,li,ul,ol,dl,table,blockquote,h1,h2,h3,h4,h5,h6,figcaption,dt,dd,td,th,div,section,article,main,aside,header,footer,figure,body";
+
+/** Every block that holds its own text, with just that text: a nested list or paragraph belongs to its own block. */
+function blocks(): Map<HTMLElement, Text[]> {
+  const own = new Map<HTMLElement, Text[]>(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode() as Text | null; n && own.size < 6000; n = walk.nextNode() as Text | null) {
+    const up = n.parentElement, block = up?.closest<HTMLElement>(BLOCK);
+    if (!up || !block || up.closest(SKIP)) continue;
+    const list = own.get(block);
+    if (list) list.push(n); else if (n.data.trim()) own.set(block, [n]);
+  }
+  return own;
 }
 
 /** Turns character positions in the block's text into a Range over its text nodes. */
-function rangeIn(block: HTMLElement, start: number, end: number): Range | null {
-  const walk = document.createTreeWalker(block, NodeFilter.SHOW_TEXT), r = document.createRange();
+function rangeIn(nodes: Text[], start: number, end: number): Range | null {
+  const r = document.createRange();
   let at = 0, open = false;
-  for (let n = walk.nextNode() as Text | null; n; n = walk.nextNode() as Text | null) {
+  for (const n of nodes) {
     const len = n.data.length;
     if (!open && start < at + len) { r.setStart(n, start - at); open = true; }
     if (open && end <= at + len) { r.setEnd(n, end - at); return r; }
@@ -35,6 +45,7 @@ button{border:0;border-radius:8px;background:#1530c9;color:#fff;font:700 14px/1.
 button.quiet{background:#ffe1db;color:#2a0713}
 button:focus-visible{outline:3px solid #ffd640;outline-offset:2px}
 .note{position:absolute;background:#ffc4bc;color:#2a0713;border-radius:10px;padding:14px 16px 12px;font:400 15px/1.45 Georgia,serif;box-shadow:0 10px 30px rgb(42 7 19/.24)}
+.note[hidden]{display:none}
 .note h2{margin:0 0 6px;font:800 19px/1.1 system-ui,sans-serif;letter-spacing:-.02em;color:#1530c9}
 .note p{margin:0 0 8px}.note strong{background:linear-gradient(transparent 60%,#ffd640 60%)}
 .note .why{font-size:13.5px;color:#6b2a38}
@@ -44,16 +55,18 @@ const el = (tag: string, cls = "", text = "") => { const e = document.createElem
 
 function run() {
   const found: Found[] = [];
-  let read = 0;
-  for (const block of blocks()) {
-    const text = block.textContent ?? "";
+  for (const [block, nodes] of blocks()) {
+    const text = nodes.map((n) => n.data).join("");
+    if (text.trim().length <= 20 || !block.getClientRects().length) continue;
     // Quick look first, so long pages stay fast.
     if (!/amygdal|insula|cortex|cingulate|striatum|accumbens|hippocamp|hypothalam|thalam|cerebell|caudate|putamen|gyrus|junction|precuneus|tegment|nigra|pole|pallid|[\w]+\s+(?:cent(?:er|re)|hub)s?\b|broca|wernicke/i.test(text)) continue;
-    read++;
     for (const c of check(text)) {
       if (c.reading.verdict !== "too-strong" || !c.fix) continue;
-      const range = rangeIn(block, c.start, c.start + c.text.length);
-      if (range) found.push({ c, range, block });
+      // A hospital's "pain center" is not a brain area, so a nickname alone needs the brain nearby.
+      const { rule, area, weak } = c.reading;
+      if (rule === "nickname" && area?.start === weak[0]?.start && !/\bbrain|neuro|fMRI|amygdal|insula|hippocamp|accumbens/i.test(text)) continue;
+      const range = rangeIn(nodes, c.start, c.start + c.text.length);
+      if (range) found.push({ c, range, block, nodes });
     }
   }
 
@@ -73,7 +86,7 @@ function run() {
   const H = (window as any).Highlight, reg = (CSS_ as any)?.highlights;
   const weak = found.map((f) => {
     const s = f.c.reading.weak[0];
-    return (s && rangeIn(f.block, f.c.start + s.start, f.c.start + s.end)) || f.range;
+    return (s && rangeIn(f.nodes, f.c.start + s.start, f.c.start + s.end)) || f.range;
   });
   if (H && reg && weak.length) reg.set(HIGHLIGHT, new H(...weak));
 
@@ -82,7 +95,7 @@ function run() {
     n.setAttribute("aria-label", `Honest sentence ${i + 1} of ${found.length}`);
     n.append(el("h2", "", "Too strong"));
     const p = el("p"); p.append(`${f.c.fix!.kept} ${f.c.fix!.odds} `, el("strong", "", f.c.fix!.rest));
-    n.append(p, el("p", "why", f.c.reading.why));
+    n.append(p, el("p", "why", [whyLine(f.c.reading), f.c.fix!.note, compareLine(f.c.fix!.halves)].filter(Boolean).join(" ")));
     const row = el("div", "row"), copy = el("button", "", "Copy"), hide = el("button", "quiet", "Hide");
     copy.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(f.c.fix!.full); copy.textContent = "Copied"; }
@@ -93,11 +106,15 @@ function run() {
     return { n, f };
   });
 
+  let at = -1;
   /** Beside the text when there is room, under the sentence when there isn't. Notes never sit on top of each other. */
   function place() {
     let floor = 0;
-    for (const { n, f } of notes) {
+    for (const [i, { n, f }] of notes.entries()) {
       if (!n.isConnected) continue;
+      // On a phone, one note at a time, so the article stays readable. Next moves on.
+      n.hidden = document.documentElement.clientWidth < 720 && i !== Math.max(at, 0);
+      if (n.hidden) continue;
       const b = f.block.getBoundingClientRect(), r = f.range.getBoundingClientRect(), vw = document.documentElement.clientWidth;
       const right = vw - b.right, left = b.left;
       const beside = Math.max(right, left) >= 270;
@@ -112,11 +129,10 @@ function run() {
 
   const bar = el("div", "bar"), say = el("span");
   bar.setAttribute("role", "status");
-  say.textContent = found.length ? `${found.length} brain ${found.length === 1 ? "claim goes" : "claims go"} too far here` : read ? "I found brain areas, but no sentence that goes too far" : "No brain areas named on this page";
+  say.textContent = found.length ? `${found.length} brain ${found.length === 1 ? "claim goes" : "claims go"} too far here` : "I didn’t find a brain claim here that I can say goes too far";
   const go = el("button", "", "Next"), stop = el("button", "quiet", "Clear");
-  let at = -1;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  go.addEventListener("click", () => { at = (at + 1) % found.length; const r = found[at].range.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - innerHeight / 3, behavior: calm ? "auto" : "smooth" }); });
+  go.addEventListener("click", () => { let tries = found.length; do at = (at + 1) % found.length; while (!notes[at].n.isConnected && --tries); place(); const r = found[at].range.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - innerHeight / (innerWidth < 720 ? 8 : 3), behavior: calm ? "auto" : "smooth" }); });
   bar.append(say); if (found.length) bar.append(go); bar.append(stop); root.append(bar);
 
   place();

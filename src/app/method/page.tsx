@@ -7,7 +7,7 @@ import readerResults from "@/data/reader-results.json";
 
 export const metadata: Metadata = { title: "Method", description: "Why one brain area can’t name a feeling, how the counts, the sentence rules and the model work, and where they fail." };
 
-const test = readerResults as unknown as Omit<typeof readerResults, "sealed"> & { sealed: null | { right: number; total: number; baseline: number; low: number; high: number; strong: number; caught: number; wrong_flags: number; baseline_wrong_flags: number; without_home_quote: { right: number; total: number; baseline: number } } };
+const test = readerResults as unknown as Omit<typeof readerResults, "sealed"> & { sealed: null | { right: number; total: number; baseline: number; low: number; high: number; strong: number; caught: number; wrong_flags: number; baseline_wrong_flags: number; baseline_caught: number; without_home_quote: { right: number; total: number; baseline: number } } };
 const pc = (x: number) => Math.round(100 * x);
 const one = (x: number) => (100 * x).toFixed(1);
 const num = (n: number) => n.toLocaleString("en-US");
@@ -83,7 +83,7 @@ export default function Method() {
           {test.sealed
             ? <>
               <p><strong>On {test.sealed.total} sentences kept sealed until the rules were finished, it got {test.sealed.right} right.</strong> A simple check, which flags any sentence naming both an area and a feeling, got {test.sealed.baseline}.</p>
-              <p>It caught {test.sealed.caught} of the {test.sealed.strong} sentences that were too strong, and wrongly flagged {test.sealed.wrong_flags} others. The simple check wrongly flagged {test.sealed.baseline_wrong_flags}.</p>
+              <p>It caught {test.sealed.caught} of the {test.sealed.strong} sentences that were too strong, and wrongly flagged {test.sealed.wrong_flags} others. The simple check caught {test.sealed.baseline_caught}, but wrongly flagged {test.sealed.baseline_wrong_flags}. It can never answer “fair as written”, so it can’t get those right.</p>
               <p>{test.sealed.total} sentences is a small test: the 95% range is {pc(test.sealed.low)}% to {pc(test.sealed.high)}%. One of them was the iPhone claim on the home page, which I had already seen. Without it the scores are {test.sealed.without_home_quote.right} and {test.sealed.without_home_quote.baseline} of {test.sealed.without_home_quote.total}.</p>
             </>
             : <p>Another 40 are sealed for one final score. It hasn’t been run yet.</p>}

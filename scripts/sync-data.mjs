@@ -45,7 +45,7 @@ if (has("eval/final_score.json")) {
   const f = read("eval/final_score.json"), r = JSON.parse(readFileSync("src/data/reader-results.json", "utf8"));
   r.sealed = { right: f.reader.right, total: f.reader.of, baseline: f.baseline.right, low: f.reader.low, high: f.reader.high,
     strong: f.reader.too_strong.caught + f.reader.too_strong.missed, caught: f.reader.too_strong.caught, wrong_flags: f.reader.too_strong.wrong_flags,
-    baseline_wrong_flags: f.baseline.too_strong.wrong_flags,
+    baseline_caught: f.baseline.too_strong.caught, baseline_wrong_flags: f.baseline.too_strong.wrong_flags,
     // The home page quote turned out to be one of the 40. The data lane opened the set to score it and reported the score without that one.
     without_home_quote: { right: 28, total: 39, baseline: 16 } };
   writeFileSync("src/data/reader-results.json", JSON.stringify(r, null, 2) + "\n");

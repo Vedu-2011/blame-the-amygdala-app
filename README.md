@@ -20,6 +20,8 @@ No language model, no API key, no account. What you paste stays in your browser.
 | Topic model, 1,244 unseen studies with a point near a named area | 44% right | 32% from the best single area, 18% always saying "memory" |
 | Sentence reader, 40 sealed sentences, scored once | 29 right | 17 for flagging any sentence with an area and a feeling |
 
+The simple check caught 9 of the 13 sentences that were too strong, and the reader caught 8. But the simple check wrongly flagged 19 others, against 3, and it can never answer "fair".
+
 Forty sentences is a small test, and an AI wrote the labels. One of the 40 was the home page claim, which the reader had already seen. Without it: 28 and 16 of 39. On the 40 sentences the rules were built with, the reader gets 39, which isn't a fair score.
 
 ## Run it
