@@ -17,9 +17,11 @@ No language model, no API key, no account. What you paste stays in your browser.
 
 | Test | Score | Compared with |
 |---|---|---|
-| Topic model, all 1,459 unseen studies | 43.9% right | 19.7% for always saying "memory" |
-| Topic model, the 1,244 of those with a point near a named area | 43.7% right | 31.6% from the best single area |
+| Topic model, 1,459 unseen studies | 43.9% right | 19.7% for always saying "memory" |
+| Topic model, the 1,244 of them with a point near a named area | 43.7% right | 31.6% from the best single area |
 | Sentence reader, 40 sealed sentences, scored once | 29 right | 17 for flagging any sentence with an area and a feeling |
+
+The topic model was trained and tested only on studies that mention exactly one of its eight topics. Real studies are often messier.
 
 The simple check caught 9 of the 13 sentences that were too strong, and the reader caught 8. But the simple check wrongly flagged 19 others, against 3, and it can never answer "fair".
 
@@ -48,7 +50,14 @@ Study data: [NeuroQuery](https://github.com/neuroquery/neuroquery_data) by J√©r√
 
 My code is under the [MIT License](LICENSE).
 
-The study data isn't mine. NeuroQuery's counts, study points and titles, and the brain drawn from them, stay under its own BSD-3-Clause license, copyright 2019 jeromedockes: `src/data/counts.json`, `public/data/studies.json`, `public/brain.bin`. The model in `public/data/model.json` was trained on that data. The extension carries both license texts.
+The study data isn't mine. It comes from NeuroQuery and stays under its own BSD-3-Clause license, copyright 2019 jeromedockes. These files hold it or are built from it:
+
+- `public/data/studies.json`: study titles and points
+- `public/brain.bin`: the brain, drawn from reported points
+- `src/data/counts.json`: counts I made from it. The extension and `public/extension-page.js` carry a copy.
+- `public/data/model.json`: the model I trained on it
+
+The extension zip holds both license texts. The 40 sentences in `tests/unit/open40.json` are short quotes from public web pages, each with its link. They belong to their authors, not to me.
 
 The fonts, Epilogue and Literata, are under the SIL Open Font License. The papers and atlases behind the area centers are credited on /method.
 

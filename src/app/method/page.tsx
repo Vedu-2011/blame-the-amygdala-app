@@ -106,7 +106,7 @@ export default function Method() {
       <section className="method dark" id="model">
         <h2>The trained model is right {pc(all.model.value)}% of the time</h2>
         <div className="prose">
-          <p>This one is AI. It learned from {num(results.train_studies)} studies to name a study’s topic, out of eight, from its points alone. I scored it on {num(results.test_studies)} studies it had never seen.</p>
+          <p>This one is AI. It learned from {num(results.train_studies)} studies to name a study’s topic, out of eight, from its points alone. I scored it on {num(results.test_studies)} studies it had never seen. I only used studies that mention exactly one of the eight topics, and real studies are often messier.</p>
         </div>
         <Bars rows={[["The model, using every point", all.model], [`Always saying “${results.most_common_topic}”`, all.most_common_topic]]} />
         <div className="prose">
@@ -117,7 +117,7 @@ export default function Method() {
         <Bars rows={[["The model, using every point", named.model], ["One area, the best one lit", named.one_area_best], ["One area, picked at random", named.one_area_average]]} />
         <div className="prose">
           <h3>Where it misses</h3>
-          <p>It leans on “memory”. It is weakest on {weakest.slice(0, 2).join(", ")} and {weakest[2]}.</p>
+          <p>It leans on “memory”. It is weakest on {weakest.slice(0, 2).join(", ")} and {weakest[2]}. These bars go back to all {num(results.test_studies)} studies.</p>
         </div>
         <dl className="scores">
           {recall.map(([t, r]) => (

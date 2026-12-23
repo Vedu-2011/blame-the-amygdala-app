@@ -62,7 +62,7 @@ export function Guess() {
                 : `The model said ${TOPIC[model.topic].toLowerCase()}. ${mine === study.topic ? "You were right." : model.topic === study.topic ? "The model was right." : "Both wrong."}`}
             </p>
             <p className="paper"><a href={study.link}>{study.title}</a></p>
-            <p className="small">Each topic has a word list. {TOPIC[study.topic]} is the only one of the eight with words on its list in this title or abstract.</p>
+            <p className="small">Each topic has a word list. {TOPIC[study.topic]} is the only one of the eight with words on its list in this title or abstract. Names of brain places don’t count.</p>
             <ol className="chances" aria-label="How sure the model was">
               {model.ranked.filter((r, i) => i < 3 || r.topic === study.topic).slice(0, 4).map((r) => (
                 <li key={r.topic} className={r.topic === study.topic ? "is-true" : ""}>
