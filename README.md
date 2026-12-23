@@ -31,13 +31,21 @@ So there are two 39s: 39 right out of the 40 it was built with, and the 40 seale
 
 ## Run it
 
+You need Node 22.12 or newer (but not 23).
+
 ```
 npm ci
 npm run ext      # builds the extension and its zip
 npm run build    # writes the site to out/
 npm start        # http://localhost:3180
-npm test         # reader, counts, and the model on all 80 studies
-npm run e2e      # needs a build, and Playwright's Chromium
+```
+
+`npm start` keeps running, so open a second terminal in the same folder for the tests:
+
+```
+npm test                          # reader, counts, and the model on all 80 studies
+npx playwright install chromium   # once, the browser for the next line
+npm run e2e                       # the site and the extension in that browser
 ```
 
 The plan, the counting and training scripts, and the row-by-row sentence scores are in [`open-data/`](open-data/README.md), with how to run them again. `npm run data` copies the numbers from there into the app. The copies are already here, so you can skip it.
