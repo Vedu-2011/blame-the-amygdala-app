@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { counts, halves } from "@/lib/counts";
 import { fairText, foundLine, headingFor, lookup, mostMentioned } from "@/lib/lookup";
+import { compareLine } from "@/lib/words";
 import open40 from "./open40.json";
 import first20 from "./first20.json";
 
@@ -13,7 +14,7 @@ describe("what it finds", () => {
   const CASES: [string, string[]][] = [
     ["The amygdala lit up, so the voters were afraid of the candidate.", ["amygdala / fear_anxiety"]],
     ["THE AMYGDALA LIT UP, SO VOTERS WERE AFRAID", ["amygdala / fear_anxiety"]],
-    ["When volunteers looked at fearful faces, their amygdala became more active.", ["amygdala / fear_anxiety"]],
+    ["When volunteers looked at fearful faces, their amygdala became more active.", ["amygdala / fear_anxiety", "amygdala / faces"]],
     ["The insula and the amygdala lit up, so the diners were disgusted.", ["insula / disgust", "amygdala / disgust"]],
     ["The insula lit up. So they loved it.", ["insula / love"]],
     ["The insula flared up.", ["insula / -"]],
@@ -21,6 +22,25 @@ describe("what it finds", () => {
     ["Oxidative stress harms the hippocampus.", ["hippocampus / -"]],
     ["The hospital opened a new pain center.", []],
     ["Brain scans show that people love their cars.", []],
+    // Every feeling or ability it names is looked up, feelings first.
+    ["The amygdala handles emotion and memory.", ["amygdala / memory", "amygdala / emotion"]],
+    // A nickname never replaces an area the sentence names itself.
+    ["The prefrontal cortex is the brain’s memory center.", []],
+    ["The claustrum, the brain’s love center, lit up.", []],
+    ["The periaqueductal gray is the brain’s pain center.", []],
+    // Everyday words that are not a feeling here.
+    ["The amygdala lies deep in the temporal lobe.", ["amygdala / -"]],
+    ["When they lied, the amygdala lit up.", ["amygdala / lying"]],
+    ["Some drugs act on the hippocampus to treat dementia.", ["hippocampus / -"]],
+    ["Researchers stress that the insula does many jobs.", ["insula / -"]],
+    ["Sound evidence ties the insula to nothing.", ["insula / -"]],
+    // Not about a brain at all.
+    ["The language center offers after-school activities.", []],
+    ["The insular community feared outsiders.", []],
+    ["Acc. to the report, people were afraid.", []],
+    ["The ACC lit up when they felt pain.", ["anterior cingulate cortex / pain"]],
+    // A heading is not part of the sentence under it.
+    ["Love at first sight\nThe insula lit up in every volunteer.", ["insula / -"]],
   ];
   for (const [t, want] of CASES) it(t, () => expect(found(t)).toEqual(want));
   it("calls a nickname a guess, in the sentence people copy too", () => {
@@ -33,6 +53,9 @@ describe("what it finds", () => {
     expect(lookup("Brain scans show that people love their cars.")[0].gap).toContain("doesn’t name a brain area");
     expect(lookup("The prefrontal cortex lit up when they lied.")[0].gap).toContain("too big");
     expect(lookup("The claustrum lit up when they woke.")[0].gap).toContain(`${counts.areas.length} areas`);
+    expect(lookup("The entorhinal cortex lit up when they slept.")[0].gap).toContain(`${counts.areas.length} areas`);
+    expect(lookup("The cortex lit up when they slept.")[0].gap).toContain("too big");
+    expect(lookup("The inferior frontal gyrus lit up when they spoke.")[0].gap).toContain("“left” or “right”");
   });
   it("copes with empty and very long text", () => {
     expect(lookup("").flatMap((l) => l.pairs)).toEqual([]);
@@ -55,16 +78,17 @@ describe("what it says", () => {
     expect(pairs("The insula lit up, so they loved it.")[0].top.map((h) => h.topic.id)).toContain("love");
   });
   it("never judges a sentence", () => {
-    for (const s of [...open40, ...first20.items]) for (const p of pairs(s.text))
-      expect(`${headingFor(p)} ${foundLine(p)} ${fairText(p)}`).not.toMatch(/too strong|too far|fair as written|wrong|\bleap\b|not this kind/i);
+    for (const s of [...open40, ...first20.items]) for (const l of lookup(s.text)) for (const said of [l.gap ?? "", ...l.pairs.map((p) => `${headingFor(p)} ${foundLine(p)} ${fairText(p)} ${p.halves ? compareLine(p.halves) : ""}`)])
+      expect(said).not.toMatch(/too strong|too far|fair as written|wrong|\bleap\b|not this kind/i);
   });
 });
 
 /** The old flags must not come back by accident, not even as code nobody sees. */
 describe("the shipped files", () => {
   const js = (d: string): string[] => (existsSync(d) ? readdirSync(d, { recursive: true, encoding: "utf8" }).filter((f) => /\.(?:js|html)$/.test(f)).map((f) => join(d, f)) : []);
-  it("hold no verdict", () => {
-    for (const f of [...js("out"), ...js("dist/extension"), "public/extension-page.js"])
+  // Skipped, not passed, when nothing is built yet.
+  for (const [name, files] of [["the site", js("out")], ["the extension", js("dist/extension")], ["the page script", ["public/extension-page.js"]]] as [string, string[]][]) it.skipIf(!files.length)(`${name} holds no verdict`, () => {
+    for (const f of files)
       expect(readFileSync(f, "utf8"), f).not.toMatch(/too[ -]strong|fair as written|not-this-kind/i);
   });
 });

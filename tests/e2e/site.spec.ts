@@ -112,7 +112,7 @@ test("the extension page's button shows a note for a selected sentence, then the
   const go = page.getByRole("button", { name: "Try it on this page" }), note = page.locator(".note");
   await go.click();
   await expect(note).toContainText("nucleus accumbens");
-  await expect(note).toBeInViewport();
+  await expect(note).toBeInViewport({ ratio: 0.95 });
   await page.evaluate(() => scrollTo(0, 0));
   await go.click();
   await expect(note).toContainText("% mention anxiety");

@@ -1,6 +1,6 @@
 # Blame the Amygdala
 
-Paste a sentence that blames one brain area for a feeling. It shows how many published brain-scan studies with a result there really mention that feeling, out of 13,459, and gives you a fair sentence to copy.
+Paste a sentence that blames one brain area for a feeling. It shows what share of the published brain-scan studies with a result there mention that feeling, next to the share of all 13,459 studies, and gives you a fair sentence to copy.
 
 "The amygdala lit up, so they were afraid" reads a scan backwards. Scientists call that reverse inference. A study near the amygdala mentions fear, threat or anxiety 23% of the time, against 8.8% of all studies. So it's a real clue, and 77% never mention it. Every fair sentence gives both halves.
 

@@ -17,12 +17,21 @@ export type Pair = {
 };
 export type Lookup = { text: string; start: number; words: { start: number; end: number }[]; pairs: Pair[]; more: number; gap: string | null };
 
+/** Signs that a sentence is about a brain or a scan, for words that also mean other things. */
+const BRAIN = /\bbrain|neuro|MRI|\bscan|\b(?:lit|lights?|lighting)\b|\bactiv(?:e|ates?|ated|ating|ation|ations|ity)\b/i;
 const NEXT_PART = /^(?:so\b|therefore|thus|in short|in other words|instead\b|(?:that|this|it|which) (?:means?|proves?|shows?|suggests?|tells us|is why)|that[’']s why|the (?:conclusion|result|verdict)\b)/i;
 const MOST = 4;
 const END = "One active area can’t show on its own what someone felt or thought.";
 /** "fear or threat" is a narrower copy of "fear, threat or anxiety", so listing both would count the same words twice. */
 const COPY = "fear_threat";
 const rank = new Map(lexicon.topics.map((t) => [t.id, t.rank ?? 0]));
+
+const NO_COUNTS = `I don’t have counts for the brain area it names. I have them for ${counts.areas.length} areas, listed on the method page.`;
+/** Everyday words that mean something else before these: "lies deep in", "stress that". */
+const NOT_A_FEELING: [RegExp, RegExp][] = [
+  [/^(?:lies?|lying)$/i, /^\s+(?:just\s+)?(?:deep|beneath|under|below|above|in|inside|near|behind|within|between|next|at|on|close|along)\b/i],
+  [/^stress$/i, /^\s+that\b/i],
+];
 
 const list = (a: string[]) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
 const once = (hits: Hit[]) => hits.filter((h, i) => hits.findIndex((x) => x.id === h.id) === i);
@@ -32,35 +41,49 @@ export function mostMentioned(area: string, n: number): Halves[] {
 }
 
 function find(text: string): { areas: Hit[]; topics: Hit[]; nickname: string | null } {
-  let areas = findAll(text, lexicon.areas);
+  let areas = findAll(text, lexicon.areas)
+    // "acc. to the report" and "an insular town" are not brain areas.
+    .filter((a) => !/^(?:acc|pcc|ofc|vta|tpj)$/i.test(a.text) || a.text === a.text.toUpperCase())
+    .filter((a) => a.text.toLowerCase() !== "insular" || BRAIN.test(text));
   let topics = findAll(text, lexicon.topics).filter((t) => !areas.some((a) => t.start < a.end && a.start < t.end))
+    .filter((t) => !NOT_A_FEELING.some(([word, after]) => word.test(t.text) && after.test(text.slice(t.end))))
+    .filter((t) => !(/^treats?$/i.test(t.text) && /\b(?:to|can|could|may|might|will|would|that|which|drugs?|doctors?|they|we)\s+$/i.test(text.slice(0, t.start))))
+    .filter((t) => !(/^sound$/i.test(t.text) && /^\s+(?:evidence|science|advice|judge?ment|reason\w*|sleep|argument|method\w*)\b/i.test(text.slice(t.end))))
     // "Oxidative stress" is chemistry inside cells and the "nervous system" is wiring. Neither is a feeling.
     .filter((t) => !(t.text.toLowerCase() === "nervous" && /^[\s-]+systems?\b/i.test(text.slice(t.end))))
     .filter((t) => !/\boxidative[\s-]{1,3}$/i.test(text.slice(Math.max(0, t.start - 14), t.start)));
   let nickname: string | null = null;
   const nick = text.match(new RegExp(NICKNAME.source, "i"));
   // A hospital's "pain center" is not a brain area, so a nickname needs the brain or a scan nearby.
-  if (nick && (areas.length || /\bbrain|neuro|MRI|\bscan|\b(?:lit|lights?|lighting)\b|activ/i.test(text))) {
+  if (nick && (areas.length || BRAIN.test(text))) {
     const word = nick[1].toLowerCase(), at = { start: nick.index!, end: nick.index! + nick[0].length };
     const t = findAll(word === "emotional" ? "emotion" : word, lexicon.topics)[0];
     topics = topics.filter((x) => x.start >= at.end || x.end <= at.start);
     if (t) topics.unshift({ ...t, ...at, text: nick[0] });
     const a = lexicon.areas.find((x) => (NICK_AREA[word] ?? []).some((n) => x.words.includes(n)));
-    if (!areas.length && a) {
+    // "The claustrum, the brain's love center" names its own area, so guessing another one would be wrong.
+    const outside = `${text.slice(0, at.start)} , ${text.slice(at.end)}`;
+    if (!areas.length && a && !named(outside) && !broadIn(outside)) {
       nickname = nick[0].replace(/^brain(?:['’]s)?\s+/i, "").replace(/^(?:own|so-called)\s+/i, "").replace(/["“”'‘’]/g, "").toLowerCase();
       areas = [{ id: a.id, ...at, text: nick[0] }];
     }
   }
   areas = once(areas);
   // A named feeling comes before a loose word ("emotion") or a thing people were shown ("faces").
-  const best = Math.max(...topics.map((t) => rank.get(t.id)!));
-  return { areas, topics: once(topics.filter((t) => rank.get(t.id) === best)), nickname };
+  return { areas, topics: once(topics).sort((a, b) => rank.get(b.id)! - rank.get(a.id)!), nickname };
 }
 
+const broadIn = (text: string) => findAll(text, [{ id: "broad", words: lexicon.tooBroad ?? [] }])[0];
+const named = (text: string) => text.match(new RegExp(OTHER_AREA.source, "i"))?.[0];
+
 function gapIn(text: string): string {
-  const broad = findAll(text, [{ id: "broad", words: lexicon.tooBroad ?? [] }])[0];
+  if (/\binferior frontal (?:gyrus|cortex)\b/i.test(text)) return "I count the left and right inferior frontal gyrus apart, and this doesn’t say which one. Add “left” or “right” to look it up.";
+  const broad = broadIn(text), other = named(text);
+  // "Entorhinal cortex" is a place of its own, not the whole cortex.
+  const own = other && !/\s/.test(broad?.text ?? "") && other.split(/\s+/).slice(0, -1).some((w) => !/^(?:the|an?|this|that|their|his|her|your|our|its|whole|entire|human|brain|of|in|and|cerebral|outer)$/i.test(w));
+  if (own) return NO_COUNTS;
   if (broad) return `“${broad.text}” is too big, or too loosely defined, for one count. A sentence that names a smaller part, like the amygdala, can be counted.`;
-  if (new RegExp(OTHER_AREA.source, "i").test(text)) return `I don’t have counts for the brain area it names. I have them for ${counts.areas.length} areas, listed on the method page.`;
+  if (other) return NO_COUNTS;
   return "It doesn’t name a brain area, so there is nothing to count. Look for the name of the area in the story, then paste that sentence.";
 }
 
@@ -86,7 +109,7 @@ export const headingFor = (p: Pair) => (p.halves ? `${p.halves.mention}% mention
 function one(text: string, start: number): Lookup {
   const { areas, topics, nickname } = find(text);
   if (!areas.length) return { text, start, words: [], pairs: [], more: 0, gap: gapIn(text) };
-  const all = areas.flatMap((a) => (topics.length ? topics.map((t) => pair(a, t, nickname)) : [pair(a, null, nickname)]));
+  const all = (topics.length ? topics : [null]).flatMap((t) => areas.map((a) => pair(a, t, nickname)));
   const words = [...areas, ...topics].map(({ start, end }) => ({ start, end })).sort((a, b) => a.start - b.start).filter((w, i, l) => !i || w.start >= l[i - 1].end);
   return { text, start, words, pairs: all.slice(0, MOST), more: Math.max(0, all.length - MOST), gap: null };
 }

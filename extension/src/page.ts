@@ -20,7 +20,7 @@ button:focus-visible,.note:focus-visible{outline:3px solid #ffd640;outline-offse
 .note .row{display:flex;gap:8px;flex-wrap:wrap}
 .note .row+h2{margin-top:18px}`;
 
-const MOST = 4;
+const MOST = 4, LONGEST = 20000;
 const el = (tag: string, cls = "", text = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
 function run() {
@@ -69,7 +69,8 @@ function run() {
     if (inside && !inside.isCollapsed && root.contains(inside.anchorNode)) return;
     // An empty selection leaves the note open, so a click on Copy doesn't close it.
     if (!s || s.isCollapsed || !s.rangeCount) { if (!note) last = ""; return; }
-    const text = s.toString().replace(/\s+/g, " ").trim();
+    // Line breaks stay, so a heading is not read as part of the sentence under it.
+    const text = s.toString().replace(/[^\S\n]+/g, " ").trim();
     if (!text || text === last) return;
     last = text; hide();
     const all = lookup(text), pairs = all.flatMap((l) => l.pairs);
@@ -80,15 +81,22 @@ function run() {
     if (pairs.length) for (const p of pairs.slice(0, MOST)) note.append(...block(p));
     else note.append(el("h2", "", "Nothing to count here"), el("p", "", all.length > 1 ? "None of these sentences names a brain area I can count." : all[0]?.gap ?? ""), el("div", "row"));
     if (pairs.length > MOST || all.some((l) => l.more)) note.append(el("p", "why", "There is more in this selection. Select a shorter piece to see it."));
+    if (text.length > LONGEST) note.append(el("p", "why", "This selection is very long, so I read only the first part."));
     const close = el("button", "quiet", "Hide");
-    close.addEventListener("click", () => hide());
+    // The selection goes too: dragging over text that is still selected would move it, not select it again.
+    close.addEventListener("click", () => { hide(); getSelection()?.removeAllRanges(); });
     [...note.querySelectorAll(".row")].pop()!.append(close);
     root.append(note);
     say.textContent = "Select another sentence";
     place();
   }
 
-  const soon = () => { clearTimeout(timer); if (!held) timer = window.setTimeout(look, 300); };
+  const soon = () => {
+    clearTimeout(timer);
+    // A new drag starts by emptying the selection. After Hide, the same sentence can then be looked up again.
+    if (!note && getSelection()?.isCollapsed) last = "";
+    if (!held) timer = window.setTimeout(look, 300);
+  };
   const down = () => { held = true; }, up = () => { held = false; soon(); };
   const on: [EventTarget, string, () => void][] = [[document, "selectionchange", soon], [window, "pointerdown", down], [window, "pointerup", up], [window, "pointercancel", up], [window, "resize", place]];
   for (const [t, k, f] of on) t.addEventListener(k, f, true);

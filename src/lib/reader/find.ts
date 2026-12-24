@@ -18,7 +18,7 @@ export const NICK_AREA: Record<string, string[]> = {
 
 /** Named places there are no counts for. */
 export const OTHER_AREA =
-  /\b(?:zona incerta|habenula|claustrum|(?:[a-z-]+\s+){0,2}(?:cortex|gyrus|sulcus|lobule|lobes?|nucleus|nuclei|striatum|thalamus|colliculus|cerebell\w+|brainstem|junction))\b/;
+  /\b(?:zona incerta|habenula|claustrum|periaqueductal gr[ae]y|(?:[a-z-]+\s+){0,2}(?:cortex|gyrus|sulcus|lobule|lobes?|nucleus|nuclei|striatum|thalamus|colliculus|cerebell\w+|brainstem|junction))\b/;
 
 export function findAll(text: string, entries: { id: string; words: string[] }[]): Hit[] {
   const hits: Hit[] = [];
