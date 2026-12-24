@@ -44,3 +44,14 @@ Scored Dec 24, 2026, by the session that built it, so read it as less independen
 | Potential Impact, 20 | **FALLS SHORT, by less** | A reader no longer has to pick the sentence first. It still misses many sentences, the extension still installs by hand, and nobody has tested whether it changes what readers believe. |
 | Research and Execution, 15 | **FITS** | Nothing changed here. |
 | Presentation, 10 | **FITS** | Same style, one new example button. 20,000 characters took under 1 second in the browser at a quarter of normal speed. |
+
+## After job 140 (it asks instead of guessing). Not live yet, preview only
+**Still falls short on one line of five, Potential Impact, by less. The other four fit.** Scored by the session that built it.
+
+| Line | Result | Why |
+|---|---|---|
+| Scientific Accuracy, 30 | **FITS, a little stronger** | Every count is the same. On 100 new sentences it showed 0 wrong numbers without asking. The lookup that guessed showed 5 on the same ones. |
+| Innovation, 25 | **FITS** | It shows what it read, each half can be changed, and it asks before any number. |
+| Potential Impact, 20 | **FALLS SHORT, by less** | A reader can get to the right counts in 2 taps on 36 of 100, against 22 for the old lookup alone. The target was 60, so it missed. For 62 of 100 I have no counts that fit. No person has tested it, and the extension still installs by hand. |
+| Research and Execution, 15 | **FITS** | Fifth blind test, plan and target first, scored once, a missed target reported. |
+| Presentation, 10 | **FITS** | The first screen and the look are the same. One more step before the answer when it isn't sure. |

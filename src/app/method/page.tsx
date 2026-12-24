@@ -5,12 +5,14 @@ import { TOPIC } from "@/lib/model";
 import results from "@/data/model-results.json";
 import readerResults from "@/data/reader-results.json";
 import lookupResults from "@/data/lookup-results.json";
+import askResults from "@/data/ask-results.json";
 
 export const metadata: Metadata = { title: "Method", description: "Why one brain area can’t name a feeling, how the counts, the sentence lookup and the model work, and where they fail." };
 
 const test = readerResults as unknown as { sealed: { right: number; total: number; baseline: number; strong: number; caught: number; wrong_flags: number } };
 const real = readerResults.real_text;
-const looked = lookupResults.main, none = lookupResults.none_split, [wider, unsure, last] = lookupResults.tried;
+const looked = lookupResults.main, [wider, unsure, last] = lookupResults.tried;
+const asked = askResults.main, goal = askResults.target, nobody = asked.no_pair_both_accept.count;
 const pc = (x: number) => Math.round(100 * x);
 const one = (x: number) => (100 * x).toFixed(1);
 const num = (n: number) => n.toLocaleString("en-US");
@@ -83,18 +85,24 @@ export default function Method() {
       <section className="method pink" id="sentences">
         <h2>How it looks up a sentence</h2>
         <div className="prose">
-          <p>Plain word lists, no language model. They look for the brain area in your sentence, and the feeling or ability it names. Then I show how many studies with a result there mention it, next to all studies.</p>
-          <p>It doesn’t say whether your sentence is right. It shows the words it picked, so you can see when it picked the wrong ones. A nickname like “fear center” is a guess at the area, and it says so.</p>
+          <p>Plain word lists, no language model. They look for the brain area in your sentence, and the feeling or ability it names. It shows you what it read, with a button to change each one.</p>
+          <p><strong>If it isn’t sure, it asks.</strong> You see no number until both are settled. A nickname like “fear center” could mean more than one area, so it asks. If I have no counts for what you mean, it says so.</p>
+          <p>Then I show how many studies with a result there mention it, next to all studies. It doesn’t say whether your sentence is right.</p>
           <p>The lookup runs on your device. What you paste is never sent or saved.</p>
-          <h3>How often it is right</h3>
-          <p><strong>On {lookupResults.sentences} new sentences, {looked.right.count} were right and {looked.wrong.count} were wrong. {looked.none.count} got no full answer.</strong> Each sentence ties a place in the brain to a feeling or ability. “Right” means the first answer had both the right area and the right feeling. That is {pc(looked.right.share)}% right ({span(looked.right)}), {pc(looked.wrong.share)}% wrong ({span(looked.wrong)}) and {pc(looked.none.share)}% with no full answer ({span(looked.none)}). The ranges are 95% ranges.</p>
-          <p>For {none["nothing to count"]} of the {looked.none.count}, the sentence had nothing I have counts for, like “the frontal lobe”. For the other {looked.none.count - none["nothing to count"]}, an AI labeller matched it to something I count, and the lookup didn’t. “Right” includes a second topic the labellers accepted: {lookupResults.right_on_a_second_topic} of the {looked.right.count} matched that one, not the main one.</p>
-          <p><strong>I tried three times to make it answer more. Each version missed the target I had set, so I kept the first one.</strong> I tested each on 100 new sentences, and ran the first lookup on the same ones.</p>
-          <p>With many more names it got {wider.right} right but {wider.wrong} wrong, against {wider.first.right} and {wider.first.wrong} for the first. My target was at least {wider.target.right} right and at most {wider.target.wrong} wrong.</p>
-          <p>Then I made it say when it couldn’t tell. It got {unsure.right} right, {unsure.wrong} wrong and {unsure.both} where it showed more than one, against {unsure.first.right} and {unsure.first.wrong}. The target was {unsure.target.right} and {unsure.target.wrong}. That was a little better than the first, but two AI sessions that tried to break it then found confident wrong answers.</p>
-          <p>So I fixed those and tested again. It got {last.right} right, {last.wrong} wrong and {last.both} where it showed more than one, against {last.first.right} and {last.first.wrong}. The target was the same. A wrong answer is worse here than no answer.</p>
-          <p>The {lookupResults.sentences} are those three sets, plus the 100 from the first test. I decided to add them up after the last test.</p>
-          <p>The sentences came from children’s science articles, plain summaries of papers, and Wikipedia. None were news, ads or social posts. An AI chose them and wrote the labels, and no person has checked them.</p>
+          <h3>Does asking work?</h3>
+          <p><strong>On {askResults.sentences} new sentences it never showed a wrong number without asking first. But only {asked.right_in_2_taps.count} could get to the right counts in 2 taps or fewer. My target was {goal.right_in_2_taps_at_least}, so it missed.</strong> The 95% ranges are 0% to {pc(asked.wrong_without_asking.high)}% wrong and {span(asked.right_in_2_taps)} right.</p>
+          <p>For {nobody} of them there was nothing right to tap. Most name no exact area, like “brain circuits”, or one too big for a single count, like the prefrontal cortex. Of the other {askResults.both_labellers_share_a_pair}, {askResults.of_those_right_in_2_taps.count} took 2 taps or fewer.</p>
+          <p>The old lookup, which guessed, got {askResults.guessed.right} right and {askResults.guessed.wrong} wrong on the same sentences, and had no full answer for {askResults.guessed.none}.</p>
+          <p>No person took this test. A script tapped the choices that two AI labellers both accepted. You might not know which area a story means, and you can still pick the wrong one. The sentences came from NIH pages, plain summaries of papers, and Wikipedia. None were news, ads or social posts. An AI chose them, and no person has checked the labels.</p>
+          <h3>Before, it guessed</h3>
+          <p>The old lookup picked an area and a feeling by itself. On {lookupResults.sentences} other sentences it got {looked.right.count} right ({span(looked.right)}) and {looked.wrong.count} wrong ({span(looked.wrong)}), and had no full answer for {looked.none.count}.</p>
+          <p>I tried three times to make it answer more. Each version was tested on 100 new sentences, and each missed its target:</p>
+          <ul className="limits">
+            <li>Many more names: {wider.right} right and {wider.wrong} wrong. The target was {wider.target.right} and at most {wider.target.wrong}.</li>
+            <li>Saying when it couldn’t tell: {unsure.right} right and {unsure.wrong} wrong. The target was {unsure.target.right} and at most {unsure.target.wrong}.</li>
+            <li>More fixes: {last.right} right and {last.wrong} wrong. The target was the same.</li>
+          </ul>
+          <p>So I stopped trying to guess better, and made it ask.</p>
           <h3>What I took out</h3>
           <p><strong>I tried automatic flags. Most were wrong, so I took them out.</strong> An earlier version read each sentence and marked the ones it thought went too far.</p>
           <p>I ran it on {num(real.sentences)} new sentences from papers, Wikipedia and NIH pages. It flagged {real.now.flags}, and {real.now.wrong} of those flags were wrong. The version before that was wrong on {real.before.wrong} of {real.before.flags}. Both got the same {real.now.right} right.</p>

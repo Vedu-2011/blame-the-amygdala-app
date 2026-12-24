@@ -41,7 +41,9 @@ copy("data/guess_studies.json", "public/data/studies.json", (g) => ({
   studies: firstUp(g.studies).map((s) => ({ id: s.id, title: s.title, link: s.link, topic: s.topic, guess: s.model_guess, points: s.points })),
 }));
 copy("data/model_results.json", "src/data/model-results.json");
-// The app keeps its first lookup. Its score is the sum of four sets of 100. Beside it: the three changed lookups that missed their targets, each on its own set.
+// The app asks now. This is its one blind score, beside the lookup that guessed on the same 100 sentences.
+copy("real-text/ask-v1/results.json", "src/data/ask-results.json", (r) => ({ ...r, guessed: read("real-text/ask-v1/results-old.json") }));
+// The lookup that guessed. Its score is the sum of four sets of 100. Beside it: the three changed lookups that missed their targets, each on its own set.
 copy("real-text/lookup-v4/first-lookup-all.json", "src/data/lookup-results.json", (r) => {
   const n = (m) => Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v.count]));
   const tried = (d, right, wrong) => ({ target: { right, wrong }, ...n(read(`real-text/${d}/results.json`).main), first: n(read(`real-text/${d}/results-old.json`).main) });

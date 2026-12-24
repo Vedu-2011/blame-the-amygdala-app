@@ -8,9 +8,9 @@ It doesn't say whether your sentence is right. I tried automatic flags, most wer
 
 ## What's here
 
-- **Home:** a famous 2011 claim gets fixed, then you look up your own.
+- **Home:** a famous 2011 claim gets fixed, then you look up your own. It shows the area and feeling it read, with a button to change each. If it isn't sure, it asks before it shows a number.
 - **Guess the study:** a real study's points light up. You guess the topic, then a trained model guesses, in your browser.
-- **Chrome extension:** click it, then select a sentence about the brain. A note shows the counts and the fair sentence. It marks nothing by itself.
+- **Chrome extension:** click it, then select a sentence about the brain. A note shows what it read, asks if it isn't sure, then shows the counts and the fair sentence. It marks nothing by itself.
 - **/method:** how it counts, how it looks up a sentence, the flags I took out, the test results, and the limits.
 
 No language model, no API key, no account. What you paste stays in your browser.
@@ -21,7 +21,8 @@ No language model, no API key, no account. What you paste stays in your browser.
 |---|---|---|
 | Topic model, 1,459 unseen studies | 43.9% right | 19.7% for always saying "memory" |
 | Topic model, the 1,244 of them with a point near a named area | 43.7% right | 31.6% from the best single area |
-| Sentence lookup, 400 new sentences in four sets of 100 | 124 right, 20 wrong, 256 no full answer | nothing |
+| Sentence lookup that asks, 100 new sentences | 36 right in 2 taps or fewer, 0 wrong without asking | 22 right and 5 wrong for the old lookup, which guessed |
+| The old lookup, which guessed, 400 other sentences | 124 right, 20 wrong, 256 no full answer | nothing |
 | Automatic flags (taken out), first version, 40 sealed sentences, scored once | 29 right | 17 for flagging any sentence with an area and a feeling |
 
 The study file lists some points more than once. I took out the exact repeats within each study and trained again: 44.0%, against 43.9%.
@@ -30,18 +31,31 @@ The topic model was trained and tested only on studies that mention exactly one 
 
 ### The lookup
 
-The app uses my first lookup. On 400 new sentences it was right on 124, wrong on 20, and had no full answer for 256. The 95% ranges are 27% to 36% right, 3% to 8% wrong and 59% to 69% no full answer.
+It shows the area and the feeling it read. If it isn't sure of one, it asks, and shows no number until both are settled.
+
+**It never showed a wrong number without asking, and it still missed its target.** On 100 new sentences: 36 right in 2 taps or fewer, 0 wrong without asking. The target, set first, was at least 60 right and at most 2 wrong. The 95% ranges are 27% to 46% right and 0% to 4% wrong.
+
+- For 62 of the 100 there was nothing right to tap, because the two labellers shared no area and feeling that I count. Most name no exact area, or one too big for a single count.
+- For the other 38, 36 took 2 taps or fewer and 2 took 3.
+- It settled both halves by itself on only 5 of the 100, so the 0 comes mostly from asking.
+- The old lookup got 22 right and 5 wrong on the same 100, and had no full answer for 73.
+
+No person took this test. A script tapped the choices that two AI labellers both accepted, so it shows what the page makes possible, not what people will do. Details: [`open-data/real-text/ask-v1/RESULTS.md`](open-data/real-text/ask-v1/RESULTS.md).
+
+#### Before, it guessed
+
+The old lookup picked an area and a feeling by itself. On 400 new sentences it was right on 124, wrong on 20, and had no full answer for 256. The 95% ranges are 27% to 36% right, 3% to 8% wrong and 59% to 69% no full answer.
 
 I tried three times to make it answer more. Each version was tested once, on 100 new sentences, with the target set first. The first lookup ran on the same sentences.
 
 | Test | Lookup | Right | Wrong | Shows more than one | No full answer | Target | First lookup, same sentences |
 |---|---|---|---|---|---|---|---|
-| 1 | the first one, **in the app** | 28 | 4 | - | 68 | none set | - |
+| 1 | the first one | 28 | 4 | - | 68 | none set | - |
 | 2 | many more names | 44 | 10 | - | 46 | 50 right, 5 wrong at most: missed | 34 right, 4 wrong |
 | 3 | says when it can't tell | 38 | 4 | 8 | 50 | 40 right, 4 wrong at most: missed | 34 right, 4 wrong |
 | 4 | more fixes | 32 | 14 | 3 | 51 | 40 right, 4 wrong at most: missed | 28 right, 8 wrong |
 
-The third version did a little better than the first, but two AI sessions that tried to break it then found confident wrong answers, so I fixed those and tested again. The fourth got more right but also more wrong, so I put the first lookup back. Afterwards I ran the third version on the test 4 sentences too: 32 right and 16 wrong, no better. A wrong answer is worse here than no answer. The 400 is the first lookup on all four sets, and I decided to add them up after test 4.
+The third version did a little better than the first, but two AI sessions that tried to break it then found confident wrong answers, so I fixed those and tested again. The fourth got more right but also more wrong, so I put the first lookup back, and then built the one that asks. Afterwards I ran the third version on the test 4 sentences too: 32 right and 16 wrong, no better. A wrong answer is worse here than no answer. The 400 is the first lookup on all four sets, and I decided to add them up after test 4.
 
 The sentences tie a place in the brain to a feeling or ability, and come from children's articles, paper summaries and Wikipedia, not news. An AI chose and labelled them, and no person has checked them. Details: [`open-data/real-text/lookup-v4/RESULTS.md`](open-data/real-text/lookup-v4/RESULTS.md).
 

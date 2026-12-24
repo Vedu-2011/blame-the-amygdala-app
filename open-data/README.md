@@ -10,7 +10,8 @@ Everything behind the numbers in Blame the Amygdala, so you can read it and run 
 - `eval/final_score.json`: the 40 sealed sentences, row by row. Under `rows`: the label, what my reader said, and what the simple rule said.
 - `eval/open_score.json`: the same for the 40 sentences the reader was built with. That isn't a fair test.
 - The reader is no longer used. The site and the extension now only look a sentence up. These tests are why.
-- `real-text/lookup-v4/RESULTS.md`: how often the lookup in the app finds the right area and feeling, on 400 sentences, and why the app keeps its first lookup. All four tests are in one table.
+- `real-text/ask-v1/RESULTS.md`: the test of the lookup in the app now, which asks when it isn't sure.
+- `real-text/lookup-v4/RESULTS.md`: how often the old lookup, which guessed, found the right area and feeling, on 400 sentences. All four tests are in one table.
 - `real-text/lookup-v2/RESULTS.md` and `real-text/lookup-v3/RESULTS.md`: two changed lookups that missed their targets. They aren't in the app.
 - `real-text/lookup/RESULTS.md`: the first test.
 - `real-text/v2/RESULTS.md`: the newer reader against the older one on 2,326 new real sentences. Most flags there are wrong.
@@ -77,7 +78,7 @@ python3 -I open-data/real-text/v2/analyse.py
 
 ### The lookup tests
 
-The app uses the first lookup. `real-text/lookup-v4/first-lookup-all.json` is its score on all four sets of 100: 124 right, 20 wrong, 256 with no full answer. To run it again on the 400 and check every answer against the saved ones:
+The app now asks when it isn't sure. That test is in `real-text/ask-v1/`: `PLAN.md` came before the sentences, and `RESULTS.md` has the score. The rest of this part is about the old lookup, which guessed. `real-text/lookup-v4/first-lookup-all.json` is its score on all four sets of 100: 124 right, 20 wrong, 256 with no full answer. To run it again on the 400 and check every answer against the saved ones:
 
 ```
 npx esbuild src/lib/lookup.ts --bundle --format=esm --alias:@=./src --outfile=dist/lookup.mjs
