@@ -50,13 +50,20 @@ function run() {
     return [el("h2", "", headingFor(p)), text, el("p", "why", [foundLine(p), p.halves && compareLine(p.halves)].filter(Boolean).join(" ")), row];
   }
 
-  /** Under the selection, or above it when there is no room below. */
+  /** Beside the paragraph when there is room, so it covers none of it. Else under the selection, or above it when there is no room below. */
   function place() {
     if (!note || !range) return;
     const r = range.getBoundingClientRect(), vw = document.documentElement.clientWidth, width = Math.min(420, vw - 24);
     note.style.width = `${width}px`;
     note.style.left = `${scrollX + Math.max(12, Math.min(r.left, vw - width - 12))}px`;
-    const tall = note.offsetHeight, below = innerHeight - 76 - r.bottom;
+    const tall = note.offsetHeight, from = range.startContainer;
+    const box = (from instanceof Element ? from : from.parentElement)?.closest("p,li,blockquote,h1,h2,h3,h4,td,div")?.getBoundingClientRect();
+    if (box && box.right >= r.right - 1 && vw - box.right >= width + 28) {
+      note.style.left = `${scrollX + box.right + 16}px`;
+      note.style.top = `${scrollY + Math.max(12, Math.min(r.top, innerHeight - 76 - tall))}px`;
+      return;
+    }
+    const below = innerHeight - 76 - r.bottom;
     note.style.top = `${scrollY + (below < tall && r.top > tall + 16 ? r.top - tall - 8 : r.bottom + 8)}px`;
   }
 
