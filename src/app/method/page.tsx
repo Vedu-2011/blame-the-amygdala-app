@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { counts, halves } from "@/lib/counts";
-import { TOPIC } from "@/lib/model";
+import { Brain } from "@/components/Brain";
+import { TOPIC, type P3 } from "@/lib/model";
 import results from "@/data/model-results.json";
 import readerResults from "@/data/reader-results.json";
 import lookupResults from "@/data/lookup-results.json";
@@ -48,7 +49,10 @@ export default function Method() {
   return (
     <>
       <section className="method-top">
-        <h1>Reading a scan backwards</h1>
+        <div className="w">
+          <h1>Reading a scan backwards</h1>
+          <Brain first className="method-brain" spots={halves("amygdala", "fear_anxiety")!.area.centers as P3[]} tag="Amygdala" label="An average brain from the side, with the amygdala lit up" />
+        </div>
       </section>
 
       <section className="method plain">

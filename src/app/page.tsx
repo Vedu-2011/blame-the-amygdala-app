@@ -14,18 +14,20 @@ const num = (n: number) => n.toLocaleString("en-US");
 const game = pack.studies[0], first = game.points as P3[];
 const shown = pack.studies.find((s) => s.title.startsWith("Contextual Fear Conditioning in Humans"))!;
 
-/** One dot per study, filled column by column, so the split lines up with the two blocks above it. */
-function Strip({ total, never, rows, className }: { total: number; never: number; rows: number; className: string }) {
+/** One dot per study (ten studies on a phone), filled column by column, so the split lines up with the two blocks above it. */
+function Strip({ total, never, rows, each = 1, className }: { total: number; never: number; rows: number; each?: number; className: string }) {
+  const all = Math.round(total / each), cold = Math.round(never / each);
   const path = (from: number, to: number) => { let d = ""; for (let i = from; i < to; i++) d += `M${Math.floor(i / rows) * 10 + 5} ${(i % rows) * 10 + 5}h0`; return d; };
   return (
-    <svg className={`strip ${className}`} viewBox={`0 0 ${Math.ceil(total / rows) * 10} ${rows * 10}`} role="img" aria-label={`${num(total)} dots, one for each study. ${num(total - never)} are blue: they mention fear, threat or anxiety.`}>
-      <path d={path(0, never)} className="cold" /><path d={path(never, total)} className="hot" />
+    <svg className={`strip ${className}`} viewBox={`0 0 ${Math.ceil(all / rows) * 10} ${rows * 10}`} role="img" aria-label={`${num(total)} studies drawn as dots${each > 1 ? `, ${each} to a dot` : ""}. ${num(total - never)} are blue: they mention fear, threat or anxiety.`}>
+      <path d={path(0, cold)} className="cold" /><path d={path(cold, all)} className="hot" />
     </svg>
   );
 }
 
 export default function Home() {
   const fear = halves("amygdala", "fear_anxiety")!, never = fear.area.lit - fear.both;
+  const insula = halves("insula", "love")!.area.centers as P3[];
   const center = fear.area.centers[1] as P3, c = place("top", center);
   return (
     <>
@@ -40,7 +42,8 @@ export default function Home() {
             <p>Martin Lindstrom, writing in The New York Times in 2011 about 16 people who heard and saw a ringing iPhone. I read the passage as <a href="https://talyarkoni.org/blog/2011/10/01/the-new-york-times-blows-it-big-time-on-brain-imaging/">quoted by Tal Yarkoni</a>.</p>
           </div>
           <div className="sheet answered">
-            <p className="said">The insula is active in <mark>“as many as one third of all brain imaging studies.”</mark></p>
+            <Brain className="answered-brain" spots={insula} label="An average brain from the side, with the insula lit up" tag="Insula" />
+            <p className="said">The insula is active in <mark>“as many as <b>one third</b> of all brain imaging studies.”</mark></p>
             <p>Russell Poldrack and 44 other neuroscientists, in a letter to the paper, <a href="https://www.research-live.com/article/news/lindstrom-brain-science-claims-unsupported/id/4006159">reported by Research Live</a>. They also said it is more often tied to negative emotion than positive.</p>
           </div>
         </div>
@@ -48,19 +51,17 @@ export default function Home() {
 
       <section className="fear">
         <div className="w">
+          <h2>Now the amygdala, the area I named this site after</h2>
           <Reveal className="split">
             <div className="blocks" style={{ gridTemplateColumns: `${never}fr ${fear.both}fr` }}>
-              <p className="huge">{fear.never}%</p>
-              <p className="rest" aria-hidden>{fear.mention}%</p>
+              <p className="huge"><b>{fear.never}%</b> <span>of studies reporting the amygdala never mention fear, threat or anxiety</span></p>
+              <p className="rest"><b>{fear.mention}%</b> <span>do</span></p>
             </div>
             <Strip total={fear.area.lit} never={never} rows={10} className="wide-strip" />
-            <Strip total={fear.area.lit} never={never} rows={26} className="tall-strip" />
+            <Strip total={fear.area.lit} never={never} rows={6} each={10} className="tall-strip" />
           </Reveal>
-          <h2>of studies reporting the amygdala never mention fear, threat or anxiety</h2>
-          <div className="fear-text">
-            <p>The other half of the truth: {fear.mention}% do, against {fear.all}% of all {num(counts.studies)} studies. So a lit-up amygdala is a clue. It isn’t an answer.</p>
-            <p className="small">Each dot is one study. “Mention” means the word is in the title or abstract.</p>
-          </div>
+          <p className="fear-text">The other half of the truth: {fear.mention}% do, against {fear.all}% of all {num(counts.studies)} studies. So a lit-up amygdala is a clue. It isn’t an answer.</p>
+          <p className="fear-key">Each dot is <span className="on-wide">one study</span><span className="on-phone">10 studies</span>. “Mention” means the word is in the title or abstract.</p>
         </div>
       </section>
 
@@ -92,9 +93,9 @@ export default function Home() {
           </ol>
           <div className="limit-box">
             <h3>What this can’t tell you</h3>
-            <p><b>What brains do.</b> These are shares of studies, and researchers choose what to study.</p>
-            <p><b>What a study left out.</b> It can use scary pictures and never write “fear”.</p>
-            <p><b>Anything about you.</b> Nothing here is health advice. <Link href="/method/">See the full method</Link>.</p>
+            <p><b>What brains do</b> These are shares of studies, and researchers choose what to study.</p>
+            <p><b>What a study left out</b> It can use scary pictures and never write “fear”.</p>
+            <p><b>Anything about you</b> Nothing here is health advice. <Link href="/method/">See the full method</Link>.</p>
           </div>
         </div>
       </section>

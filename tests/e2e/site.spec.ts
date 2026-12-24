@@ -343,7 +343,10 @@ test("the two proof blocks and the dots are cut at the counted share", async ({ 
   const [a, b] = await page.locator(".blocks p").evaluateAll((p) => p.map((e) => (e as HTMLElement).offsetWidth));
   expect(Math.abs(a / (a + b) - (lit - both) / lit)).toBeLessThan(0.02);
   const dots = await page.locator(".strip:visible path").evaluateAll((p) => p.map((e) => e.getAttribute("d")!.split("M").length - 1));
-  expect(dots).toEqual([lit - both, both]);
+  // On a phone one dot stands for ten studies, and the page says so.
+  const each = page.viewportSize()!.width < 761 ? 10 : 1;
+  await expect(page.locator(".fear-key span:visible")).toHaveText(each === 1 ? "one study" : "10 studies");
+  expect(dots).toEqual([Math.round((lit - both) / each), Math.round(lit / each) - Math.round((lit - both) / each)]);
 });
 
 for (const [width, height] of [[375, 667], [390, 664], [820, 1180], [1366, 625], [1440, 700]])

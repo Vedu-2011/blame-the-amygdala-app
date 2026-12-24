@@ -64,11 +64,12 @@ a { color: var(--pencil-dark); text-underline-offset: .18em; text-decoration-thi
 
 section:not(.hero) { padding: var(--sec) var(--pad); }
 /* What was written, and the answer laid over it. */
-.story { background: var(--light); } .story h2 { grid-column: 1 / 11; }
+.story { background: var(--light); } .story .w { grid-template-rows: auto 1fr; } .story h2 { grid-column: 1 / 7; }
 .sheet { border-radius: 20px; padding: clamp(26px, 3.4vw, 48px); } .sheet p + p { margin-top: 20px; }
 .said { font: 500 italic var(--t3)/1.36 var(--read); text-wrap: pretty; }
-.wrote { grid-column: 1 / 9; background: var(--paper); box-shadow: var(--soft-lift); padding-bottom: clamp(52px, 5.4vw, 76px); }
-.answered { grid-column: 6 / 13; background: var(--ink); color: var(--light); margin-top: calc(-1 * clamp(52px, 5.4vw, 76px)); box-shadow: var(--deep); position: relative; } .answered a { color: var(--field); }
+.wrote { grid-column: 1 / 8; grid-row: 2; background: var(--paper); box-shadow: var(--soft-lift); padding-right: calc(8.4% + 56px + clamp(0px, 1.4vw, 20px)); margin-bottom: 44px; }
+.answered { grid-column: 7 / 13; grid-row: 1 / span 2; background: var(--ink); color: var(--light); box-shadow: var(--deep); position: relative; display: grid; align-content: end; } .answered-brain { width: min(330px, 78%); margin: 0 auto 34px; }
+.said b { display: block; font: 900 clamp(64px, 7.6vw, 110px)/.95 var(--head); letter-spacing: -.055em; margin: .1em 0 .06em -.04em; white-space: nowrap; } .answered a { color: var(--field); }
 .struck { background: linear-gradient(var(--pencil), var(--pencil)) no-repeat 0 96% / 100% .12em; } mark { background: none; color: inherit; } .answered mark { color: var(--mark); }
 
 /* The lookup, on the dark ground the brain sits over. */
@@ -92,10 +93,10 @@ textarea::placeholder { color: #8a5560; } .yours textarea:focus-visible { outlin
 .w .answer-brain { grid-column: 2; grid-row: 1 / span 4; width: 100%; } .answer { grid-template-rows: auto auto 1fr; }
 @media (max-width: 900px) { .answer { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .w .answer-brain { grid-column: 1; grid-row: auto; order: -1; }}
 @media (min-width: 901px) { .w .answer-brain { margin-top: -84px; } }
-/* On a phone the other four are just their names, so the answer isn't five boxes away. */
+/* On a phone the other four sit two by two. */
 @media (max-width: 760px) {
   .tries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .try:nth-of-type(n) { grid-column: auto; grid-row: auto; padding: 14px 16px 12px; min-height: 48px; } .try:nth-of-type(1) { grid-column: 1 / -1; padding: 20px 20px 24px; }
-  .try:nth-of-type(n+2) { padding-inline: 14px 10px; } .try:nth-of-type(n+2) b { letter-spacing: -.02em; } .try:nth-of-type(n+2) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .try:nth-of-type(n+2) { padding-inline: 14px 10px; } .try:nth-of-type(n+2) b { letter-spacing: -.02em; } .try:nth-of-type(n+2) span { font-size: var(--t1); }
 }
 .results, .answers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; scroll-margin-top: 96px; }
 .answers { gap: 0; } .answers > [aria-live]:not(:empty) { margin-bottom: 32px; }
@@ -120,6 +121,8 @@ textarea::placeholder { color: #8a5560; } .yours textarea:focus-visible { outlin
 .find { display: grid; gap: 10px; width: min(460px, 100%); } .find input { width: 100%; border: 0; border-radius: 9px; background: var(--light); color: var(--ink); font: 500 var(--t2)/1.3 var(--read); padding: 13px 16px; min-height: 48px; }
 @media (max-width: 560px) { .read > div { grid-template-columns: 1fr; } .read > div + div { margin-top: 4px; } }
 .why { max-width: 62ch; }
+.counts { width: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 40px; background: var(--light); border-radius: 16px; padding: clamp(20px, 2.8vw, 36px); margin-top: 16px; } .counts h4, .counts dl { grid-column: 1 / -1; } .counts h4 { margin: 0; } .counts .bar { background: var(--paper); }
+@media (max-width: 760px) { .counts { grid-template-columns: minmax(0, 1fr); } }
 .found { list-style: none; margin: -20px 0 0 -12px; padding: 0; display: grid; gap: 6px; }
 .found-why { margin-top: -18px; }
 .results .found-h { font-size: var(--t4); letter-spacing: -.035em; line-height: 1; }
@@ -136,12 +139,12 @@ textarea::placeholder { color: #8a5560; } .yours textarea:focus-visible { outlin
 @media (max-width: 560px) { .bars dd { grid-template-columns: 3em 1fr; } .bars .bar { grid-column: 1 / -1; } }
 
 /* The proof: two blocks as wide as their shares, over one dot per study cut at the same place. */
-.fear { background: var(--mark); } .split { display: grid; gap: 18px; }
-.blocks { display: grid; gap: 10px; } .blocks p { border-radius: 16px; display: flex; align-items: end; font-family: var(--head); }
-.huge { background: var(--ink); color: var(--mark); font-weight: 900; font-size: clamp(130px, 23vw, 330px); line-height: .74; letter-spacing: -.025em; padding: .2em .1em .06em .12em; box-shadow: var(--deep); }
-.rest { background: var(--pencil); color: #fff; font-weight: 800; font-size: var(--t5); line-height: 1; letter-spacing: -.03em; padding: 0 .3em .2em; transform-origin: 0 50%; }
+.fear { background: var(--mark); } .fear .w { row-gap: 32px; } .fear h2 { max-width: 13em; } .split { display: grid; gap: 18px; }
+.blocks { display: grid; gap: 10px; } .blocks p { border-radius: 16px; display: flex; font-family: var(--head); }
+.huge { background: var(--ink); color: var(--mark); align-items: center; gap: clamp(20px, 2.6vw, 40px); padding: 58px 36px 30px 40px; box-shadow: var(--deep); } .huge b { font-weight: 900; font-size: clamp(130px, 19.6vw, 282px); line-height: .76; letter-spacing: -.015em; } .huge span { font-weight: 800; font-size: var(--t3); line-height: 1.16; letter-spacing: -.025em; color: var(--light); }
+.rest { background: var(--pencil); color: #fff; flex-direction: column; justify-content: end; padding: 0 24px 26px; } .rest b { font-weight: 850; font-size: var(--t5); line-height: 1; letter-spacing: -.04em; } .rest span { font-weight: 800; font-size: var(--t3); line-height: 1.16; }
 .strip { width: 100%; height: auto; display: block; } .strip path { stroke-width: 7; stroke-linecap: round; fill: none; } .strip .cold { stroke: var(--ink); } .strip .hot { stroke: var(--pencil); stroke-width: 9; } .tall-strip { display: none; }
-.fear h2 { grid-column: 1 / 8; } .fear-text { grid-column: 8 / 13; display: grid; gap: 14px; }
+.fear .fear-text { grid-column: 1 / 8; } .fear .fear-key { grid-column: 8 / 13; font-size: var(--t1); } .on-phone { display: none; }
 .split .huge, .split .rest { clip-path: inset(-60px -60px -60px -60px); transition: clip-path .7s var(--move); } .split .rest { transition: clip-path .4s .6s var(--out); } .strip { clip-path: inset(0); transition: clip-path .9s .1s var(--move); }
 .split[data-wait] .huge, .split[data-wait] .rest, .split[data-wait] .strip { clip-path: inset(0 100% 0 0); transition: none; }
 
@@ -153,17 +156,21 @@ textarea::placeholder { color: #8a5560; } .yours textarea:focus-visible { outlin
 .draw.spot b { position: absolute; right: 20px; bottom: 16px; font: 800 var(--t3)/1 var(--head); color: var(--mark); }
 .draw.title { background: var(--night); color: var(--light); display: grid; align-items: center; padding: 28px; font: 500 var(--t3)/1.3 var(--read); } .draw.title mark { background: var(--mark); color: var(--ink); padding: 0 .18em; border-radius: 5px; }
 .two-bars { display: grid; align-content: center; padding: 28px; font: 600 var(--t2)/1.1 var(--head); } .two-bars b { font-size: var(--t3); font-weight: 850; } .two-bars span { display: block; height: 30px; margin: 10px 0 24px; border-radius: 6px; background: var(--light); overflow: hidden; } .two-bars span:last-child { margin-bottom: 0; } .two-bars i { display: block; height: 100%; background: var(--pencil); }
-.limit-box { background: var(--ink); color: var(--light); border-radius: 20px; padding: clamp(26px, 3.4vw, 48px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 40px; box-shadow: var(--deep); } .limit-box h3 { grid-column: 1 / -1; color: var(--mark); } .limit-box b { display: block; font: 700 var(--t2)/1.4 var(--head); } .limit-box a { color: var(--field); }
+.limit-box { background: var(--ink); color: var(--light); border-radius: 20px; padding: clamp(26px, 3.4vw, 48px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 40px; box-shadow: var(--deep); } .limit-box h3 { grid-column: 1 / -1; color: var(--mark); font-size: var(--t4); letter-spacing: -.035em; line-height: 1; margin-bottom: 10px; }
+.limit-box b { display: table; font: 800 var(--t3)/1.2 var(--head); letter-spacing: -.025em; margin-bottom: 12px; background: linear-gradient(#5b74ff, #5b74ff) no-repeat 0 48% / 100% 4px; } .limit-box a { color: var(--field); }
 
 .last { background: var(--field); } .last .w { align-items: center; } .w > .last-brain { grid-column: 1 / 6; width: min(400px, 100%); filter: drop-shadow(0 26px 30px rgb(33 6 15 / .35)); }
 .last-words { grid-column: 6 / 13; display: grid; gap: 24px; justify-items: start; } .last-words p { max-width: 30em; } .last .picks { width: min(520px, 100%); gap: 12px; } .last .picks button { background: var(--paper); color: var(--ink); font-size: var(--t2); box-shadow: var(--soft-lift); }
 @media (hover: hover) { .last .picks button:hover { background: var(--ink); color: var(--light); } }
 .reveal-answer { display: grid; gap: 14px; justify-items: start; } .last .verdicts { font: 800 var(--t3)/1.15 var(--head); letter-spacing: -.02em; }
 
-footer { background: var(--ink); color: var(--light); padding: 40px var(--pad); font-size: var(--t1); display: grid; gap: 8px; } footer a { color: var(--field); }
+footer { background: var(--ink); color: var(--light); padding: 56px var(--pad) 48px; font-size: var(--t1); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 24px; } footer p { grid-column: 2; } footer .foot-name { grid-column: 1; grid-row: 1 / span 2; font: 850 var(--t3)/1 var(--head); letter-spacing: -.04em; color: var(--mark); } footer a { color: var(--field); }
 
 @media (max-width: 760px) {
-  .w > *, .story h2, .wrote, .answered, .yours-words, .yours form, .fear h2, .fear-text, .last-words { grid-column: 1 / -1; }
+  .w > *, .story h2, .wrote, .answered, .yours-words, .yours form, .last-words, .fear .fear-text, .fear .fear-key { grid-column: 1 / -1; }
+  .story h2, .wrote, .answered { grid-row: auto; } .story .w { row-gap: 28px; } .wrote { padding-right: 26px; margin-bottom: -52px; padding-bottom: 72px; } .answered-brain { width: min(230px, 74%); margin-bottom: 24px; }
+  .huge { flex-direction: column; align-items: start; justify-content: space-between; gap: 26px; padding: 30px 18px 20px; } .huge b { font-size: 31vw; } .on-phone { display: inline; } .on-wide { display: none; }
+  footer, footer .foot-name { grid-template-columns: minmax(0, 1fr); } footer p, footer .foot-name { grid-column: 1; grid-row: auto; } footer .foot-name { margin-bottom: 10px; }
   /* The brain comes before the button, so the tap and what it lights up are on one screen. */
   .hero { padding: 84px 20px 44px; } .hero h1 { letter-spacing: -.05em; }
   .w > .hero-brain { grid-column: 1 / -1; grid-row: 2; width: min(100%, 38svh * 1.225); margin: 6px auto 0; } .hero-words { grid-column: 1 / -1; grid-row: 3; margin-top: 12px; }
@@ -171,7 +178,7 @@ footer { background: var(--ink); color: var(--light); padding: 40px var(--pad); 
   .source { display: none; }
   .hero .honest .btn { flex: 1 1 auto; text-align: center; }
   .steps3, .limit-box { grid-template-columns: minmax(0, 1fr); } .wide-strip { display: none; } .tall-strip { display: block; }
-  .rest { font-size: var(--t3); padding: 0 .2em .4em; justify-content: center; } .w > .last-brain { grid-column: 1 / -1; width: min(280px, 100%); margin: auto; }
+  .rest { padding: 0 10px 20px; } .rest b, .rest span { font-size: var(--t3); } .w > .last-brain { grid-column: 1 / -1; width: min(280px, 100%); margin: auto; }
 }
 @media (max-width: 760px) and (max-height: 720px) { .hero h1 { font-size: 36px; } .w > .hero-brain { width: calc(27svh * 1.225); margin-top: 2px; } .hero-words { margin-top: 6px; } }
 @media (max-width: 560px) { .change { padding-inline: 0; } }
@@ -197,16 +204,18 @@ section.game { position: relative; background: var(--night); color: var(--light)
 @media (max-width: 760px) { section.game { align-items: start; padding-top: 78px; } .game-brain { position: relative; right: auto; top: 0; translate: none; margin: auto; width: min(100%, 38svh * .816); } .game .btn { min-height: 48px; } }
 
 /* Extension */
-.ext-top { min-height: 78svh; display: grid; align-content: center; justify-items: start; gap: clamp(24px, 4vh, 48px); }
+section.ext-top { padding-top: 128px; } .ext-top .w { align-items: center; } .ext-words { grid-column: 1 / 6; display: grid; gap: 26px; justify-items: start; } .w > .ext-shot { grid-column: 6 / 13; width: 100%; height: auto; border-radius: 20px; box-shadow: var(--deep); }
 .ext-top h1, .method-top h1 { font-size: var(--t5); line-height: .98; letter-spacing: -.055em; max-width: 8em; }
 .ext-page { background: var(--paper); }
-.sample { max-width: 640px; display: grid; gap: 20px; font-size: 20px; } 
-.ext-how { background: var(--night); color: var(--light); display: grid; gap: 32px; } .ext-how a { color: #ffd640; }
-.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 14px; font: 500 var(--t2)/1.4 var(--read); max-width: 40ch; } .steps::marker, .steps li::marker { font: 800 1em var(--head); color: #ffd640; }
+.sample { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 24px; } .sample > p { grid-column: 2; max-width: 34em; } .sample header { grid-row: 1 / span 5; } .sample header .small { margin-top: 20px; }
+@media (max-width: 760px) { .sample { grid-template-columns: minmax(0, 1fr); } .sample > p { grid-column: 1; } .sample header { grid-row: auto; } }
+.ext-how { background: var(--night); color: var(--light); } .ext-how .w { grid-template-rows: auto 1fr; } .ext-how h2 { grid-column: 1 / 6; } .ext-how .why { grid-column: 1 / 6; color: var(--field); } .ext-how .steps { grid-column: 6 / 13; grid-row: 1 / span 2; } .ext-how a { color: #ffd640; }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 24px; font: 500 var(--t3)/1.3 var(--read); } .steps::marker, .steps li::marker { font: 800 1em var(--head); color: #ffd640; }
 code { font: 600 .92em ui-monospace, monospace; }
 
 /* Method */
-.method-top { min-height: 78svh; display: grid; align-content: center; }
+section.method-top { padding-top: 128px; } .method-top .w { align-items: center; } .method-top h1 { grid-column: 1 / 7; } .w > .method-brain { grid-column: 8 / 13; }
+@media (max-width: 760px) { .w > .method-brain, .method-top h1 { grid-column: 1 / -1; } }
 .method { display: grid; gap: clamp(28px, 4vw, 56px); } .method h2 { max-width: 17em; } .method h3 { font-size: var(--t3); margin-top: 16px; }
 .method.plain { background: var(--paper); } .method.dark { background: var(--night); color: var(--light); } .method.dark a:not(.btn) { color: #ffd640; }
 .prose { display: grid; gap: 18px; max-width: 62ch; }
@@ -222,8 +231,9 @@ details { max-width: 62ch; } summary { font: 700 19px/1.3 var(--head); cursor: p
 .nav a[aria-current="page"]:not(.name) { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .3em; }
 .method .btn.quiet { background: var(--field); color: var(--ink); }
 @media (min-width: 1000px) {
-  .method.plain, .method.pink { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(40px, 6vw, 110px); }
+  .method.plain, .method.pink { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(40px, 6vw, 110px); row-gap: 0; } .method.plain > * + * + *, .method.pink > * + * + * { margin-top: 28px; }
   .method.plain > *, .method.pink > * { grid-column: 2; } .method.plain > h2, .method.pink > h2 { grid-column: 1; grid-row: 1 / span 3; }
   .prose, .limits, .sources { font-size: 20px; }
 }
 @media (max-width: 620px) { .nav nav { width: calc(100% - 8px); padding: 5px 3px; } .nav a, .nav .name { padding-inline: 5px; letter-spacing: -.035em; } }
+@media (max-width: 760px) { .w > .ext-shot, .ext-words, .ext-how h2, .ext-how .steps, .ext-how .why { grid-column: 1 / -1; grid-row: auto; } }

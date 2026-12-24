@@ -19,6 +19,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
         <Nav />
         <main id="main">{children}</main>
         <footer>
+          <p className="foot-name">Blame the Amygdala</p>
           <p>About published, group-level studies. Not health advice, and not a test of anyone’s brain.</p>
           <p>Study data: <a href="https://github.com/neuroquery/neuroquery_data">NeuroQuery</a>, by Jérôme Dockès and colleagues. They did not review this site.</p>
         </footer>

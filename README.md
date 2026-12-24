@@ -8,7 +8,7 @@ It doesn't say whether your sentence is right. I tried automatic flags, most wer
 
 ## What's here
 
-- **Home:** a famous 2011 claim gets fixed, then you look up your own. It shows the area and feeling it read, with a button to change each. If it isn't sure, it asks before it shows a number.
+- **Home:** look up a famous 2011 claim, and the area it names lights up on a brain. Then look up your own. It shows the area and feeling it read, with a button to change each. If it isn't sure, it asks before it shows a number.
 - **Guess the study:** a real study's points light up. You guess the topic, then a trained model guesses, in your browser.
 - **Chrome extension:** click it, then select a sentence about the brain. A note shows what it read, asks if it isn't sure, then shows the counts and the fair sentence. It marks nothing by itself.
 - **/method:** how it counts, how it looks up a sentence, the flags I took out, the test results, and the limits.
@@ -109,12 +109,14 @@ My code is under the [MIT License](LICENSE).
 The study data isn't mine. It comes from NeuroQuery and stays under its own BSD-3-Clause license, copyright 2019 jeromedockes. These files hold it or are built from it:
 
 - `public/data/studies.json`: study titles and points
-- `public/brain.bin`: the brain, drawn from reported points
+- `public/brain.bin`: the reported points drawn where an area lights up
 - `src/data/counts.json`: counts I made from it. The extension and `public/extension-page.js` carry a copy.
 - `public/data/model.json`: the model I trained on it
 - `open-data/raw/`, `open-data/data/` and `open-data/eval/browser_check.json`: the data files I used, and what I made from them
 
 The extension zip holds both license texts. The 40 sentences in `tests/unit/open40.json` are short quotes from public web pages, each with its link. They belong to their authors, not to me. The sentences in `open-data/real-text/` are quotes too, each with its link, author and license: CC BY for papers and CC BY-SA 4.0 for Wikipedia. NIH pages are public domain unless a page says otherwise.
+
+The brain pictures in `public/brain/` are drawn from the ICBM 152 2009a average brain, from the Montreal Neurological Institute, McGill University. Its copyright notice is in `public/brain/ICBM152-LICENSE.txt`, and `scripts/brain/render.py` draws them.
 
 The fonts, Epilogue and Literata, are under the SIL Open Font License. The papers and atlases behind the area centers are credited on /method.
 

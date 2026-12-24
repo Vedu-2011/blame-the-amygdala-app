@@ -23,6 +23,7 @@ export function Counts({ p, head }: { p: Pair; head?: React.Ref<HTMLHeadingEleme
         <Copy text={fairText(p)} />
         {spots && <Brain className="answer-brain" spots={spots} tag={cap(p.area)} label={`An average brain from the side, with ${the(p.area)} lit up`} />}
       </div>
+      <div className="counts">
       <Bars top={p.top} area={p.area} mine={h?.topic.id} />
       {h && (
         <p className="why">
@@ -30,6 +31,7 @@ export function Counts({ p, head }: { p: Pair; head?: React.Ref<HTMLHeadingEleme
           {h.both.toLocaleString("en-US")} of {h.area.lit.toLocaleString("en-US")} studies, counting a reported point within 8 mm. At 6 to 12 mm the share that never mention it runs from {h.range[0]}% to {h.range[1]}%.
         </p>
       )}
+      </div>
     </>
   );
 }
