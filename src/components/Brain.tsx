@@ -1,80 +1,72 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { place, VIEW, type ViewName } from "@/lib/view";
+import type { P3 } from "@/lib/model";
 
-type P3 = [number, number, number];
 type Props = {
   /** Millimeter positions to light up. */
   spots?: P3[];
-  /** Cloud dots within this distance of a spot take the hot color too. */
+  /** Published points within this distance of a spot are drawn too. 0 draws none. */
   glow?: number;
-  dark?: boolean;
+  /** A short name beside the first spot. */
+  tag?: string;
+  view?: ViewName;
+  /** The first picture on the page loads ahead of the rest. */
+  first?: boolean;
   label: string;
   className?: string;
 };
 
+const NONE: P3[] = [];
 let cloud: Promise<Int8Array> | null = null;
 const loadCloud = () => (cloud ??= fetch("/brain.bin").then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("no cloud")))).then((b) => new Int8Array(b)));
 
-/** The brain is drawn from 24,000 real reported points. Nothing here is modelled by hand. It holds still: it redraws only for new spots or a new size. */
-export function Brain({ spots = [], glow = 11, dark = false, label, className }: Props) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const live = useRef({ spots, glow });
-  const poke = useRef<() => void>(() => {});
-
-  useEffect(() => {
-    live.current.spots = spots;
-    live.current.glow = glow;
-    poke.current();
-  }, [spots, glow]);
+/** An average brain, with places lit up on it. It sees through the surface: a deep spot shows where it would be behind the folds. */
+export function Brain({ spots = NONE, glow = 11, tag, view = "side", first = false, label, className = "" }: Props) {
+  const ref = useRef<HTMLCanvasElement>(null), v = VIEW[view], lit = spots.length > 0;
 
   useEffect(() => {
     const cv = ref.current!, ctx = cv.getContext("2d")!;
-    let pts: Int8Array | null = null, dead = false, w = 0, h = 0;
-    const shades = dark ? ["#5c2a35", "#8a4550", "#c4747a", "#ffc4bc"] : ["#eda39b", "#c96f6c", "#8a3540", "#4a1220"];
-
-    const size = () => {
-      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
-      w = r.width; h = r.height;
-      cv.width = Math.round(w * d); cv.height = Math.round(h * d);
-      ctx.setTransform(d, 0, 0, d, 0, 0);
-    };
+    let pts: Int8Array | null = null, dead = false;
     const draw = () => {
-      ctx.clearRect(0, 0, w, h);
-      if (!pts || !w) return;
-      const s = Math.min(w / 196, h / 172), yaw = -0.62, cy = Math.cos(yaw), sy = Math.sin(yaw), tilt = 0.12, ct = Math.cos(tilt), st = Math.sin(tilt);
-      const put = (x: number, y: number, z: number) => {
-        const a = x, b = y + 17, c = z - 9;
-        const u = b * cy - a * sy, v = b * sy + a * cy; // u: across the screen, v: toward the viewer
-        return [w / 2 - u * s, h * 0.49 - (c * ct - v * st) * s, v * ct + c * st] as const;
-      };
-      const { spots: sp, glow: g } = live.current, hot: (readonly [number, number, number])[] = [];
-      const step = w < 480 ? 6 : 3; // x, y, z per dot
-      for (let i = 0; i < pts.length; i += step) {
-        const x = pts[i], y = pts[i + 1], z = pts[i + 2], p = put(x, y, z);
-        let near = false;
-        for (const q of sp) if ((x - q[0]) ** 2 + (y - q[1]) ** 2 + (z - q[2]) ** 2 < g * g) { near = true; break; }
-        if (near) { hot.push(p); continue; }
-        const k = Math.max(0, Math.min(3, Math.floor((p[2] + 72) / 36)));
-        ctx.fillStyle = shades[k];
-        const r = (0.5 + k * 0.3) * (s / 3.4) + 0.3;
-        ctx.fillRect(p[0] - r / 2, p[1] - r / 2, r, r);
-      }
-      const at = sp.map((q) => put(q[0], q[1], q[2]));
+      const { width: w, height: h } = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), s = w / v.mm[0];
+      cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+      if (!w || !spots.length) return;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      const many = spots.length > 6, at = spots.map((q) => place(view, q)).sort((a, b) => a.near - b.near);
       for (const p of at) {
-        const R = Math.max(10, (sp.length > 8 ? 9 : 17) * s), c = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], R);
-        c.addColorStop(0, "rgba(255,214,64,.95)"); c.addColorStop(0.28, "rgba(255,122,24,.8)"); c.addColorStop(0.6, "rgba(217,43,10,.34)"); c.addColorStop(1, "rgba(217,43,10,0)");
-        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(p[0], p[1], R, 0, 7); ctx.fill();
+        // The far side is fainter and smaller, so near and far don't look like the same place.
+        const far = view === "side" && p.near < 0, R = Math.max(many ? 7 : 16, (many ? 6.5 : 19) * s) * (far ? 0.72 : 1), x = p.x * w, y = p.y * h;
+        const c = ctx.createRadialGradient(x, y, 0, x, y, R);
+        c.addColorStop(0, "rgba(255,226,92,1)"); c.addColorStop(0.3, "rgba(255,150,28,.96)"); c.addColorStop(0.62, "rgba(217,43,10,.62)"); c.addColorStop(1, "rgba(217,43,10,0)");
+        ctx.globalAlpha = far ? 0.5 : 1; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill();
       }
-      ctx.fillStyle = dark ? "#fff3c4" : "#7a1204";
-      for (const p of hot) { const r = 0.8 + s * 0.42; ctx.fillRect(p[0] - r / 2, p[1] - r / 2, r, r); }
+      ctx.globalAlpha = 1;
+      if (!pts || !glow) return;
+      ctx.fillStyle = "#5a0d02";
+      const r = Math.max(1.3, 0.55 * s);
+      for (let i = 0; i < pts.length; i += 3) {
+        const q: P3 = [pts[i], pts[i + 1], pts[i + 2]];
+        if (!spots.some((t) => (t[0] - q[0]) ** 2 + (t[1] - q[1]) ** 2 + (t[2] - q[2]) ** 2 < glow * glow)) continue;
+        const p = place(view, q);
+        if (view === "side" && p.near < 0) continue;
+        ctx.beginPath(); ctx.arc(p.x * w, p.y * h, r / 2, 0, 7); ctx.fill();
+      }
     };
-    poke.current = draw;
-    size();
-    loadCloud().then((c) => { if (!dead) { pts = c; draw(); } }).catch(() => {});
-    const ro = new ResizeObserver(() => { size(); draw(); });
+    draw();
+    if (glow) loadCloud().then((c) => { if (!dead) { pts = c; draw(); } }).catch(() => {});
+    const ro = new ResizeObserver(draw);
     ro.observe(cv);
     return () => { dead = true; ro.disconnect(); };
-  }, [dark]);
+  }, [spots, glow, view, v]);
 
-  return <canvas ref={ref} role="img" aria-label={label} className={className} />;
+  const near = tag && lit ? spots.map((q) => place(view, q)).sort((a, b) => b.near - a.near)[0] : null;
+  return (
+    <div role="img" aria-label={label} className={`brain ${lit ? "is-lit" : ""} ${className}`}>
+      {/* Plain img: the page is a static export, so there is no image server. */}
+      <img src={v.src} srcSet={v.small && `${v.small} 637w, ${v.src} 1274w`} sizes="(max-width: 760px) 88vw, 640px" width={v.px[0]} height={v.px[1]} alt="" fetchPriority={first ? "high" : undefined} loading={first ? undefined : "lazy"} draggable={false} />
+      <canvas ref={ref} />
+      {near && <span className="tag" aria-hidden style={{ left: `${near.x * 100}%`, top: `${near.y * 100}%` }}>{tag}</span>}
+    </div>
+  );
 }

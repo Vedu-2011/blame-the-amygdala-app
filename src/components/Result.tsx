@@ -1,6 +1,8 @@
 import { fairText, headingFor, type Lookup, type Pair } from "@/lib/lookup";
-import { compareLine, the } from "@/lib/words";
+import { cap, compareLine, the } from "@/lib/words";
 import type { Halves } from "@/lib/counts";
+import type { P3 } from "@/lib/model";
+import { Brain } from "./Brain";
 import { Copy } from "./Copy";
 
 /** The visitor's own sentence, with the words that were looked up underlined. */
@@ -12,12 +14,15 @@ export function Quote({ l }: { l: Lookup }) {
 
 /** The counts for one area, with a topic when there is one. */
 export function Counts({ p, head }: { p: Pair; head?: React.Ref<HTMLHeadingElement> }) {
-  const h = p.halves;
+  const h = p.halves, spots = p.top[0]?.area.centers as P3[] | undefined;
   return (
     <>
-      <h3 ref={head} tabIndex={-1}>{headingFor(p)}</h3>
-      <p className="honest-text">{p.fair.lead} <strong>{p.fair.rest}</strong> {p.fair.end}</p>
-      <Copy text={fairText(p)} />
+      <div className="answer">
+        <h3 ref={head} tabIndex={-1}>{headingFor(p)}</h3>
+        <p className="honest-text">{p.fair.lead} <strong>{p.fair.rest}</strong> {p.fair.end}</p>
+        <Copy text={fairText(p)} />
+        {spots && <Brain className="answer-brain" spots={spots} tag={cap(p.area)} label={`An average brain from the side, with ${the(p.area)} lit up`} />}
+      </div>
       <Bars top={p.top} area={p.area} mine={h?.topic.id} />
       {h && (
         <p className="why">

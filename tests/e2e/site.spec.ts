@@ -14,7 +14,7 @@ test("one tap fixes the famous claim, with both halves, and it copies", async ({
   await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: baseURL });
   const bad = watch(page), start = Date.now();
   await page.goto("/");
-  await page.getByRole("button", { name: "Fix this claim" }).click();
+  await page.getByRole("button", { name: "Look up this claim" }).click();
   const honest = page.locator(".honest-text");
   await expect(honest).toBeVisible();
   await expect(page.getByRole("button", { name: /copy/i }).first()).toBeEnabled();
@@ -36,7 +36,7 @@ test("a tap that lands before the page's code has loaded still fixes the claim",
   let send = () => {}; const held = new Promise<void>((r) => (send = r));
   await page.route("**/*.js", async (r) => { await held; await r.continue(); });
   await page.goto("/", { waitUntil: "commit" });
-  const button = page.getByRole("button", { name: "Fix this claim" });
+  const button = page.getByRole("button", { name: "Look up this claim" });
   await button.click();
   await expect(page.locator(".honest-text")).toHaveCount(0);
   send();
@@ -48,7 +48,7 @@ test("a remembered tap does not pull someone out of the box they are typing in",
   let send = () => {}; const held = new Promise<void>((r) => (send = r));
   await page.route("**/*.js", async (r) => { await held; await r.continue(); });
   await page.goto("/", { waitUntil: "commit" });
-  await page.getByRole("button", { name: "Fix this claim" }).click();
+  await page.getByRole("button", { name: "Look up this claim" }).click();
   const box = page.getByLabel(/Paste a sentence/);
   await box.click();
   send();
@@ -88,7 +88,7 @@ for (const how of ["Look it up", "an example"]) test(`${how}, pressed before the
 
 test("coming back to the front page shows the claim unfixed again", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  const button = page.getByRole("button", { name: "Fix this claim" });
+  const button = page.getByRole("button", { name: "Look up this claim" });
   await expect(button).toBeVisible();
   await button.click();
   await expect(page.locator(".honest-text")).toBeVisible();
@@ -265,7 +265,7 @@ for (const path of ["/", "/guess/", "/method/", "/extension/"])
     await page.goto(path, { waitUntil: "networkidle" });
     await clean(page); await noSideways(page);
     if (path === "/") {
-      await page.getByRole("button", { name: "Fix this claim" }).click();
+      await page.getByRole("button", { name: "Look up this claim" }).click();
       await page.getByRole("button", { name: /A feeling/ }).click();
       await expect(page.locator(".results")).toContainText("never mention it.");
       await clean(page);
@@ -285,42 +285,68 @@ test("the method page compares the model and always saying memory on the same st
 test("reduced motion shows the fixed sentence at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("button", { name: "Fix this claim" }).click();
+  await page.getByRole("button", { name: "Look up this claim" }).click();
   await page.waitForTimeout(100);
   expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && Number(a.effect?.getTiming().duration) > 50).length)).toBe(0);
   expect(await page.locator(".honest-text .line").evaluateAll((l) => l.map((e) => getComputedStyle(e).opacity))).toEqual(["1", "1", "1"]);
 });
 
-test("only the pencil line moves, and the brain holds still", async ({ page }) => {
+test("the tap draws the pencil line and lights the area, and nothing else on the page moves by itself", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  const brain = () => page.locator("canvas").evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+  const brain = () => page.locator("canvas").first().evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+  await page.waitForTimeout(800);
+  expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)).toBe(0);
   const before = await brain();
   await page.mouse.move(20, 300); await page.waitForTimeout(400);
   expect(await brain()).toBe(before);
   // Read in the same task as the tap, so a slow machine can't miss the line being drawn.
   const moving = await page.evaluate(async () => {
     const seen = new Set<string>();
-    document.addEventListener("transitionrun", (e) => { if (!(e.target as Element).closest("button, a")) seen.add((e.target as Element).className); });
+    const name = (e: Element) => (e.closest(".hero-brain") ? `brain ${e.tagName.toLowerCase()}` : e.className);
+    document.addEventListener("transitionrun", (e) => { if (!(e.target as Element).closest("button, a")) seen.add(name(e.target as Element)); });
     document.addEventListener("animationstart", (e) => seen.add(e.animationName));
-    [...document.querySelectorAll("button")].find((b) => b.textContent === "Fix this claim")!.click();
-    await new Promise((r) => setTimeout(r, 900));
-    return [...seen];
+    [...document.querySelectorAll("button")].find((b) => b.textContent === "Look up this claim")!.click();
+    await new Promise((r) => setTimeout(r, 1200));
+    return [...seen].sort();
   });
-  expect(moving).toEqual(["line-out"]);
+  expect(moving).toEqual(["brain canvas", "brain img", "line-out"]);
   expect(await brain()).not.toBe(before);
+  await expect(page.locator(".hero .tag")).toHaveText("Insula");
   await page.getByRole("button", { name: /A feeling/ }).click();
   await expect(page.locator(".result h3")).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".answer .tag")).toHaveText("Amygdala");
   await page.goto("/guess/", { waitUntil: "networkidle" });
   const study = await brain();
   await page.mouse.move(300, 20); await page.waitForTimeout(400);
   expect(await brain()).toBe(study);
 });
 
+test("the proof number is there with reduced motion, and shows once scrolled to without it", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const split = page.locator(".split"), hidden = () => split.evaluate((e) => "wait" in (e as HTMLElement).dataset);
+  expect(await hidden()).toBe(true);
+  await split.scrollIntoViewIfNeeded(); await page.mouse.wheel(0, 400);
+  await expect.poll(hidden).toBe(false);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload({ waitUntil: "networkidle" });
+  await page.evaluate(() => scrollTo(0, 0));
+  expect(await hidden()).toBe(false);
+});
+
+test("the two proof blocks and the dots are cut at the counted share", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const lit = area("amygdala").lit, both = (counts.both as Record<string, Record<string, number>>).amygdala.fear_anxiety;
+  const [a, b] = await page.locator(".blocks p").evaluateAll((p) => p.map((e) => (e as HTMLElement).offsetWidth));
+  expect(Math.abs(a / (a + b) - (lit - both) / lit)).toBeLessThan(0.02);
+  const dots = await page.locator(".strip:visible path").evaluateAll((p) => p.map((e) => e.getAttribute("d")!.split("M").length - 1));
+  expect(dots).toEqual([lit - both, both]);
+});
+
 for (const [width, height] of [[375, 667], [390, 664], [820, 1180], [1366, 625], [1440, 700]])
   test(`the button and the brain are on the first screen at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/", { waitUntil: "networkidle" });
-    const button = await page.getByRole("button", { name: "Fix this claim" }).boundingBox(), brain = await page.locator("canvas").boundingBox();
+    const button = await page.getByRole("button", { name: "Look up this claim" }).boundingBox(), brain = await page.locator(".hero-brain").boundingBox();
     expect(button!.y + button!.height).toBeLessThanOrEqual(height);
     expect(height - brain!.y).toBeGreaterThan(75);
     await noSideways(page);

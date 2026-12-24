@@ -46,25 +46,28 @@ export function Paste() {
   const many = (list?.length ?? 0) > 1;
   return (
     <section ref={all} id="yours" className="yours" aria-labelledby="yours-h">
-      <h2 id="yours-h">Now look up one you’ve read</h2>
+      <div className="w">
+      <div className="yours-words">
+        <h2 id="yours-h">Now look up one you’ve read</h2>
+        <p id="private">It looks for the area and the feeling, asks if it isn’t sure, then counts studies. It doesn’t judge your sentence. What you paste never leaves your browser.</p>
+      </div>
       <form onSubmit={(e) => { e.preventDefault(); run(text); }}>
         <label htmlFor="claim">Paste a sentence, or a whole article, about the brain</label>
         <textarea ref={box} id="claim" rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder="The amygdala lit up, so…" aria-describedby="private" />
-        <div className="row">
-          <button className="btn" type="submit">Look it up</button>
-          <p id="private" className="small">It looks for the area and the feeling, asks if it isn’t sure, then counts studies. It doesn’t judge your sentence. What you paste never leaves your browser.</p>
-        </div>
+        <button className="btn big" type="submit">Look it up</button>
       </form>
-      <div className="tries" role="group" aria-label="Try one of these">
+      <div className="tries" role="group" aria-labelledby="tries-h">
+        <h3 id="tries-h">Or tap one of these</h3>
         {TRY.map(([k, t, all = t]) => <button key={k} type="button" className="try" data-text={all === t ? undefined : all} onClick={() => { setText(all); run(all); }}><b>{k}</b> <span>{t}</span></button>)}
       </div>
-      <div ref={answer} className="results">
+      <div ref={answer} className={list || note ? "results card" : "results"}>
         {/* Only the short line is read aloud for an article, not every sentence in the list. */}
         <div className="answers">
           <div aria-live="polite">{note && (many ? <h3 className="found-h">{note}</h3> : <p className="small">{note}</p>)}</div>
           {!many && list?.map((l) => <Ask key={`${turn}-${l.start}`} l={l} />)}
         </div>
         {many && <Found key={turn} list={list!} />}
+      </div>
       </div>
       <script dangerouslySetInnerHTML={{ __html: KEEP }} />
     </section>

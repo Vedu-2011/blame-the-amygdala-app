@@ -9,30 +9,31 @@ const h = halves("insula", "love")!;
 const NONE: [number, number, number][] = [];
 
 export function Hero() {
-  const [fixed, setFixed] = useState(false);
+  const [looked, setLooked] = useState(false);
   const done = useRef<HTMLParagraphElement>(null);
   const button = useRef<HTMLButtonElement & { early?: boolean }>(null);
-  const spots = useMemo(() => (fixed ? (h.area.centers as [number, number, number][]) : NONE), [fixed]);
+  const spots = useMemo(() => (looked ? (h.area.centers as [number, number, number][]) : NONE), [looked]);
   const { odds, rest } = bothHalves(h);
   const kept = "The scan showed activation in the insular cortex.";
 
-  useEffect(() => { if (button.current?.early) setFixed(true); }, []);
+  useEffect(() => { if (button.current?.early) setLooked(true); }, []);
   // Not when someone is already typing in the box below: a remembered tap can land late.
-  useEffect(() => { if (fixed && document.activeElement === document.body) done.current?.focus({ preventScroll: true }); }, [fixed]);
+  useEffect(() => { if (looked && document.activeElement === document.body) done.current?.focus({ preventScroll: true }); }, [looked]);
 
   return (
-    <section className={fixed ? "hero is-fixed" : "hero"} aria-label="A famous claim, fixed">
-      <div className="hero-words">
+    <section className={looked ? "hero is-looked" : "hero"} aria-label="A famous claim, looked up">
+      <div className="w">
         <h1>
           <span className="keep">“activation in the insular cortex …</span>{" "}
           <span className="weak">they loved their iPhones.”</span>
           {/* The same words again, see-through, so the pencil line sits on top of the letters. */}
           <span className="over" aria-hidden="true">“activation in the insular cortex … <span className="line-out">they loved their iPhones.”</span></span>
         </h1>
-        {!fixed ? (
+      <div className="hero-words">
+        {!looked ? (
           <>
             <p className="what">For anyone who reads brain news: look up a claim about a brain area, and see how often scan studies with a result there mention that feeling.</p>
-            <button ref={button} type="button" className="btn big" onClick={() => setFixed(true)}>Fix this claim</button>
+            <button ref={button} type="button" className="btn big" onClick={() => setLooked(true)}>Look up this claim</button>
             {/* On a slow line the button shows before the page's code has loaded. A tap in that gap is kept on the button, not lost. */}
             <script dangerouslySetInnerHTML={{ __html: "document.currentScript.previousElementSibling.addEventListener('click',function(){this.early=true})" }} />
           </>
@@ -51,7 +52,8 @@ export function Hero() {
           </div>
         )}
       </div>
-      <Brain className="hero-brain" spots={spots} label={fixed ? "A brain drawn from real study points, with the insula lit up on both sides" : "A brain drawn from real study points"} />
+      <Brain first className="hero-brain" spots={spots} tag="Insula" label={looked ? "An average brain from the side, with the insula lit up on both sides" : "An average brain from the side"} />
+      </div>
     </section>
   );
 }

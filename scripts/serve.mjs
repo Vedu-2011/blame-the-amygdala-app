@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 const rules = JSON.parse(await readFile("vercel.json", "utf8")).headers[0].headers;
-const type = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".txt": "text/plain; charset=utf-8", ".bin": "application/octet-stream", ".zip": "application/zip", ".csv": "text/csv" };
+const type = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".txt": "text/plain; charset=utf-8", ".bin": "application/octet-stream", ".zip": "application/zip", ".csv": "text/csv" };
 const root = join(process.cwd(), "out");
 createServer(async (q, r) => {
   let p = normalize(decodeURIComponent(new URL(q.url, "http://x").pathname));

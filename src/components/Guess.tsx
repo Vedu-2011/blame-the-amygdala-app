@@ -40,7 +40,7 @@ export function Guess() {
 
   return (
     <section className="game" aria-label="Guess the study">
-      <Brain dark className="game-brain" spots={study?.points} glow={5} label={study ? `The ${study.points.length} points one real study reported` : "A brain drawn from real study points"} />
+      <Brain first view="top" className="game-brain" spots={study?.points} glow={0} label={study ? `An average brain seen from above, with ${study.points.length === 1 ? "the 1 point" : `the ${study.points.length} points`} one real study reported` : "An average brain seen from above"} />
       <div className="game-words">
         {!mine || !study || !model ? (
           <>
