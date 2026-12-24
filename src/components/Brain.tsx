@@ -15,6 +15,8 @@ type Props = {
   first?: boolean;
   label: string;
   className?: string;
+  /** A tap on the picture. Always give the same action a real button too: this one is for pointers only. */
+  onTap?: () => void;
 };
 
 const NONE: P3[] = [];
@@ -22,7 +24,7 @@ let cloud: Promise<Int8Array> | null = null;
 const loadCloud = () => (cloud ??= fetch("/brain.bin").then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("no cloud")))).then((b) => new Int8Array(b)));
 
 /** An average brain, with places lit up on it. It sees through the surface: a deep spot shows where it would be behind the folds. */
-export function Brain({ spots = NONE, glow = 11, tag, view = "side", first = false, label, className = "" }: Props) {
+export function Brain({ spots = NONE, glow = 11, tag, view = "side", first = false, label, className = "", onTap }: Props) {
   const ref = useRef<HTMLCanvasElement>(null), v = VIEW[view], lit = spots.length > 0;
 
   useEffect(() => {
@@ -62,7 +64,7 @@ export function Brain({ spots = NONE, glow = 11, tag, view = "side", first = fal
 
   const near = tag && lit ? spots.map((q) => place(view, q)).sort((a, b) => b.near - a.near)[0] : null;
   return (
-    <div role="img" aria-label={label} className={`brain ${lit ? "is-lit" : ""} ${className}`}>
+    <div role="img" aria-label={label} className={`brain ${lit ? "is-lit" : ""} ${onTap ? "can-tap" : ""} ${className}`} onClick={onTap}>
       {/* Plain img: the page is a static export, so there is no image server. */}
       <img src={v.src} srcSet={v.small && `${v.small} 637w, ${v.src} 1274w`} sizes="(max-width: 760px) 88vw, 640px" width={v.px[0]} height={v.px[1]} alt="" fetchPriority={first ? "high" : undefined} loading={first ? undefined : "lazy"} draggable={false} />
       <canvas ref={ref} />

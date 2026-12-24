@@ -53,7 +53,7 @@ export function Hero() {
           </div>
         )}
       </div>
-      <Brain first className="hero-brain" spots={spots} tag="Insula" label={looked ? "An average brain from the side, with the insula lit up on both sides" : "An average brain from the side"} />
+      <Brain first className="hero-brain" onTap={looked ? undefined : () => setLooked(true)} spots={spots} tag="Insula" label={looked ? "An average brain from the side, with the insula lit up on both sides" : "An average brain from the side"} />
       </div>
     </section>
   );

@@ -44,6 +44,17 @@ test("a tap that lands before the page's code has loaded still fixes the claim",
   expect(bad).toEqual([]);
 });
 
+test("a tap on the brain picture looks the claim up too", async ({ page }) => {
+  await page.goto("/");
+  const canvas = page.locator(".hero-brain canvas"), before = await canvas.evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+  await expect(async () => {
+    await page.locator(".hero-brain").click();
+    await expect(page.locator(".honest-text")).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  await expect(page.locator(".hero-brain .tag")).toHaveText("Insula");
+  expect(await canvas.evaluate((c) => (c as HTMLCanvasElement).toDataURL())).not.toBe(before);
+});
+
 test("a remembered tap does not pull someone out of the box they are typing in", async ({ page }) => {
   let send = () => {}; const held = new Promise<void>((r) => (send = r));
   await page.route("**/*.js", async (r) => { await held; await r.continue(); });

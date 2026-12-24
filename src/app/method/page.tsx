@@ -40,6 +40,19 @@ function Dots({ total, hot, label }: { total: number; hot: number; label: string
   );
 }
 
+/** One result, big, for the side of a long part. `goal` draws the target I set on the bar. */
+function Big({ n, of, goal, children }: { n: number; of: number; goal?: number; children: React.ReactNode }) {
+  return (
+    <div className="big-one">
+      <p><b>{n} of {of}</b> {children}</p>
+      <span className="big-bar" aria-hidden><i style={{ width: `${(100 * n) / of}%` }} />{goal && <u style={{ left: `${(100 * goal) / of}%` }} />}</span>
+      {goal && <p className="small">The mark is my target, {goal}.</p>}
+    </div>
+  );
+}
+
+const EVERY_CENTER = counts.areas.flatMap((a) => a.centers as P3[]);
+
 export default function Method() {
   const fear = halves("amygdala", "fear_anxiety")!;
   const forward = fear.both / fear.topic.mention, usual = fear.area.lit / counts.studies;
@@ -73,7 +86,11 @@ export default function Method() {
       </section>
 
       <section className="method plain">
-        <h2>How I count</h2>
+        <div className="side">
+          <h2>How I count</h2>
+          <Brain className="all-areas" view="top" glow={0} spots={EVERY_CENTER} label={`An average brain from above, with the centers of the ${counts.areas.length} areas lit up`} />
+          <p className="small">The centers of the {counts.areas.length} areas I count.</p>
+        </div>
         <div className="prose">
           <p>The data is NeuroQuery: {num(counts.studies)} published brain-scan studies, with the points each one reported and the words in its title and abstract.</p>
           <p>A study counts for an area if it reported a point within {counts.mm} mm of the area’s center. Each result also shows how the answer moves from 6 to 12 mm.</p>
@@ -86,19 +103,29 @@ export default function Method() {
         </details>
       </section>
 
-      <section className="method pink" id="sentences">
+      <section className="method pink parts" id="sentences">
         <h2>How it looks up a sentence</h2>
         <div className="prose">
           <p>Plain word lists, no language model. They look for the brain area in your sentence, and the feeling or ability it names. It shows you what it read, with a button to change each one.</p>
           <p><strong>If it isn’t sure, it asks.</strong> You see no number until both are settled. A nickname like “fear center” could mean more than one area, so it asks. If I have no counts for what you mean, it says so.</p>
           <p>Then I show how many studies with a result there mention it, next to all studies. It doesn’t say whether your sentence is right.</p>
           <p>The lookup runs on your device. What you paste is never sent or saved.</p>
+        </div>
+        <div className="side">
           <h3>Does asking work?</h3>
+          <Big n={asked.right_in_2_taps.count} of={askResults.sentences} goal={goal.right_in_2_taps_at_least}>got to the right counts in 2 taps or fewer</Big>
+        </div>
+        <div className="prose">
           <p><strong>On {askResults.sentences} new sentences it never showed a wrong number without asking first. But only {asked.right_in_2_taps.count} could get to the right counts in 2 taps or fewer. My target was {goal.right_in_2_taps_at_least}, so it missed.</strong> The 95% ranges are 0% to {pc(asked.wrong_without_asking.high)}% wrong and {span(asked.right_in_2_taps)} right.</p>
           <p>For {nobody} of them there was nothing right to tap. Most name no exact area, like “brain circuits”, or one too big for a single count, like the prefrontal cortex. Of the other {askResults.both_labellers_share_a_pair}, {askResults.of_those_right_in_2_taps.count} took 2 taps or fewer.</p>
           <p>The old lookup, which guessed, got {askResults.guessed.right} right and {askResults.guessed.wrong} wrong on the same sentences, and had no full answer for {askResults.guessed.none}.</p>
           <p>No person took this test. A script tapped the choices that two AI labellers both accepted. You might not know which area a story means, and you can still pick the wrong one. The sentences came from NIH pages, plain summaries of papers, and Wikipedia. None were news, ads or social posts. An AI chose them, and no person has checked the labels.</p>
+        </div>
+        <div className="side">
           <h3>Before, it guessed</h3>
+          <Big n={looked.right.count} of={lookupResults.sentences}>sentences it got right by guessing</Big>
+        </div>
+        <div className="prose">
           <p>The old lookup picked an area and a feeling by itself. On {lookupResults.sentences} other sentences it got {looked.right.count} right ({span(looked.right)}) and {looked.wrong.count} wrong ({span(looked.wrong)}), and had no full answer for {looked.none.count}.</p>
           <p>I tried three times to make it answer more. Each version was tested on 100 new sentences, and each missed its target:</p>
           <ul className="limits">
@@ -107,7 +134,12 @@ export default function Method() {
             <li>More fixes: {last.right} right and {last.wrong} wrong. The target was the same.</li>
           </ul>
           <p>So I stopped trying to guess better, and made it ask.</p>
+        </div>
+        <div className="side">
           <h3>What I took out</h3>
+          <Big n={real.now.wrong} of={real.now.flags}>automatic flags were wrong</Big>
+        </div>
+        <div className="prose">
           <p><strong>I tried automatic flags. Most were wrong, so I took them out.</strong> An earlier version read each sentence and marked the ones it thought went too far.</p>
           <p>I ran it on {num(real.sentences)} new sentences from papers, Wikipedia and NIH pages. It flagged {real.now.flags}, and {real.now.wrong} of those flags were wrong. The version before that was wrong on {real.before.wrong} of {real.before.flags}. Both got the same {real.now.right} right.</p>
           <p>An earlier test looked better. On {test.sealed.total} sentences kept sealed until the first rules were finished, it got {test.sealed.right} right, against {test.sealed.baseline} for flagging any sentence with an area and a feeling. But it caught only {test.sealed.caught} of the {test.sealed.strong} that went too far, and wrongly flagged {test.sealed.wrong_flags}. One of the {test.sealed.total} was the iPhone claim on the home page, which I had already seen. I changed some rules after that test, so its score belongs to the first version.</p>

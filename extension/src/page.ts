@@ -12,20 +12,20 @@ const CSS = `
 :host{all:initial}
 *{box-sizing:border-box}
 .bar{position:fixed;right:16px;bottom:16px;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px);background:#2a0713;color:#ffe1db;border-radius:12px;padding:8px 8px 8px 16px;font:600 15px/1.35 system-ui,sans-serif;box-shadow:0 10px 34px rgb(42 7 19/.34)}
-button{border:0;border-radius:8px;background:#1530c9;color:#fff;font:700 14px/1.2 system-ui,sans-serif;padding:11px 13px;min-height:40px;cursor:pointer}
+button{border:0;border-radius:8px;background:#1530c9;color:#fff;font:700 15px/1.2 system-ui,sans-serif;padding:11px 13px;min-height:40px;cursor:pointer}
 button.quiet{background:#ffe1db;color:#2a0713}
 button:focus-visible,.note:focus-visible{outline:3px solid #ffd640;outline-offset:2px}
-.note{position:absolute;max-height:min(440px,70vh);overflow:auto;background:#ffc4bc;color:#2a0713;border-radius:10px;padding:14px 16px 12px;font:400 15px/1.45 Georgia,serif;box-shadow:0 10px 30px rgb(42 7 19/.24)}
-.note h2{margin:0 0 6px;font:800 19px/1.1 system-ui,sans-serif;letter-spacing:-.02em;color:#1530c9}
+.note{position:absolute;max-height:min(440px,70vh);overflow:auto;background:#ffc4bc;color:#2a0713;border-radius:10px;padding:14px 16px 12px;font:400 16px/1.45 Georgia,serif;box-shadow:0 10px 30px rgb(42 7 19/.24)}
+.note h2{margin:6px 0 6px;font:800 22px/1.1 system-ui,sans-serif;letter-spacing:-.02em;color:#1530c9}
 .note p{margin:0 0 8px}.note strong{background:linear-gradient(transparent 60%,#ffd640 60%)}
-.note .why{font-size:13.5px;color:#6b2a38}
+.note .why{font-size:15px;color:#6b2a38}
 .note .row{display:flex;gap:8px;flex-wrap:wrap}
 .note .end{position:sticky;bottom:-12px;margin:8px 0 -12px;padding:6px 0 12px;background:#ffc4bc}
-.note .read{font:500 14px/1.3 system-ui,sans-serif;margin:0 0 10px}.note .read button{background:none;color:#0f2396;text-decoration:underline;padding:10px 8px}
+.note .read{font:500 15px/1.3 system-ui,sans-serif;margin:0}.note .read button{background:none;color:#0f2396;text-decoration:underline;padding:10px 8px}
 .note .list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.note .list.all{max-height:180px;overflow:auto;padding:4px;margin:0 -4px 10px}
 .note .list button{background:#fff5f1;color:#2a0713;font-weight:600;text-align:left}
 .note .list button[aria-current]{background:#2a0713;color:#ffe1db}
-.note label{display:block;font:600 13.5px/1.3 system-ui,sans-serif}
+.note label{display:block;font:600 15px/1.3 system-ui,sans-serif}
 .note input{display:block;width:100%;margin:6px 0 10px;border:0;border-radius:8px;background:#fff5f1;color:#2a0713;font:400 16px/1.3 system-ui,sans-serif;padding:10px 12px}
 .note input:focus-visible{outline:3px solid #1530c9;outline-offset:1px}`;
 
