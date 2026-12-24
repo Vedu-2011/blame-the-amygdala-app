@@ -86,7 +86,35 @@ describe("what it finds", () => {
     expect(line("The occipital lobe lets us see faces.")).toContain("is bigger than any place I count");
     expect(line("The inferior frontal gyrus lit up when they spoke.")).toContain("the left one or the right one");
     expect(line("The part of the brain that controls movement was quiet.")).toContain("my best guess");
-    expect(fairText(pairs("The reward system lit up when they won money.")[0])).toMatch(/^If “reward system” means the nucleus accumbens: of/);
+    expect(fairText(pairs("The brain’s reward center lit up when they won money.")[0])).toMatch(/^If “reward center” means the nucleus accumbens: of/);
+  });
+  it("shows both and says so when it can’t tell which feeling goes with the area", () => {
+    const [l] = lookup("Brain scans show that the motor cortex is active when we listen to speech.");
+    expect(l.unsure).toContain("can’t tell which one it ties to the motor cortex");
+    expect(l.pairs.map((p) => p.halves?.topic.id).sort()).toEqual(["hearing", "language"]);
+    const [c] = lookup("The cingulate cortex was active when they were in pain.");
+    expect(c.unsure).toContain("“Cingulate cortex” is 3 places I count apart");
+    expect(new Set(c.pairs.map((p) => p.area)).size).toBe(3);
+  });
+  it("does not call it unclear when the sentence ties them together, or names a pair", () => {
+    for (const t of ["The hippocampus is important for learning and memory.", "After a bad night, people who saw upsetting pictures had more activity in the amygdala, a part of the brain involved in emotions.", "The amygdala handles fear and aggression."]) expect(lookup(t)[0].unsure, t).toBeNull();
+    expect(found("After a bad night’s sleep, the amygdala, a part of the brain involved in emotions, was more active.")[0]).toBe("amygdala / emotion");
+  });
+  it("makes no guess for a system of several places", () => {
+    for (const t of ["Drugs hijack the brain’s reward system.", "Activating reward circuits feels good."]) {
+      const [l] = lookup(t);
+      expect(l.pairs).toEqual([]);
+      expect(l.near).toBe(true);
+      expect(l.gap).toContain("nucleus accumbens");
+    }
+  });
+  it("skips a place that is only a landmark or where a signal goes", () => {
+    expect(found("The parietal cortex, which is located between the visual cortex and the motor cortex, translates sight into movement.")).toEqual([]);
+    expect(found("The hippocampus sends signals to the amygdala when we remember.").every((x) => x.startsWith("hippocampus"))).toBe(true);
+    expect(found("The link between the amygdala and the hippocampus grew when they were afraid.").length).toBe(2);
+  });
+  it("does not take how the animals moved for the topic", () => {
+    expect(found("Hippocampal neurons were recorded in freely moving mice.")).toEqual(["hippocampus / -"]);
   });
   it("copes with empty and very long text", () => {
     expect(lookup("").flatMap((l) => l.pairs)).toEqual([]);

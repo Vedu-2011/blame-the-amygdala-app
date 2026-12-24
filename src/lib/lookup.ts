@@ -1,5 +1,5 @@
 import { counts, halves, lexicon as base, type Halves } from "./counts";
-import { CIRCUIT, HOLDS, INSIDE, JOB, JOB_AREA, MORE_PLACES, NEAR, OTHER_SENSE, SAME, SAY, SEE, SHARED, SHARED_AREA, SHORT } from "./names";
+import { CIRCUIT, HOLDS, INSIDE, JOB, JOB_AREA, KIN, MORE_PLACES, NATIVE, NEAR, OTHER_SENSE, PASSING, SAME, SAY, SEE, SHARED, SHARED_AREA, SHORT, TIED } from "./names";
 import { findAll, NICK_AREA, NICKNAME, OTHER_AREA } from "./reader/find";
 import type { Hit } from "./reader/types";
 import { sentences } from "./sentences";
@@ -22,9 +22,11 @@ export type Pair = {
 };
 export type Lookup = { text: string; start: number; words: { start: number; end: number }[]; pairs: Pair[]; more: number; gap: string | null;
   /** The gap text offers the nearest places that are counted. */
-  near: boolean };
+  near: boolean;
+  /** Why no single answer is picked, when the sentence could mean more than one. Every pair is then shown as equal. */
+  unsure: string | null };
 
-type Place = Hit & { place: Pair["place"] };
+type Place = Hit & { place: Pair["place"]; unclear?: boolean };
 
 /** The counted names, plus the extra ones in names.ts. Those only help to recognise a sentence. */
 const social = counts.topics.find((t) => t.id === "social")!;
@@ -75,7 +77,7 @@ function places(text: string): Place[] {
   return hits.sort((a, b) => a.start - b.start).flatMap((h): Place[] => {
     const [kind, rest] = h.id.split(":");
     if (kind === "inside") return [{ ...h, id: rest, place: "inside" }];
-    if (kind === "part") return HOLDS[Number(rest)].parts.map((id) => ({ ...h, id, place: HOLDS[Number(rest)].sides ? "side" : "part" }));
+    if (kind === "part") return HOLDS[Number(rest)].parts.map((id) => ({ ...h, id, place: HOLDS[Number(rest)].sides ? "side" : "part", unclear: HOLDS[Number(rest)].unclear }));
     return [{ ...h, place: null }];
   });
 }
@@ -85,6 +87,10 @@ function find(text: string): { areas: Place[]; topics: Hit[]; nickname: string |
     // "acc. to the report" and "an insular town" are not brain areas.
     .filter((a) => !/^(?:acc|pcc|ofc|vta|tpj)$/i.test(a.text) || a.text === a.text.toUpperCase())
     .filter((a) => a.text.toLowerCase() !== "insular" || BRAIN.test(text));
+  // "It sits between the visual cortex and the motor cortex" is about another place.
+  const others = uncounted(text, areas);
+  const only = areas.filter((a) => !passing(text, a, areas));
+  if (only.length || others.some((o) => o.start < areas[0]?.start)) areas = only;
   const seen = [...text.matchAll(SEE)].map((m) => ({ id: "vision", start: m.index, end: m.index + m[0].length, text: m[0] }));
   let topics = [...findAll(text, lexicon.topics), ...seen].filter((t) => !areas.some((a) => t.start < a.end && a.start < t.end))
     .filter((t) => !NOT_A_FEELING.some(([word, after]) => word.test(t.text) && after.test(text.slice(t.end))))
@@ -102,7 +108,7 @@ function find(text: string): { areas: Place[]; topics: Hit[]; nickname: string |
     const t = findAll(word === "emotional" ? "emotion" : word, lexicon.topics)[0];
     topics = topics.filter((x) => x.start >= at.end || x.end <= at.start);
     if (t) topics.unshift({ ...t, ...at, text: nick[0] });
-    const a = lexicon.areas.find((x) => (NICK_AREA[word] ?? []).some((n) => x.words.includes(n)));
+    const a = word !== "pain" && lexicon.areas.find((x) => (NICK_AREA[word] ?? []).some((n) => x.words.includes(n)));
     // "The claustrum, the brain's love center" names its own area, so guessing another one would be wrong.
     const outside = `${text.slice(0, at.start)} , ${text.slice(at.end)}`;
     if (!areas.length && a && !named(outside) && !broadIn(outside)) {
@@ -125,6 +131,17 @@ function find(text: string): { areas: Place[]; topics: Hit[]; nickname: string |
   // A named feeling comes before a loose word ("emotion") or a thing people were shown ("faces").
   return { areas, topics: once(topics).sort((a, b) => rank.get(b.id)! - rank.get(a.id)!), nickname };
 }
+
+/** Places the sentence names that have no count, outside the ones that do. */
+function uncounted(text: string, areas: Hit[]): Hit[] {
+  const more = [...text.matchAll(new RegExp(`${OTHER_AREA.source}|${MORE_PLACES.source}`, "gi"))].map((m) => ({ id: "", start: m.index, end: m.index + m[0].length, text: m[0] }));
+  return [...findAll(text, NEAR.map((n) => ({ id: "", words: n.words }))), ...more].filter((h) => !areas.some((a) => h.start < a.end && a.start < h.end));
+}
+const passing = (text: string, a: Hit, areas: Hit[]) => {
+  // "Between the X and the Y": the second one has the first in front of it.
+  const list = areas.filter((x) => x.end <= a.start && /^\s*(?:,|and|or)\s+(?:the\s+)?$/i.test(text.slice(x.end, a.start))).pop();
+  return PASSING.test(text.slice(0, a.start)) || (!!list && PASSING.test(text.slice(0, list.start)));
+};
 
 const broadIn = (text: string) => findAll(text, [{ id: "broad", words: lexicon.tooBroad ?? [] }])[0];
 const named = (text: string) => (text.match(new RegExp(OTHER_AREA.source, "i")) ?? text.match(MORE_PLACES))?.[0];
@@ -186,16 +203,45 @@ export function foundLine(p: Pair): string {
 }
 export const headingFor = (p: Pair) => (p.halves ? `${p.halves.mention}% mention ${p.halves.topic.label}` : `What studies of ${the(p.area)} mention`);
 
+/** Puts the pair the sentence ties together first. When it is not clear which one that is, it says so and nothing is picked. */
+function choose(text: string, areas: Place[], topics: Hit[], all: Pair[], nickname: string | null): string | null {
+  const wide = areas.find((a) => a.unclear);
+  const others = uncounted(text, areas), places = [...areas, ...others];
+  const free = (from: number, to: number) => !places.some((p) => p.start >= from && p.end <= to);
+  const tied = (a: Hit, t: Hit) => (t.start >= a.end ? free(a.end, t.start) && TIED.test(text.slice(a.end, t.start))
+    // "The area that controls sleep, called the hypothalamus".
+    : t.end <= a.start && TIED.test(text.slice(Math.max(0, t.start - 60), t.start)) && /^(?:\s+[\w-]+){0,2}\s*[,:(–—-]+\s*(?:is\s+|called\s+|known\s+as\s+|such\s+as\s+|including\s+)?(?:the\s+)?$/i.test(text.slice(t.end, a.start)));
+  const at = new Map(all.map((p) => { const a = areas.find((x) => lexicon.areas.find((l) => l.id === x.id)!.name === p.area)!; return [p, { a, t: topics.find((t) => t.id === p.halves?.topic.id) }]; }));
+  const strong = (p: Pair) => { const { a, t } = at.get(p)!; return !!t && tied(a, t); };
+  // A feeling tied to another place in the same sentence is not this place's.
+  const theirs = (p: Pair) => { const { t } = at.get(p)!; return !!t && others.some((o) => o.end <= t.start && free(o.end, t.start) && TIED.test(text.slice(o.end, t.start))); };
+  // "Visual attention", "math anxiety": the last word is the main one, so a word right in front of another feeling comes after it.
+  const front = (p: Pair) => { const { t } = at.get(p)!; return !!t && topics.some((x) => x.id !== "faces" && x.start > t.end && /^\s+$/.test(text.slice(t.end, x.start))); };
+  const order = new Map(all.map((p, i) => [p, (strong(p) ? 0 : theirs(p) ? 2000 : 1000) + (front(p) ? 500 : 0) + i]));
+  all.sort((a, b) => order.get(a)! - order.get(b)!);
+  if (wide) return `“${cap(wide.text)}” is ${HOLDS.find((h) => h.unclear && h.parts.includes(wide.id))!.parts.length} places I count apart, and they show up in different kinds of studies. I can’t tell which one it means, so here is each.`;
+  if (nickname || topics.length < 2) return null;
+  const first = all[0], mine = all.filter((p) => at.get(p)!.a === at.get(first)!.a && !theirs(p)), native = NATIVE[at.get(first)!.a.id];
+  const id = first.halves?.topic.id, rest = mine.filter((p) => p !== first && !strong(p) && !goes(id!, p.halves!.topic.id) && !joined(text, at.get(first)!.t!, at.get(p)!.t!));
+  // "The visual cortex, which processes visual information, follows speech": the name again, so the other word may be the point.
+  if (!rest.length || (strong(first) && id !== native)) return null;
+  return `It names more than one feeling or ability, and I can’t tell which one it ties to ${the(first.area)}. Here is each, and none is picked.`;
+}
+const goes = (a: string, b: string) => KIN.some((k) => k.includes(a) && k.includes(b)) || (a === "emotion" && rank.get(b) === 2) || (b === "emotion" && rank.get(a) === 2);
+/** "Fear and aggression", "math anxiety": one phrase, so both count. */
+const joined = (text: string, a: Hit, b: Hit) => { const [x, y] = a.start < b.start ? [a, b] : [b, a]; return /^(?:[\s,/-]+|\s*,?\s+(?:and|or|as well as)\s+(?:[\w-]+\s+)?|[\s-]based\s+)$/i.test(text.slice(x.end, y.start)); };
+
 function one(text: string, start: number): Lookup {
   const { areas, topics, nickname } = find(text);
   if (!areas.length) {
     const near = nearest(text, topics);
-    return { text, start, words: [], pairs: [], more: 0, gap: near ?? gapIn(text), near: !!near };
+    return { text, start, words: [], pairs: [], more: 0, gap: near ?? gapIn(text), near: !!near, unsure: null };
   }
   const all = topics.length ? topics.flatMap((t) => areas.map((a) => pair(a, t, nickname)))
     : areas.map((a) => pair(a, own(a), nickname)).sort((a, b) => Number(b.own) - Number(a.own));
+  const unsure = choose(text, areas, topics, all, nickname);
   const words = [...areas, ...topics].map(({ start, end }) => ({ start, end })).sort((a, b) => a.start - b.start).filter((w, i, l) => !i || w.start >= l[i - 1].end);
-  return { text, start, words, pairs: all.slice(0, MOST), more: Math.max(0, all.length - MOST), gap: null, near: false };
+  return { text, start, words, pairs: all.slice(0, MOST), more: Math.max(0, all.length - MOST), gap: null, near: false, unsure };
 }
 
 /** Looks up every sentence. "The insula lit up. So they loved it." is one claim, so it is read as one. */

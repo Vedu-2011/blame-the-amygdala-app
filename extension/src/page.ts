@@ -85,7 +85,12 @@ function run() {
     note = el("section", "note");
     note.setAttribute("aria-label", "What the studies mention");
     note.tabIndex = 0;
-    if (pairs.length) for (const p of pairs.slice(0, MOST)) note.append(...block(p));
+    if (pairs.length) for (const p of pairs.slice(0, MOST)) {
+      // Said once, above the first of the answers it is about.
+      const unsure = all.find((l) => l.pairs[0] === p)?.unsure;
+      if (unsure) note.append(el("p", "", unsure));
+      note.append(...block(p));
+    }
     else note.append(el("h2", "", "Nothing to count here"), el("p", "", all.length > 1 ? "None of these sentences names a brain area I can count." : all[0]?.gap ?? ""), el("div", "row"));
     if (pairs.length > MOST || all.some((l) => l.more)) note.append(el("p", "why", "There is more in this selection. Select a shorter piece to see it."));
     if (text.length > LONGEST) note.append(el("p", "why", "This selection is very long, so I read only the first part."));

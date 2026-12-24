@@ -16,7 +16,7 @@ export const SAME: Words = {
   acc_front: ["perigenual anterior cingulate", "rostral acc", "pregenual cingulate", "perigenual cingulate"],
   acc_lower: ["subgenual acc", "subcallosal cingulate", "subgenual anterior cingulate cortex"],
   cingulate_mid: ["midcingulate cortex", "mid cingulate", "middle cingulate cortex"],
-  cingulate_back: ["posterior cingulate gyrus"],
+  cingulate_back: ["posterior cingulate gyrus", "posterior cingulate cortices"],
   vmpfc: ["ventromedial pfc", "ventromedial prefrontal", "ventral medial prefrontal"],
   dmpfc: ["dorsomedial pfc", "dorsomedial prefrontal", "dorsal medial prefrontal cortex"],
   ofc: ["orbitofrontal cortices", "orbito-frontal cortex", "orbital prefrontal cortex"],
@@ -62,22 +62,27 @@ export const SHORT: Record<string, RegExp> = {
 export const INSIDE: Words = {
   hippocampus: ["dentate gyrus", "subiculum", "CA1", "CA3"],
   parahippocampal: ["medial entorhinal cortex", "lateral entorhinal cortex", "entorhinal cortex", "entorhinal", "perirhinal cortex", "perirhinal", "parahippocampal place area"],
-  hypothalamus: ["suprachiasmatic nucleus", "suprachiasmatic nuclei", "suprachiasmatic", "arcuate nucleus", "supraoptic nucleus", "preoptic area", "mammillary bodies"],
+  hypothalamus: ["lateral hypothalamus", "suprachiasmatic nucleus", "suprachiasmatic nuclei", "suprachiasmatic", "arcuate nucleus", "supraoptic nucleus", "preoptic area", "mammillary bodies"],
   thalamus: ["lateral geniculate nucleus", "lateral geniculate", "medial geniculate body", "medial geniculate nucleus", "medial geniculate", "pulvinar"],
   temporal_sup: ["planum temporale"],
   somatosensory: ["barrel cortex"],
   fusiform: ["visual word form area"],
+  cingulate_back: ["retrosplenial cortex", "retrosplenial"],
+  cerebellum: ["vestibulo-cerebellum", "vestibulocerebellum", "cerebellar peduncle", "cerebellar peduncles", "purkinje cells", "purkinje cell"],
 };
 
-/** Bigger places whose main parts are counted. The answer looks up the parts, and says they are parts. */
-export const HOLDS: { words: string[]; parts: string[]; sides?: boolean }[] = [
+/** Bigger places whose main parts are counted. The answer looks up the parts, and says they are parts. "unclear" ones have parts that do different things, so none is picked. */
+export const HOLDS: { words: string[]; parts: string[]; sides?: boolean; unclear?: boolean }[] = [
   { words: ["occipital lobe", "occipital lobes", "occipital cortex", "occipital cortices", "occipital regions", "occipital areas"], parts: ["visual_primary", "occipital_outer"] },
   { words: ["inferior frontal gyrus", "inferior frontal cortex", "inferior frontal gyri", "ventrolateral prefrontal cortex", "ventrolateral prefrontal", "vlpfc", "pars opercularis", "pars triangularis"], parts: ["broca", "ifg_right"], sides: true },
   { words: ["medial prefrontal cortex", "medial prefrontal cortices", "medial prefrontal", "medial pfc", "mpfc"], parts: ["vmpfc", "dmpfc"] },
-  { words: ["cingulate cortex", "cingulate gyrus", "cingulate cortices"], parts: ["acc", "cingulate_mid", "cingulate_back"] },
+  { words: ["cingulate cortex", "cingulate gyrus", "cingulate cortices"], parts: ["acc", "cingulate_mid", "cingulate_back"], unclear: true },
   { words: ["medial temporal lobe", "medial temporal lobes", "medial temporal cortex", "medial temporal areas", "medial temporal regions", "medial temporal"], parts: ["hippocampus", "parahippocampal"] },
   { words: ["anterior temporal lobe", "anterior temporal lobes", "anterior temporal cortex"], parts: ["temporal_pole"] },
   { words: ["posterior parietal cortex", "posterior parietal cortices", "posterior parietal"], parts: ["parietal_sup", "parietal_inf"] },
+  { words: ["sensorimotor cortex", "sensorimotor cortices", "sensorimotor areas", "sensorimotor regions"], parts: ["motor", "somatosensory"] },
+  { words: ["occipitotemporal cortex", "occipito-temporal cortex", "occipitotemporal area"], parts: ["fusiform", "occipital_outer"] },
+  { words: ["midbrain dopamine", "midbrain dopaminergic", "dopaminergic midbrain", "dopamine midbrain"], parts: ["vta", "substantia_nigra"] },
   { words: ["lateral prefrontal cortex", "lateral prefrontal cortices", "lateral prefrontal"], parts: ["dlpfc"] },
 ];
 
@@ -88,18 +93,19 @@ export const NEAR: { words: string[]; parts: string[]; beside?: boolean }[] = [
   { words: ["parietal lobe", "parietal lobes", "parietal cortex", "parietal cortices"], parts: ["parietal_sup", "parietal_inf", "precuneus"] },
   { words: ["basal ganglia"], parts: ["caudate", "putamen", "pallidum"] },
   { words: ["midbrain", "mesencephalon"], parts: ["vta", "substantia_nigra"] },
+  { words: ["reward system", "reward systems", "reward circuit", "reward circuits", "reward circuitry", "reward network", "reward networks", "reward pathway", "reward pathways", "reward areas", "reward regions", "pleasure circuit", "pleasure circuits", "pleasure system", "pleasure pathway", "pleasure pathways"], parts: ["accumbens", "vta", "ofc"] },
   { words: ["limbic system"], parts: ["amygdala", "hippocampus"] },
   { words: ["premotor cortex", "pre-motor cortex", "premotor cortices", "premotor areas", "premotor area", "premotor"], parts: ["motor", "sma"], beside: true },
 ];
 /** More places there are no counts for. A sentence that names one of these is not a riddle to guess at. */
-export const MORE_PLACES = /\b(?:locus\s+coeruleus|raphe|(?:optic\s+)?tectum|olfactory\s+bulbs?|corpus\s+callosum|pons|medulla|spinal\s+cord|subthalamic)\b/i;
+export const MORE_PLACES = /\b(?:locus\s+coeruleus|raphe|thalamocortical|(?:optic\s+)?tectum|olfactory\s+bulbs?|corpus\s+callosum|pons|medulla|spinal\s+cord|subthalamic)\b/i;
 
 /** "The visual and auditory cortices": the first name has no "cortex" of its own. */
 export const SHARED = /\b(visual|auditory|motor|somatosensory)(?=(?:,\s+[\w-]+){0,2},?\s+(?:and|or)\s+(?:[\w-]+\s+){1,3}(?:cortex|cortices|areas|regions)\b)/gi;
 export const SHARED_AREA: Record<string, string> = { visual: "visual_primary", auditory: "auditory", motor: "motor", somatosensory: "somatosensory" };
 
-/** "Reward circuit": a nickname like "reward center", for the words people use that way. */
-export const CIRCUIT = /\b(?:brain(?:['’]s)?\s+)?["“'‘]?(reward|pleasure|fear)[\s-]+(?:systems?|circuits?|circuitry|networks?|pathways?|areas?|regions?)\b["”'’]?/i;
+/** "Fear circuit": a nickname like "fear center". A reward system or circuit is several places at once, so it is in NEAR and gets no guess. */
+export const CIRCUIT = /\b(?:brain(?:['’]s)?\s+)?["“'‘]?(fear)[\s-]+(?:systems?|circuits?|circuitry|networks?|pathways?|areas?|regions?)\b["”'’]?/i;
 
 /** One place described by what it does: "the part of the brain that controls movement". */
 export const JOB = /\b(?:parts?|areas?|regions?)\s+(?:of\s+(?:the|your|our|their)\s+brain\s+)?(?:(?:that|which)\s+)?(?:(?:is|are|was|were)\s+)?(?:(?:mainly|mostly|largely)\s+)?(?:responsible\s+for|controls?|controlling|process(?:es|ing)?|handles?|handling|involved\s+in|in\s+charge\s+of|dedicated\s+to|devoted\s+to|(?:helps?|allows?|lets?)\s+(?:us|you|people|them)(?:\s+to)?)\s+((?:[\w-]+\s+)?)([\w-]+)/i;
@@ -125,7 +131,7 @@ export const SAY: Words = {
   emotion_control: ["regulate emotions", "regulate emotion", "regulating emotions", "regulating emotion", "regulates emotions", "regulation of emotion", "regulation of emotions", "emotional control", "emotion control", "control emotions", "controlling emotions", "controls emotions",
     "control our emotions", "control their emotions", "control your emotions", "regulate our emotions", "regulate their emotions", "regulate your emotions", "manage emotions", "manage our emotions", "manage their emotions", "manage your emotions"],
   pain: ["headache", "headaches", "migraine", "migraines", "aches", "painkiller", "painkillers"],
-  reward: ["prize", "prizes"],
+  reward: ["prize", "prizes", "place preference", "reward-based", "reward-related"],
   addiction: ["addictiveness", "drug abuse", "substance abuse", "substance use", "drug use", "drug seeking", "drugs of abuse", "alcohol use disorder", "alcohol abuse", "smoking", "smoker"],
   empathy: ["empathising", "empathically"],
   theory_of_mind: ["theory of mind", "mentalize", "mentalizes", "mentalise", "thinks about others", "think about others", "thinking about others", "what others think", "what others are thinking", "what other people think", "what other people are thinking", "other people’s thoughts", "other people's thoughts", "other people’s minds", "other people's minds"],
@@ -134,31 +140,36 @@ export const SAY: Words = {
   rejection: ["social isolation", "rejections", "lonelier"],
   decision: ["choose", "chooses", "choosing", "chose", "decision-making", "decision-makers", "making choices"],
   risk: ["risk takers", "risk taker", "risks"],
-  self_control: ["inhibiting", "inhibit", "impulses", "impulsively", "self-regulation", "executive function", "executive functions", "executive functioning", "executive control", "willpower", "controlling behavior", "controlling behaviour"],
-  attention: ["pay attention", "alertness", "distraction", "distractions", "attend to", "attentively"],
+  self_control: ["inhibiting", "inhibit", "impulses", "impulsively", "self-regulation", "executive function", "executive functions", "executive functioning", "executive control", "willpower", "involved in inhibition", "inhibition of behavior", "inhibition of behaviour", "behavioral inhibition", "behavioural inhibition", "resist temptation", "resisting temptation", "controlling behavior", "controlling behaviour"],
+  attention: ["pay attention", "alertness", "concentrate", "concentrating", "us to focus", "you focus", "ability to focus", "able to focus", "hard to focus", "harder to focus", "stay focused", "focus on tasks", "focus on a task", "distraction", "distractions", "attend to", "attentively"],
   working_memory: ["short-term memories", "memory span"],
-  memory: ["remembrance", "memorize", "memorise", "memorized", "memorised", "recalled", "recalling", "recalls", "recollections", "forget", "forgets", "forgot", "forgotten", "amnesia"],
+  memory: ["mental time travel", "remembrance", "memorize", "memorise", "memorized", "memorised", "recalled", "recalling", "recalls", "recollections", "forget", "forgets", "forgot", "forgotten", "amnesia"],
   learning: ["learnt", "learner", "conditioning"],
   language: ["speak", "spoke", "speaks", "spoken", "talk", "talks", "grammar", "grammatical", "vocabulary", "bilingual", "bilinguals", "bilingualism", "aphasia", "word", "phonetic", "dyslexia"],
   music: ["sing", "sings", "singing", "singer", "singers", "piano", "violin"],
   hearing: ["hear", "hears", "pitch", "noise", "noises", "audio", "listen", "listens", "listener", "listeners", "tone", "deaf", "deafness", "hearing loss", "ears"],
-  vision: ["sight", "eyesight", "eyes", "blind", "blindness", "retina", "retinal", "sees", "optical illusion", "optical illusions"],
-  movement: ["move", "moves", "motion", "motions", "walk", "walking", "walks", "gait", "balance", "posture", "agility", "muscles", "muscle", "locomotion", "grasp", "saccade", "saccades", "running", "tremor", "tremors", "paralysis"],
+  vision: ["object recognition", "recognize objects", "recognise objects", "color vision", "colour vision", "sight", "eyesight", "eyes", "blind", "blindness", "retina", "retinal", "sees", "optical illusion", "optical illusions"],
+  movement: ["move", "moves", "motion", "motions", "walk", "walking", "walks", "gait", "balance", "posture", "agility", "muscles", "muscle", "locomotion", "grasp", "saccade", "saccades", "running", "tremor", "tremors", "paralysis", "ataxia", "sense of balance", "for balance", "balance and coordination", "keep your balance", "posture", "coordination of movement", "motor coordination", "coordinated movements"],
   touch: ["vibration", "vibrations", "texture", "touches", "whisker", "whiskers"],
   food: ["eat", "eats", "eaten", "feeding", "overeating", "overeat", "meal", "meals", "hungrily", "gustation", "fullness"],
-  smell: ["scent", "scents", "sniff", "sniffing", "odorant", "odorants", "smelling", "aroma", "aromas"],
-  sleep: ["asleep", "fall asleep", "sleepy", "sleeps", "awake", "wakefulness", "nap", "naps", "nightmares", "nightmare"],
+  smell: ["sense of smell", "scent", "scents", "sniff", "sniffing", "odorant", "odorants", "smelling", "aroma", "aromas"],
+  sleep: ["narcolepsy", "asleep", "fall asleep", "sleepy", "sleeps", "awake", "wakefulness", "nap", "naps", "nightmares", "nightmare"],
   self: ["sense of self", "self image", "ourselves", "self consciousness", "self identity", "think about yourself", "thinking about yourself"],
-  imagination: ["mental image", "mental images", "imagines", "daydreaming", "daydream"],
+  imagination: ["daydreams", "mental image", "mental images", "imagines", "daydreaming", "daydream"],
   lying: ["deceiving", "deceit", "telling lies"],
   numbers: ["maths", "number sense", "mathematically"],
-  navigation: ["grid cells", "place cells", "spatial map", "spatial maps", "sense of direction", "find their way", "find your way", "find our way", "finding their way", "find its way", "navigates", "navigated", "maze", "mazes", "map of our surroundings", "spatial navigation", "head direction"],
-  surprise: ["surprises", "unexpected events", "unexpected event", "surprisingly loud"],
+  navigation: ["grid cells", "place cells", "spatial map", "spatial maps", "sense of direction", "find their way", "find your way", "find our way", "finding their way", "find its way", "navigates", "navigated", "maze", "mazes", "map of our surroundings", "spatial navigation", "head direction", "spatial cognition", "spatial learning", "place field", "place fields", "landmark", "landmarks", "animals’ locations", "animals' locations", "animal’s location", "animal's location", "location of the animal", "position of the animal", "position of an animal"],
+  surprise: ["prediction-error", "prediction errors", "surprises", "unexpected events", "unexpected event", "surprisingly loud"],
   meditation: ["meditate", "meditates", "meditator"],
 };
 
 /** The same letters with another meaning. [the word, what comes before it, what comes after it]; one of the two sides has to match. */
 export const OTHER_SENSE: [RegExp, RegExp | null, RegExp | null][] = [
+  // How the pictures or the animals were, not what the sentence is about.
+  [/^(?:pleasant|happy|sad)$/i, null, /^\s+(?:(?:or|and|vs\.?|versus)\s+[\w-]+\s+)?(?:pictures?|images?|photos?|photographs?|scenes?|stimul\w+|sounds?|clips?|films?|movies?|words?)\b/i],
+  [/^(?:moving|walking|running)$/i, /\b(?:freely|awake|head-fixed)[\s-]+$/i, null],
+  [/^talking$/i, null, /^\s+to\s+the\s+(?:same|other|rest)\b/i],
+  [/^threats?$/i, /\b(?:under|serious|major)\s+$/i, null],
   [/^learn\w*$/i, /\b(?:machine|deep|supervised|unsupervised|statistical|lessons?|we(?: have)?|scientists(?: have)?|researchers(?: have)?|I|you(?:['’]ll| will)?|want to|wanted to|hope to|let['’]s)[\s-]+$/i, /^\s+(?:more\b|about\b|that\b|algorithms?\b|a lot\b|how the\b)/i],
   [/^inhibit\w*$/i, null, /^(?!\s+(?:control|(?:their|our|your|an?|the|his|her)?\s*(?:behaviou?rs?|responses?|actions?|impulses?|urges?)))/i],
   [/^(?:words?)$/i, /\b(?:in other|other|key|bold)\s+$/i, /^\s+(?:printed|in bold|for\b|limit|count)/i],
@@ -189,5 +200,14 @@ export const OTHER_SENSE: [RegExp, RegExp | null, RegExp | null][] = [
   [/^word$/i, null, /^\s+(?:“|"|for\b|comes)/i],
   [/^(?:fullness|scent)$/i, null, /^\s+of time/i],
 ];
+/** Words that tie a place to what comes next: "responsible for", "plays a role in". */
+export const TIED = /\b(?:involved\s+in|responsible\s+for|in\s+charge\s+of|implicated\s+in|engaged\s+in|participates?\s+in|(?:important|essential|critical|crucial|necessary|key|vital|needed|required|specialized|specialised|known|used)\s+(?:for|in|to)|(?:associated|connected|concerned|deals?|dealing|helps?|correlated)\s+with|(?:linked|related|tied|dedicated|devoted|selective|sensitive|responds?|contributes?)\s+to|(?:roles?|part|region|area|cent(?:er|re))\s+(?:in|for)|process(?:es|ing)?|controls?|controlling|regulates?|regulating|governs?|handles?|handling|generates?|supports?|supporting|enables?|encodes?|mediates?|(?:helps?|allows?|lets?)\s+(?:us|you|people|them|to))\b(?:(?!\b(?:when|while|after|before|if|because|during|but|as)\b)[^.;:()–—]){0,45}$/i;
+/** "Between the visual cortex and the motor cortex", "signals to the visual cortex": the place is only where something is, or where something goes. */
+export const PASSING = /\b(?:(?:is|are|located|lies?|sits?|found|situated)\s+between|next\s+to|near|behind|beside|above|below|beneath|adjacent\s+to|surrounding|via|(?:transmits?|sends?|relays?|passes|projects?|projecting|connects?)\b[^.,;:]{0,40}\bto)\s+(?:the\s+)?(?:[\w-]+\s+){0,1}$/i;
+/** Two feelings that mostly go together. A sentence with both is not a choice between them. */
+export const KIN: string[][] = [["memory", "learning", "working_memory", "navigation"], ["reward", "addiction", "happiness"], ["fear_anxiety", "anxiety", "fear_threat"], ["vision", "faces"], ["hearing", "music"], ["empathy", "social", "theory_of_mind"]];
+/** What an area is named for or best known for. "The visual cortex" and "visual" say the same thing twice. */
+export const NATIVE: Record<string, string> = { visual_primary: "vision", occipital_outer: "vision", auditory: "hearing", motor: "movement", somatosensory: "touch" };
+
 /** "See" is only seeing when someone sees with it: "helps them see", not "see Figure 2". */
 export const SEE = /(?<=\b(?:helps?|lets?|allows?|enables?)\s+(?:us|them|you|people|animals|him|her)\s+(?:to\s+)?|\b(?:ability|able|unable|how\s+we|what\s+(?:we|you|they|people)|things\s+(?:we|you|they)|(?:hear|smell|touch|taste|feel)(?:,)?\s+(?:and|or))\s+(?:to\s+)?)see\b(?!\s+(?:if|whether|how|that|why|fig|table|section|box)\b)/gi;
