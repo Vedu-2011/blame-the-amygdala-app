@@ -73,8 +73,8 @@ def nih(n):
         except RuntimeError: return {**r,'skip':'dead link'}
         if not re.search('<title',x[:20000],re.I): return {**r,'skip':'refused, or a PDF'}
         p=T();p.feed(x);return {**r,'title':re.sub(r'\s+',' ',p.title).strip(),'licence':'US government work, public domain','text':pick(''.join(b) for b in p.out)}
-    # Three pages at a time, answers kept in hash order.
-    read('nih',items,n,lambda b:list(ThreadPoolExecutor(3).map(page,b)),3)
+    # Six pages at a time over five sites, answers kept in hash order.
+    read('nih',items,n,lambda b:list(ThreadPoolExecutor(6).map(page,b)),6)
 def digest(n):
     W=['amygdala','hippocampus','insula','cingulate','cortex','striatum','accumbens','thalamus','hypothalamus','cerebellum','basal ganglia','brainstem','midbrain','brain region','brain regions','brain areas'];pool={}
     # Year by year, 100 rows at a time: Europe PMC timed out on bigger requests. Same papers, and the years must add up to the whole.
