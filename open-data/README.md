@@ -91,7 +91,7 @@ Each test has its own folder. `PLAN.md` was written before collecting, `LABEL-RU
 - `real-text/lookup-v3/`: says when it can't tell, 38 right and 4 wrong. Target 40 and 4, missed.
 - `real-text/lookup-v4/`: more fixes, 32 right and 14 wrong. Target 40 and 4, missed.
 
-You can't score the changed lookups from here, because their code isn't in this repo's files any more. The results of tests 2 and 3 say "the one in the app now" about lookups I later took out. I left them as written. Commits named in the plans, like `7072e9c` and `75ddab9`, are from the private repo.
+You can't score the changed lookups from here, because their code isn't in this repo's files any more. The results of test 3 say "the one in the app now" about a lookup I later took out. I left them as written. Commits named in the plans, like `7072e9c` and `75ddab9`, are from the private repo.
 
 ## What you can't check from here
 

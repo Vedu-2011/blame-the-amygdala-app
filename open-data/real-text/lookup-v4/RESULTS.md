@@ -14,7 +14,11 @@ Each is 100 different sentences that tie a place in the brain to a feeling or ab
 | **4** | **fixed after two outside reads (75ddab9)** | **32** (24% to 42%) | **14** (9% to 22%) | **3** | **51** | 40 right, 4 wrong at most: **missed** | 28 right, 8 wrong, 64 none |
 
 ## Why the first lookup stays
-The plan said a new lookup must have more right **and** no more wrong. This one had 4 more right and 6 more wrong. So the app goes back to the first lookup, 7072e9c. The plan also said no fifth test tonight.
+The plan said a new lookup must have more right **and** no more wrong. This one had 4 more right and 6 more wrong. So the app goes back to the first lookup, 7072e9c.
+
+The third version did pass that rule in test 3, 38 right and 4 wrong against 34 and 4. It isn't used because two fresh AI sessions then found confident wrong answers in it, which is why it was changed. After this test I also ran it on this 100, which wasn't planned: 32 right, 16 wrong, 3 with more than one, 49 none (`results-338fea7-after.json`). So it does no better on new sentences either.
+
+The plan also said no fifth test tonight.
 
 ## The first lookup on all 400
 **124 right (31%, range 27% to 36%), 20 wrong (5%, range 3% to 8%), 256 with no full answer (64%, range 59% to 69%).** Of its 144 full answers, 124 were right.
@@ -34,7 +38,7 @@ The plan said a new lookup must have more right **and** no more wrong. This one 
 The children's journal ran out of unread articles, so 14 of the 100 come from articles read before that never gave a sentence to a scored test (see the plan). Without them, on 86 sentences: 29 right, 12 wrong, 2 with more than one and 43 with none. The first lookup: 25 right, 6 wrong, 55 none. The answer is the same.
 
 ## What it says
-The lookup did well on practice, 144 right and 4 wrong of the 300 old sentences, and much worse on new ones. More word rules fixed the sentences I had seen, and not the next ones.
+The lookup did well on practice, 144 right and 5 wrong of the 300 old sentences (the plan says 4, because its script missed one), and much worse on new ones. More word rules fixed the sentences I had seen, and not the next ones.
 
 ## Limits
 - **AI made the labels, and no person has checked them.** The labellers are the same kind of model that wrote the lookup, so they can share a mistake.

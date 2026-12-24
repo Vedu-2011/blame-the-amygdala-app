@@ -30,6 +30,6 @@ Scored Dec 24, 2026, by the session that built it, so read it as less independen
 |---|---|---|
 | Scientific Accuracy, 30 | **FITS** | Every count is the same. On 400 new sentences the first answer is wrong on 20 (5%). The changed lookup was wrong on 14 of the newest 100, so it is out. |
 | Innovation, 25 | **FITS** | Nothing changed here. |
-| Potential Impact, 20 | **FALLS SHORT** | A right full answer on 124 of 400, about 1 in 3, and three tries to raise it failed. A reader still picks the sentence, the extension still installs by hand, and nobody has tested whether it changes what readers believe. |
+| Potential Impact, 20 | **FALLS SHORT** | A right full answer on 124 of 400, about 3 in 10, and three tries to raise it failed. A reader still picks the sentence, the extension still installs by hand, and nobody has tested whether it changes what readers believe. |
 | Research and Execution, 15 | **FITS** | Four blind tests, three missed targets reported, and a rule set beforehand that put the old lookup back. |
 | Presentation, 10 | **FITS** | The app looks the same as before. |

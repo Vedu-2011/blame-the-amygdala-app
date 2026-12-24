@@ -41,7 +41,7 @@ I tried three times to make it answer more. Each version was tested once, on 100
 | 3 | says when it can't tell | 38 | 4 | 8 | 50 | 40 right, 4 wrong at most: missed | 34 right, 4 wrong |
 | 4 | more fixes | 32 | 14 | 3 | 51 | 40 right, 4 wrong at most: missed | 28 right, 8 wrong |
 
-The last one got more right but also more wrong, so I put the first lookup back. A wrong answer is worse here than no answer. The 400 is the first lookup on all four sets, and I decided to add them up after test 4.
+The third version did a little better than the first, but two AI sessions that tried to break it then found confident wrong answers, so I fixed those and tested again. The fourth got more right but also more wrong, so I put the first lookup back. Afterwards I ran the third version on the test 4 sentences too: 32 right and 16 wrong, no better. A wrong answer is worse here than no answer. The 400 is the first lookup on all four sets, and I decided to add them up after test 4.
 
 The sentences tie a place in the brain to a feeling or ability, and come from children's articles, paper summaries and Wikipedia, not news. An AI chose and labelled them, and no person has checked them. Details: [`open-data/real-text/lookup-v4/RESULTS.md`](open-data/real-text/lookup-v4/RESULTS.md).
 
