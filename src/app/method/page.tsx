@@ -117,9 +117,12 @@ export default function Method() {
         </div>
         <div className="prose">
           <p><strong>On {askResults.sentences} new sentences it never showed a wrong number without asking first. But only {asked.right_in_2_taps.count} could get to the right counts in 2 taps or fewer. My target was {goal.right_in_2_taps_at_least}, so it missed.</strong> The 95% ranges are 0% to {pc(asked.wrong_without_asking.high)}% wrong and {span(asked.right_in_2_taps)} right.</p>
-          <p>For {nobody} of them there was nothing right to tap. Most name no exact area, like “brain circuits”, or one too big for a single count, like the prefrontal cortex. Of the other {askResults.both_labellers_share_a_pair}, {askResults.of_those_right_in_2_taps.count} took 2 taps or fewer.</p>
-          <p>The old lookup, which guessed, got {askResults.guessed.right} right and {askResults.guessed.wrong} wrong on the same sentences, and had no full answer for {askResults.guessed.none}.</p>
           <p>No person took this test. A script tapped the choices that two AI labellers both accepted. You might not know which area a story means, and you can still pick the wrong one. The sentences came from NIH pages, plain summaries of papers, and Wikipedia. None were news, ads or social posts. An AI chose them, and no person has checked the labels.</p>
+          <details>
+            <summary>More from this test</summary>
+            <p>For {nobody} of them there was nothing right to tap. Most name no exact area, like “brain circuits”, or one too big for a single count, like the prefrontal cortex. Of the other {askResults.both_labellers_share_a_pair}, {askResults.of_those_right_in_2_taps.count} took 2 taps or fewer.</p>
+            <p>The old lookup, which guessed, got {askResults.guessed.right} right and {askResults.guessed.wrong} wrong on the same sentences, and had no full answer for {askResults.guessed.none}.</p>
+          </details>
         </div>
         <div className="side">
           <h3>Before, it guessed</h3>
@@ -127,13 +130,16 @@ export default function Method() {
         </div>
         <div className="prose">
           <p>The old lookup picked an area and a feeling by itself. On {lookupResults.sentences} other sentences it got {looked.right.count} right ({span(looked.right)}) and {looked.wrong.count} wrong ({span(looked.wrong)}), and had no full answer for {looked.none.count}.</p>
-          <p>I tried three times to make it answer more. Each version was tested on 100 new sentences, and each missed its target:</p>
-          <ul className="limits">
-            <li>Many more names: {wider.right} right and {wider.wrong} wrong. The target was {wider.target.right} and at most {wider.target.wrong}.</li>
-            <li>Saying when it couldn’t tell: {unsure.right} right and {unsure.wrong} wrong. The target was {unsure.target.right} and at most {unsure.target.wrong}.</li>
-            <li>More fixes: {last.right} right and {last.wrong} wrong. The target was the same.</li>
-          </ul>
+          <p>I tried three times to make it answer more. Each version was tested on 100 new sentences, and each missed its target.</p>
           <p>So I stopped trying to guess better, and made it ask.</p>
+          <details>
+            <summary>The three tries</summary>
+            <ul className="limits">
+              <li>Many more names: {wider.right} right and {wider.wrong} wrong. The target was {wider.target.right} and at most {wider.target.wrong}.</li>
+              <li>Saying when it couldn’t tell: {unsure.right} right and {unsure.wrong} wrong. The target was {unsure.target.right} and at most {unsure.target.wrong}.</li>
+              <li>More fixes: {last.right} right and {last.wrong} wrong. The target was the same.</li>
+            </ul>
+          </details>
         </div>
         <div className="side">
           <h3>What I took out</h3>
@@ -142,9 +148,12 @@ export default function Method() {
         <div className="prose">
           <p><strong>I tried automatic flags. Most were wrong, so I took them out.</strong> An earlier version read each sentence and marked the ones it thought went too far.</p>
           <p>I ran it on {num(real.sentences)} new sentences from papers, Wikipedia and NIH pages. It flagged {real.now.flags}, and {real.now.wrong} of those flags were wrong. The version before that was wrong on {real.before.wrong} of {real.before.flags}. Both got the same {real.now.right} right.</p>
-          <p>An earlier test looked better. On {test.sealed.total} sentences kept sealed until the first rules were finished, it got {test.sealed.right} right, against {test.sealed.baseline} for flagging any sentence with an area and a feeling. But it caught only {test.sealed.caught} of the {test.sealed.strong} that went too far, and wrongly flagged {test.sealed.wrong_flags}. One of the {test.sealed.total} was the iPhone claim on the home page, which I had already seen. I changed some rules after that test, so its score belongs to the first version.</p>
-          <p>A later version flagged only when it was sure. On 4,487 new pages, mostly web posts, 39 of the 41 flags I checked were right. But all 41 were nicknames like “the brain’s fear center”. It never met a sentence like “the amygdala lit up, so they were afraid”, and by a rough estimate it catches about 1 in 20 of the sentences that go too far. Silence could look like an all-clear, so I left it out too.</p>
           <p>An AI wrote the labels in all of the flag tests too, and no person has checked them.</p>
+          <details>
+            <summary>Two other tests of the flags</summary>
+            <p>An earlier test looked better. On {test.sealed.total} sentences kept sealed until the first rules were finished, it got {test.sealed.right} right, against {test.sealed.baseline} for flagging any sentence with an area and a feeling. But it caught only {test.sealed.caught} of the {test.sealed.strong} that went too far, and wrongly flagged {test.sealed.wrong_flags}. One of the {test.sealed.total} was the iPhone claim on the home page, which I had already seen. I changed some rules after that test, so its score belongs to the first version.</p>
+            <p>A later version flagged only when it was sure. On 4,487 new pages, mostly web posts, 39 of the 41 flags I checked were right. But all 41 were nicknames like “the brain’s fear center”. It never met a sentence like “the amygdala lit up, so they were afraid”, and by a rough estimate it catches about 1 in 20 of the sentences that go too far. Silence could look like an all-clear, so I left it out too.</p>
+          </details>
         </div>
       </section>
 

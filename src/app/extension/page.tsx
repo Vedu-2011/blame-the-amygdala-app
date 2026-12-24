@@ -13,8 +13,8 @@ export default function Extension() {
             <RunHere />
           </div>
           <picture className="ext-shot">
-            <source media="(max-width: 760px)" srcSet="/ext-note-phone.webp" width={1125} height={1698} />
-            <img src="/ext-note.webp" width={1400} height={1216} alt="The extension running on the article below: one sentence is selected, and a note under it shows the counts." fetchPriority="high" />
+            <source media="(max-width: 760px)" srcSet="/ext-note-phone.webp" width={1125} height={1734} />
+            <img src="/ext-note.webp" width={1400} height={1272} alt="The extension running on the article below: one sentence is selected, and a note under it shows the counts." fetchPriority="high" />
           </picture>
         </div>
       </section>
