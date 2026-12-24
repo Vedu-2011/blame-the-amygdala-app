@@ -67,6 +67,20 @@ test("shows a note only for the sentence you select, changes nothing, sends noth
   await note.getByRole("button", { name: /None of these/ }).click();
   await note.getByRole("button", { name: "It’s not here" }).click();
   await expect(note).toContainText("What studies of the hippocampus mention");
+  // A spot with no count of its own, and a nickname that is plain about its feeling. The page text goes back afterwards.
+  const line2 = page.locator(".sample p:not(.small)").nth(1), was = await line2.innerHTML();
+  const put = (t: string) => line2.evaluate((e, t) => { getSelection()!.removeAllRanges(); e.textContent = t; }, t);
+  await put("The fusiform face area lit up when they fell in love.");
+  await select(1);
+  await expect(note).toContainText("I have no count for that exact spot");
+  expect(await note.innerText()).not.toMatch(/\d%/);
+  await put("The brain’s reward center lit up when shoppers saw the sale sign.");
+  await select(1);
+  // The note before this one has a "Nucleus accumbens" button too, so wait for the new one.
+  await expect(note).toContainText("“Reward center” is a nickname");
+  await note.getByRole("button", { name: "Nucleus accumbens" }).click();
+  await expect(note).toContainText("% mention reward");
+  await line2.evaluate((e, h) => { e.innerHTML = h; }, was);
   expect(await page.locator(".sample").innerHTML()).toBe(before);
   expect(asked).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

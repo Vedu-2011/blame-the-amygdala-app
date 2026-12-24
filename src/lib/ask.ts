@@ -1,5 +1,5 @@
 import { area, counts, topic } from "./counts";
-import { areaHints, mainTopics, topicHints } from "./hints";
+import { areaHints, topicHints } from "./hints";
 import { BRAIN, broadIn, findIn, lookup, named, NO_SPOT, type Lookup } from "./lookup";
 import type { Hit } from "./reader/types";
 import { cap } from "./words";
@@ -32,11 +32,11 @@ const plain = (text: string, a: Hit) => !LOOSE_AREA.test(a.text) && !/^-\w/.test
 /** The sentence is also about other places, or about wiring between places. */
 const ELSEWHERE = /\bother (?:\w+ ){0,2}(?:areas?|regions?|parts?|structures?)\b|\b(?:connect(?:s|ed|ions?|ivity)?|project(?:s|ions?)?|pathways?|circuits?|networks?) (?:to|with|from|between)\b|\bsends? (?:\w+ ){0,3}to\b|\b(?:locus coeruleus|pons|medulla|midbrain|raphe|operculum|olfactory bulbs?|spinal cord|retina|brain\s?stem|forebrain|(?:brain|whole|entire)(?:’s|'s)? (?:\w+ )?(?:network|hub|center|centre)|(?:across|throughout) the brain)\b/i;
 /** The counts are from brain-scan studies, so a sentence about animals is never settled for the visitor. */
-const ANIMAL = /\b(?:mice|mouse|rats?|rodents?|monkeys?|macaques?|marmosets?|primates|apes?|chimpanzees?|dogs?|cats?|birds?|songbirds?|finch(?:es)?|fish|zebrafish|flies|fly|bees?|honeybees?|sheep|pigs?|seals?|seahorses?|sharks?|hamsters?|voles?|gerbils?|ferrets?|bats?|rabbits?|insects?|animals?|worms?|octopus(?:es)?|whales?|dolphins?)\b/i;
+const ANIMAL = /\b(?:mice|mouse|rats?|rodents?|monkeys?|macaques?|marmosets?|primates|apes?|chimpanzees?|dogs?|cats?|birds?|songbirds?|finch(?:es)?|fish|zebrafish|flies|fly|bees?|honeybees?|sheep|pigs?|seals?|seahorses?|sharks?|hamsters?|voles?|gerbils?|ferrets?|bats?|rabbits?|insects?|animals?|worms?|octopus(?:es)?|whales?|dolphins?|frogs?|toads?|lizards?|squirrels?|kittens?|pupp(?:y|ies)|horses?|cows?|goats?|snakes?|turtles?|reptiles?|chicks?|hens?|crows?|parrots?|elephants?)\b/i;
 /** The area is set aside, not the one the sentence is about. */
 const ASIDE = /\b(?:not|apart from|aside from|other than|rather than|instead of|unlike|without|lacks?|lacking|no|except(?: for)?|excluded?|excluding)\s+(?:\w+\s+){0,2}$/i;
 /** Harm to the area, so a feeling named next may be a symptom or something else. */
-const HARM = /\b(?:tumou?rs?|strokes?|bleed\w*|cysts?|lesions?|damaged?|injur\w+|removed|removal|shr[aiu]nk\w*|shrinks?|excluded|atrophy|epilep\w+)\b/i;
+const HARM = /\b(?:tumou?rs?|strokes?|bleed\w*|cysts?|lesions?|damaged?|injur\w+|removed|removal|shr[aiu]nk\w*|shrinks?|excluded|atrophy|epilep\w+|destroy\w*|calcif\w*|lesion\w*|ha?emorrhag\w*|surger\w+|surgical\w*)\b/i;
 /** Letters that also stand for leagues, colleges and trains. */
 const LETTERS = /^[A-Z]{2,5}s?$/;
 const shout = (t: string) => t === t.toUpperCase();
@@ -79,13 +79,28 @@ export function read(text: string): Read {
   };
 }
 
-/** Seeing or feeling something says nothing about which feeling it is. */
-const SEEING = /\b(?:saw|sees?|seen|seeing|look(?:s|ed|ing)? at)\b/gi, FELT = /\b(?:feels?|felt|feeling)\b/gi;
-/** A nickname holds a feeling ("fear center"). That is the one the sentence is about only if nothing else in it hints at another. */
+/** "The brain's fear center lit up", with nothing after it but what people were shown. Any word this doesn't expect makes it ask. */
+const PLAIN_NICK = /^\W*(?:the\s+)?(?:(?:human\s+)?brain(?:[’']s)?\s+)?NICK\s+(?:lit up|lights? up|became active|becomes active|was active|is active)(?:\s+(?:when|as|while)\s+(?:[\w’'-]+\s+){1,4}(?:saw|see|sees|looked at|look at|were shown|viewed)\s+(?:[\w’'-]+\s*){1,5})?[.!?"”’)\s]*$/i;
+/** Signs of a second claim inside those last words. */
+const MORE = /\b(?:so|and|or|but|because|that|which|who|whom|whose|they|he|she|it|we|you|i|not|never|no|without|than|like|made|make)\b/i;
+/** A feeling that is set aside, or shares the sentence with another. */
+const JOINED = /\b(?:and|or|nor|but|not|never|no|none|without|hardly|less|instead|neither)\b|n[’']t\b/i;
+/**
+ * A nickname holds a feeling ("fear center"). It is used without asking in two cases only: the sentence says nothing else,
+ * or it names the same feeling again ("fear center lit up, so they were afraid"). A word I don't know is a reason to ask.
+ */
 function saidWith(text: string, nick: Hit, t: Hit | null): boolean {
   if (!t) return false;
-  const rest = `${text.slice(0, nick.start)} , ${text.slice(nick.end)}`, again = findIn(rest).topics.some((x) => x.id === t.id && !LOOSE_WORD.test(x.text));
-  return mainTopics(rest.replace(SEEING, " ").replace(FELT, again ? " " : "$&")).every((id) => again && id === t.id);
+  const before = text.slice(0, nick.start), after = text.slice(nick.end), rest = `${before}${" ".repeat(nick.end - nick.start)}${after}`;
+  if (PLAIN_NICK.test(`${before}NICK${after}`)) {
+    const shown = after.replace(/^.*?\b(?:lit up|lights? up|active)\b/i, "").replace(/^\s+(?:when|as|while)\b/i, "");
+    return !MORE.test(shown.replace(/^\s+(?:they|he|she|we|you|i)\b/i, "")) && !findIn(rest).topics.length;
+  }
+  const again = findIn(rest).topics.filter((x) => x.id === t.id && !LOOSE_WORD.test(x.text))[0];
+  if (!again || again.start < nick.end) return false;
+  // Only a few plain words may stand between the two, and after the feeling.
+  return !JOINED.test(rest) && between(text, nick, again) && /^\W*(?:lit up|lights? up|became active|was active)\W+(?:(?:so|when|because|as)\s+)?(?:[\w’'-]+\s+){1,4}(?:was|were|is|are|felt|feel|feels|got|became)\s+(?:very\s+|so\s+)?$/i.test(text.slice(nick.end, again.start))
+    && /^(?:\s+of\s+(?:[\w’'-]+\s*){1,5})?[.!?"”’)\s]*$/i.test(text.slice(again.end));
 }
 
 /** Every topic, nearest first: what the sentence says, then what stands out near the area. Asked again when the visitor picks another area. */

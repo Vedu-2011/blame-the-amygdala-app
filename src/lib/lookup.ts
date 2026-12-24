@@ -50,7 +50,7 @@ export function findIn(text: string): { areas: Hit[]; topics: Hit[]; nickname: s
     // "acc. to the report" and "an insular town" are not brain areas.
     .filter((a) => !/^(?:acc|pcc|ofc|vta|tpj)$/i.test(a.text) || a.text === a.text.toUpperCase())
     .filter((a) => a.text.toLowerCase() !== "insular" || BRAIN.test(text));
-  let topics = findAll(text, lexicon.topics).filter((t) => !areas.some((a) => t.start < a.end && a.start < t.end))
+  let topics = findAll(text, lexicon.topics).filter((t) => ![...areas, ...spots].some((a) => t.start < a.end && a.start < t.end))
     .filter((t) => !NOT_A_FEELING.some(([word, after]) => word.test(t.text) && after.test(text.slice(t.end))))
     .filter((t) => !(/^treats?$/i.test(t.text) && /\b(?:to|can|could|may|might|will|would|that|which|drugs?|doctors?|they|we)\s+$/i.test(text.slice(0, t.start))))
     .filter((t) => !(/^sound$/i.test(t.text) && /^\s+(?:evidence|science|advice|judge?ment|reason\w*|sleep|argument|method\w*)\b/i.test(text.slice(t.end))))
@@ -78,7 +78,16 @@ export function findIn(text: string): { areas: Hit[]; topics: Hit[]; nickname: s
   return { areas, topics: once(topics).sort((a, b) => rank.get(b.id)! - rank.get(a.id)!), nickname, spot: spots[0]?.text ?? null };
 }
 
-const spotsIn = (text: string) => findAll(text, [{ id: "spot", words: lexicon.noCount ?? [] }]);
+/** Other ways to write the exact spots in the list: "the primary (M1) motor cortex", "the face area of the fusiform gyrus". */
+const SPOT = /\bfusiform\s+["“]?(?:face|body|word)[\s-]+(?:area|region|patch)(?:e?s)?\b|\b(?:face|body|word)[\s-]+(?:area|region|patch)(?:e?s)?\s+(?:of|in|on)\s+the\s+(?:\w+\s+)?fusiform(?:\s+(?:gyrus|cortex))?|\bprimary\s+(?:\([^)]{1,12}\)\s+|(?:and|or)\s+\w+\s+)?motor\s+cort(?:ex|ices)|\bsecond(?:ary)?\s+(?:\([^)]{1,12}\)\s+|(?:and|or)\s+\w+\s+)?(?:motor|somatosensory|auditory)\s+cort(?:ex|ices)|\bintraparietal\s+sulc(?:us|i)\b/gi;
+/** Short names, used only where the sentence shows what they stand for. */
+const SHORT: [RegExp, RegExp][] = [[/\bFFA\b/, /fusiform|\bface/i], [/\bM1\b/, /motor/i], [/\bS2\b|\bSII\b/, /somatosens/i]];
+function spotsIn(text: string): { start: number; end: number; text: string }[] {
+  const at = (m: RegExpMatchArray) => ({ start: m.index!, end: m.index! + m[0].length, text: m[0].replace(/["“”]/g, "").replace(/\s+/g, " ") });
+  const all = [...findAll(text, [{ id: "spot", words: lexicon.noCount ?? [] }]), ...[...text.matchAll(SPOT)].map(at), ...SHORT.flatMap(([word, near]) => { const m = text.match(word); return m && (near.test(text) || (word.source.includes("FFA") && BRAIN.test(text))) ? [at(m)] : []; })];
+  // The longest name first, so "primary (M1) motor cortex" is read whole.
+  return all.sort((a, b) => b.end - b.start - (a.end - a.start) || a.start - b.start);
+}
 export const broadIn = (text: string) => findAll(text, [{ id: "broad", words: lexicon.tooBroad ?? [] }])[0];
 export const named = (text: string) => text.match(new RegExp(OTHER_AREA.source, "i"))?.[0];
 
@@ -134,7 +143,8 @@ export function lookup(text: string): Lookup[] {
   for (let i = 0; i < all.length; i++) {
     const s = all[i], next = all[i + 1];
     let r = one(s.text, s.start);
-    if (next && r.pairs.length && !r.pairs[0].halves && NEXT_PART.test(next.text)) {
+    // A nickname brings its own feeling ("fear center"), so the next sentence may still name another one.
+    if (next && r.pairs.length && (!r.pairs[0].halves || r.pairs[0].nickname) && NEXT_PART.test(next.text)) {
       const both = one(short.slice(s.start, next.start + next.text.length), s.start);
       if (both.pairs[0]?.halves && !one(next.text, 0).pairs.length) { r = both; i++; }
     }

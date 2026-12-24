@@ -4,7 +4,7 @@ type Hint = [RegExp, string[]];
 const AREA: Hint[] = [
   [/\bvisual (?:cort|area|region|system)|\bV1\b|\bstriate cortex|\bvisual brain/i, ["visual_primary", "occipital_outer"]],
   [/\boccipital|\bextrastriate|\bhigher[- ](?:order |level )?visual|\bV[2-6]\b|\bMT\b|\bmiddle temporal area|\boptic lobe/i, ["occipital_outer", "visual_primary", "fusiform"]],
-  [/\bbody area|\bword form|\bfusiform|\bface area|\binferior[- ]?temporal|\binferotemporal|\bIT cortex|\boccipitotemporal|\bventral (?:visual )?stream/i, ["fusiform", "occipital_outer"]],
+  [/\bbody area|\bword form|\bfusiform|\bFFA\b|\bface area|\binferior[- ]?temporal|\binferotemporal|\bIT cortex|\boccipitotemporal|\bventral (?:visual )?stream/i, ["fusiform", "occipital_outer"]],
   [/\bventromedial|\bmedial (?:pre)?frontal|\bmPFC\b|\bmiddle of the prefrontal/i, ["vmpfc", "dmpfc", "acc"]],
   [/\bventrolateral (?:pre)?frontal|\bvlPFC\b|\binferior frontal|\bIFG\b/i, ["ifg_right", "broca"]],
   [/\bpre-?frontal|\bfrontal (?:lobe|cort|area|region)|\bPFC\b|\bfront (?:part )?of (?:the|your|our) brain|\bfrontopolar|\bfrontal pole/i, ["dlpfc", "vmpfc", "dmpfc", "ofc"]],
@@ -13,7 +13,7 @@ const AREA: Hint[] = [
   [/\bwernicke|\bplanum temporale/i, ["wernicke", "temporal_sup"]],
   [/\bauditory (?:cort|area|region|system|brain)|\bA1\b|\bhearing (?:area|cent)/i, ["auditory", "temporal_sup"]],
   [/\b(?:pre-?|supplementary )motor|\bSMA\b/i, ["sma", "motor"]],
-  [/\bmotor (?:cort|area|region|system|strip)|\bM1\b|\bsensori-?motor/i, ["motor", "sma"]],
+  [/\bprimary motor|\bmotor (?:cort|area|region|system|strip)|\bM1\b|\bsensori-?motor/i, ["motor", "sma"]],
   [/\bsensori-?motor|\bsomato-?sens|\bsensory (?:cort|area|region)|\bS1\b|\bbarrel cortex|\btouch (?:area|cort)/i, ["somatosensory", "motor"]],
   [/\bmedial temporal|\bhippocamp|\bdentate gyrus|\bCA[1-4]\b|\bsubicul/i, ["hippocampus", "parahippocampal"]],
   [/\bentorhinal|\bperirhinal|\bparahippocamp|\bplace area/i, ["parahippocampal", "hippocampus"]],
@@ -93,6 +93,4 @@ function near(text: string, hints: Hint[], split: boolean): string[] {
   return [...new Set(split ? [...hits.map((h) => h.ids[0]), ...hits.flatMap((h) => h.ids.slice(1))] : hits.flatMap((h) => h.ids))];
 }
 export const areaHints = (text: string) => near(text, AREA, true);
-/** Only the main topic of each hint. */
-export const mainTopics = (text: string) => [...new Set(TOPIC.flatMap(([re, ids]) => (re.test(text) ? [ids[0]] : [])))];
 export const topicHints = (text: string) => near(text, TOPIC, true);

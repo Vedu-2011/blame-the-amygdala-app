@@ -195,6 +195,32 @@ test("when a sentence isn't plain it asks first, shows no number until both are 
   expect(await page.locator("body").innerText()).not.toMatch(/too strong|too far|fair as written/i);
 });
 
+test("a nickname takes one tap when its feeling is plain, and a spot without a count says so", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const out = page.locator(".results").first();
+  await page.getByRole("button", { name: /A nickname/ }).click();
+  await expect(out.getByRole("heading").first()).toHaveText("Which part of the brain?");
+  await expect(out.locator(".honest-text")).toHaveCount(0);
+  await choice(page, "Nucleus accumbens").click();
+  await expect(out.locator(".honest-text")).toContainText("nucleus accumbens");
+  await expect(out.locator(".honest-text")).toContainText("% mention reward");
+  // The feeling it used is on show, with a way to change it.
+  await expect(out.getByRole("button", { name: "Change the feeling or ability" })).toBeVisible();
+  await noSideways(page); await clean(page);
+
+  await page.getByLabel(/Paste a sentence/).fill("The fusiform face area lit up when they fell in love.");
+  await page.getByRole("button", { name: "Look it up" }).click();
+  await expect(out.locator(".ask")).toContainText("I have no count for that exact spot");
+  expect(await out.innerText()).not.toMatch(/\d%/);
+  await expect(choice(page, "Fusiform gyrus")).toBeVisible();
+  await noSideways(page); await clean(page);
+  await page.screenshot({ path: `test-results/spot-${page.viewportSize()!.width}.png` });
+  await out.getByRole("button", { name: /None of these/ }).click();
+  await out.getByRole("button", { name: "It’s not here" }).click();
+  await expect(out).toContainText("Nothing to count here");
+  await expect(out).toContainText("I have no count for that exact spot");
+});
+
 test("the whole list can be searched with the keyboard, and says so when there is nothing", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   await page.getByLabel(/Paste a sentence/).fill("The prefrontal cortex lit up when they lied.");

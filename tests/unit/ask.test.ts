@@ -53,6 +53,32 @@ describe("a name whose exact spot has no count", () => {
     expect(lookup(t)[0].pairs).toEqual([]);
     expect(lookup(t)[0].gap).toContain("I have no count for that exact spot");
   });
+  const WRITTEN = [
+    "The primary and secondary motor cortex control anger.",
+    "The primary (M1) motor cortex controls anger.",
+    "M1 in the motor cortex controls anger.",
+    "The second somatosensory cortex handles pain.",
+    "The secondary (S2) somatosensory cortex lit up when they were in pain.",
+    "The somatosensory cortex (SII) lit up when they were in pain.",
+    "The FFA in the fusiform gyrus lights up when you feel love.",
+    "The fusiform body areas lit up when they fell in love.",
+    "The fusiform face patches lit up when they fell in love.",
+    "The fusiform “face area” lights up for love.",
+    "The face area of the fusiform gyrus lit up when they fell in love.",
+    "The inferior parietal lobule, along the intraparietal sulci, lit up when they fell in love.",
+    "The primary motor cortices control anger.",
+    "The secondary auditory cortices handle music.",
+  ];
+  for (const t of WRITTEN) it(`also written as: ${t}`, () => {
+    const r = read(t);
+    expect(r.sureArea).toBe(false);
+    expect(whyArea(r)).toContain("I have no count for that exact spot");
+  });
+  it("knows every name in the list", () => { for (const n of counts.noCount) expect(whyArea(read(`The ${n} lit up.`))).toContain("exact spot"); });
+  it("does not take a word of the name for a feeling", () => {
+    expect(read("The primary motor cortex lit up when they fell in love.").named.topics).toBe(1);
+    expect(read("The secondary auditory cortex handles music.").topics[0]).toBe("music");
+  });
   it("still asks when the sentence names a counted area too", () => {
     const r = read("The fusiform face area and the amygdala lit up when they fell in love.");
     expect([r.sureArea, r.sureTopic]).toEqual([false, false]);
@@ -67,6 +93,8 @@ describe("a name whose exact spot has no count", () => {
   it("is not a name for an area anywhere in the list", () => {
     for (const a of counts.areas) for (const n of counts.noCount) expect(a.names).not.toContain(n);
     expect(search("area", "fusiform face area", AREAS)).toEqual(["fusiform", "occipital_outer"]);
+    expect(search("area", "primary motor", AREAS)).toContain("motor");
+    expect(search("area", "FFA", AREAS)).toContain("fusiform");
   });
 });
 
@@ -85,9 +113,32 @@ describe("a nickname and its feeling", () => {
     ["The brain’s reward center lit up, so they felt smug.", "ask"],
     ["The brain’s reward center lit up, so they were hooked and craving more.", "ask"],
     ["In mice, the brain’s fear center lit up.", "ask"],
+    ["The brain’s reward center lit up.", "reward"],
+    // Found by a reviewer: a word I don't know is not a sign that the sentence is plain.
+    ["The brain’s reward center lit up, so they were jealous.", "ask"],
+    ["The brain’s reward center lit up, so they hated the ad.", "ask"],
+    ["The brain’s fear center lit up, so they were embarrassed.", "ask"],
+    ["The brain’s fear center makes you mad.", "ask"],
+    ["The brain’s pleasure center lit up, so they were smug.", "ask"],
+    ["The brain’s memory center is where you do sums.", "ask"],
+    ["The brain’s reward center lights up when you’re turned on.", "ask"],
+    ["The brain’s reward center lit up when they saw the man they hated.", "ask"],
+    ["The brain’s fear center lit up, so they were hopeful, not afraid.", "ask"],
+    ["The brain’s fear center lit up, so they were jealous and afraid.", "ask"],
+    ["The brain’s fear center lit up in frogs.", "ask"],
+    ["A hemorrhage near the brain’s fear center left them afraid.", "ask"],
+    ["The brain’s fear center was destroyed, so they were never afraid.", "ask"],
+    ["There is no fear center in the brain.", "ask"],
     ["A tumor pressed on the brain’s memory center.", "ask"],
+    ["The brain’s fear center lit up, so the voters were afraid of the candidate.", "fear_anxiety"],
+    ["The brain’s fear center lit up, so they were afraid, jealous wrecks.", "ask"],
+    ["The brain’s fear center lit up when they saw the puppies.", "ask"],
   ];
   for (const [t, want] of CASES) it(t, () => expect(settled(t)).toEqual(["ask", want]));
+});
+
+it("reads the next sentence too when it carries on from a nickname", () => {
+  for (const t of ["The brain’s fear center lit up. So they were disgusted.", "The brain’s fear center lit up. So they were jealous."]) expect(readPaste(t).sureTopic).toBe(false);
 });
 
 describe("what it offers", () => {
