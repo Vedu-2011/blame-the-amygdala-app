@@ -33,12 +33,15 @@ const BACKED_BY =
   /\b(?:because|since|we\s+know|you\s+can\s+tell|judging\s+by|judging\s+from|according\s+to|as\s+shown\s+by|as\s+seen\s+in|based\s+on|evidenced\s+by|thanks\s+to)\b|:|—/;
 
 const GLOSS =
-  /\b(?:(?:is|are|was|were|been|has\s+been|often|also|commonly|long|strongly|closely|usually|typically|a|an|the|brain|region|area|part|parts|areas|regions|one|of|that)\s+)*(?:associated\s+with|linked\s+(?:to|with)|tied\s+to|connected\s+(?:to|with)|related\s+to|known\s+for|responsible\s+for|involved\s+in|(?:region|area|part)\s+(?:for|of(?!\s+(?:the|a|an|this|that|its|our|your|their|his|her|brain)\b))|the\s+seat\s+of|in\s+charge\s+of|where\s+(?:we|you)|(?:that\s+|which\s+)?(?:handles?|controls?|governs?|process(?:es)?|generates?|produces?|regulates?|drives?))\b/;
+  /\b(?:(?:is|are|was|were|been|has\s+been|often|also|commonly|long|strongly|closely|usually|typically|a|an|the|brain|region|area|part|parts|areas|regions|one|of|that)\s+)*(?:associated\s+with|linked\s+(?:to|with)|tied\s+to|connected\s+(?:to|with)|related\s+to|known\s+for|responsible\s+for|involved\s+in|(?:region|area|part)\s+(?:for|of(?!\s+(?:the|a|an|this|that|its|our|your|their|his|her|brain)\b(?!\s+(?:human\s+)?brain\s+(?:that|which|where|for)\s+(?!(?:is|are|was|were|has|have)\b))))|the\s+seat\s+of|in\s+charge\s+of|where\s+(?:we|you)|(?:that\s+|which\s+)?(?:handles?|controls?|governs?|process(?:es)?|generates?|produces?|regulates?|drives?))\b/;
 
 // "Associated with", "linked to" and "involved in" only say the area takes part, which is fair on its own.
 const TAKES_PART = /\b(?:associated\s+with|linked\s+(?:to|with)|involved\s+in)$/;
 // They still hint when the feeling is set beside the area as a label: "the insula, which is associated with disgust, flared up".
-const LABEL_AFTER = /^["”’]?(?:\s+(?:of|in)\s+the\s+(?:human\s+)?brain)?(?:\s*[,(–—]\s*(?:which|that)?|\s+(?:which|that))\s*$/;
+const FILLER = "(?:\\s+(?:is|are|was|were|has|have|been|be|to|long|also|often|most|more|widely|generally|commonly|usually|typically|frequently|strongly|closely|known|thought|believed|said|(?:(?:previous|past|earlier|many|some|other)\\s+)?(?:studies|research|scientists|researchers)))*";
+const KIND = "(?:(?:a|an|the|one|another)\\s+)?(?:[a-z-]+\\s+){0,3}(?:areas?|regions?|parts?|structures?)(?:\\s+(?:of|in)\\s+the\\s+(?:human\\s+)?brain)?";
+const LABEL_AFTER = new RegExp(
+  `^["”’]?(?:\\s+(?:of|in)\\s+the\\s+(?:human\\s+)?brain)?(?:\\s*(?:[,(–—]|\\s-\\s)["”’]?\\s*(?:${KIND})?(?:\\s*\\b(?:which|that)\\b)?|\\s+(?:which|that)|[^,;:.()–—]{1,40},\\s*${KIND}(?:\\s+(?:which|that))?)${FILLER}\\s*$`, "i");
 const LABEL_BEFORE = /\b(?:areas?|regions?|parts?)\b[^,;:.()–—]*$/;
 // "Mainly associated with" gives the area one chief job, so it stays a hint.
 const CHIEFLY = /\b(?:primarily|mainly|mostly|chiefly|solely|exclusively)\s+$/;
@@ -47,7 +50,7 @@ const SHOWN = new Set(["vision", "hearing", "faces", "music", "food", "money", "
 
 // "Control" is a verb in "areas that control fear", but not in "control rats", "motor control" or "compared with controls".
 const NOT_A_VERB =
-  /\bcontrol(?=[\s-]+(?:rats?|mice|mouse|animals?|monkeys?|groups?|subjects?|participants?|volunteers?|patients?|children|adults?|individuals?|conditions?|tasks?|trials?)\b)|(?<=\b(?:motor|movement|cognitive|executive|inhibitory|impulse|attentional|emotional|self|healthy|matched|normal|than|versus|vs\.?|compared\s+(?:to|with))[\s-]+)controls?\b/gi;
+  /\bcontrol(?=[\s-]+(?:rats?|mice|mouse|animals?|monkeys?|groups?|subjects?|participants?|volunteers?|patients?|children|adults?|individuals?|conditions?|tasks?|trials?)\b(?!['’]))|(?<=\b(?:motor|movement|cognitive|executive|inhibitory|impulse|attentional|emotional|self|healthy|matched|normal|than|versus|vs\.?|compared\s(?:to|with))[\s-]{1,3})controls?\b/gi;
 const blank = (m: string) => "_".repeat(m.length);
 
 const WHEN =
@@ -106,16 +109,18 @@ export function read(raw: string, lex: Lexicon): Reading {
   // The "visual" in "visual cortex" is a place, not a topic.
   let topics = findAll(text, lex.topics).filter((t) => !areas.some((a) => t.start < a.end && a.start < t.end))
     // "Oxidative stress" is chemistry inside cells, not a feeling.
-    .filter((t) => !/\boxidative[\s-]+$/i.test(text.slice(0, t.start)));
+    .filter((t) => !/\boxidative[\s-]{1,3}$/i.test(text.slice(Math.max(0, t.start - 14), t.start)));
   // The same text with every "control" that is not a verb blanked out, so places still line up.
   const verbs = text.replace(NOT_A_VERB, blank);
   /** Is this "associated with FEELING" set beside the area as its label, in a sentence that names nothing else that was tested? */
   const isLabel = (g: Span): boolean => {
     if (/involved\s+in$/i.test(text.slice(g.start, g.end))) return false;
+    // Where "associated with" itself starts, without the "a region" or "is often" in front of it.
+    const core = g.start + text.slice(g.start, g.end).search(/\S+\s+\S+$/);
     if (CHIEFLY.test(text.slice(0, g.start))) return true;
     const t = topics.find((x) => x.start >= g.start && x.start - g.end < 60 && rank.get(x.id)! > 0);
-    if (!t || topics.some((x) => x.end <= Math.min(g.start, areas[0].start) && !SHOWN.has(x.id))) return false;
-    if (areas.some((a) => a.end <= g.start && LABEL_AFTER.test(text.slice(a.end, g.start)))) return true;
+    if (!t || topics.some((x) => x.end <= Math.min(g.start, areas[0].start) && rank.get(x.id)! > 0 && !SHOWN.has(x.id))) return false;
+    if (areas.some((a) => a.end <= g.start && LABEL_AFTER.test(text.slice(a.end, core)))) return true;
     return LABEL_BEFORE.test(text.slice(0, g.end)) && areas.some((a) => a.start >= t.end && a.start - t.end < 60 && /[,:(–—]/.test(text.slice(t.end, a.start)));
   };
   const out = (verdict: Verdict, rule: string, why: string, weak: Span[] = [], area: Hit | null = areas[0] ?? null, topic: Hit | null = topics[0] ?? null): Reading =>
@@ -266,6 +271,10 @@ export function read(raw: string, lex: Lexicon): Reading {
 
   // 5. The direction studies test: feeling or task first, or "when they felt X".
   const before = topics.find((t) => t.end <= Math.max(leapFrom, act.start));
+  // "The amygdala, which is involved in fear, lit up": the only feeling is in the aside, so nothing was tested first.
+  const inAside = (t: Hit) => beside.some((g) => areas[0].end <= g.start && t.start >= g.start && t.start - g.end < 60);
+  if (before && topics.every(inAside))
+    return out("fair", "background", "It says the area is linked to the feeling or takes part in it. It doesn’t read anyone’s mind from a scan.");
   if (before) return out("fair", "feeling-then-area", "The feeling or task came first and the area was measured. That is what a scan study can show.", [], area, before);
   const after = topics.find((t) => t.start >= seen);
   if (after && WHEN.test(text.slice(Math.min(seen, after.start) - 1, after.end)))
