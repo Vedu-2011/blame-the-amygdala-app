@@ -41,11 +41,12 @@ copy("data/guess_studies.json", "public/data/studies.json", (g) => ({
   studies: firstUp(g.studies).map((s) => ({ id: s.id, title: s.title, link: s.link, topic: s.topic, guess: s.model_guess, points: s.points })),
 }));
 copy("data/model_results.json", "src/data/model-results.json");
-// The third test is the one for the lookup as it is now. The two tests before it, and the first lookup on the same new sentences, sit beside it.
-copy("real-text/lookup-v3/results.json", "src/data/lookup-results.json", (r) => ({
-  ...r, first_test: read("real-text/lookup/results.json").main, second_test: read("real-text/lookup-v2/results.json").main,
-  earlier_lookup: read("real-text/lookup-v3/results-old.json").main, second_topic: read("real-text/lookup-v3/second-topic.json").right_on_a_second_topic,
-}));
+// The app keeps its first lookup. Its score is the sum of four sets of 100. Beside it: the three changed lookups that missed their targets, each on its own set.
+copy("real-text/lookup-v4/first-lookup-all.json", "src/data/lookup-results.json", (r) => {
+  const n = (m) => Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v.count]));
+  const tried = (d, right, wrong) => ({ target: { right, wrong }, ...n(read(`real-text/${d}/results.json`).main), first: n(read(`real-text/${d}/results-old.json`).main) });
+  return { ...r, tried: [tried("lookup-v2", 50, 5), tried("lookup-v3", 40, 4), tried("lookup-v4", 40, 4)] };
+});
 if (has("eval/sentences_open.json")) copy("eval/sentences_open.json", "tests/unit/open40.json");
 if (has("raw/NEUROQUERY-LICENSE.txt")) writeFileSync("public/data/NEUROQUERY-LICENSE.txt", readFileSync(join(from, "raw/NEUROQUERY-LICENSE.txt")));
 

@@ -10,9 +10,9 @@ Everything behind the numbers in Blame the Amygdala, so you can read it and run 
 - `eval/final_score.json`: the 40 sealed sentences, row by row. Under `rows`: the label, what my reader said, and what the simple rule said.
 - `eval/open_score.json`: the same for the 40 sentences the reader was built with. That isn't a fair test.
 - The reader is no longer used. The site and the extension now only look a sentence up. These tests are why.
-- `real-text/lookup-v3/RESULTS.md`: how often the lookup in the app now finds the right area and feeling, next to the two tests before it. It missed its target by 2.
-- `real-text/lookup-v2/RESULTS.md`: the second test, after I added more names. It missed its target, with 10 wrong.
-- `real-text/lookup/RESULTS.md`: the first test of the lookup, before I added more names.
+- `real-text/lookup-v4/RESULTS.md`: how often the lookup in the app finds the right area and feeling, on 400 sentences, and why the app keeps its first lookup. All four tests are in one table.
+- `real-text/lookup-v2/RESULTS.md` and `real-text/lookup-v3/RESULTS.md`: two changed lookups that missed their targets. They aren't in the app.
+- `real-text/lookup/RESULTS.md`: the first test.
 - `real-text/v2/RESULTS.md`: the newer reader against the older one on 2,326 new real sentences. Most flags there are wrong.
 
 In the plan and the results, "I" is Claude Code, the AI tool that wrote them.
@@ -77,18 +77,21 @@ python3 -I open-data/real-text/v2/analyse.py
 
 ### The lookup tests
 
-`real-text/lookup-v3/` tests what the app does now: 100 new sentences, 38 right, 4 wrong, 8 where it can't tell and shows more than one, 50 with no full answer. The target was at least 40 right and at most 4 wrong, so it missed. `PLAN.md` was written before collecting, `LABEL-RULES.md` is what the AI labellers were given, and `answers.json` has every answer. To score it again, delete `results.json` and run:
+The app uses the first lookup. `real-text/lookup-v4/first-lookup-all.json` is its score on all four sets of 100: 124 right, 20 wrong, 256 with no full answer. To run it again on the 400 and check every answer against the saved ones:
 
 ```
-npx esbuild src/lib/lookup.ts --bundle --format=esm --outfile=dist/lookup.mjs
-node open-data/real-text/lookup-v3/score.mjs dist/lookup.mjs
+npx esbuild src/lib/lookup.ts --bundle --format=esm --alias:@=./src --outfile=dist/lookup.mjs
+node open-data/real-text/lookup-v4/first-lookup-all.mjs dist/lookup.mjs
 ```
 
-`real-text/lookup-v2/` is the second test, on 100 other sentences: 44 right, 10 wrong, 46 with no full answer. That was a lookup with more names, and it missed its target of at least 50 right and at most 5 wrong. I used those sentences to fix the wrong answers.
+Each test has its own folder. `PLAN.md` was written before collecting, `LABEL-RULES.md` is what the AI labellers were given, and `answers.json` has every answer. In tests 2 to 4, `results.json` is a changed lookup that isn't in the app, and `results-old.json` is the first lookup on the same sentences.
 
-`real-text/lookup/` is the first test, on 100 other sentences: 28 right, 4 wrong, 68 with no full answer. I used those sentences to add more names, so they can't score the lookup any more. Running it now gives a higher number, and that number is practice.
+- `real-text/lookup/`: the first lookup, 28 right and 4 wrong.
+- `real-text/lookup-v2/`: many more names, 44 right and 10 wrong. Target 50 and 5, missed.
+- `real-text/lookup-v3/`: says when it can't tell, 38 right and 4 wrong. Target 40 and 4, missed.
+- `real-text/lookup-v4/`: more fixes, 32 right and 14 wrong. Target 40 and 4, missed.
 
-Commits `40e46c7`, `7072e9c`, `6255a34` and `338fea7`, named in the plans, are from the private repo.
+You can't score the changed lookups from here, because their code isn't in this repo's files any more. The results of tests 2 and 3 say "the one in the app now" about lookups I later took out. I left them as written. Commits named in the plans, like `7072e9c` and `75ddab9`, are from the private repo.
 
 ## What you can't check from here
 

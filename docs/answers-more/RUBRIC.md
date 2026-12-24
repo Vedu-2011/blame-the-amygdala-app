@@ -22,3 +22,14 @@ Scored Dec 24, 2026, by the session that built it, so read it as less independen
 | Potential Impact, 20 | **FALLS SHORT** | A right full answer on 38 of 100 new sentences, and 34 for the first lookup on the same ones. The target was 40, so it missed. That gain could be luck. A reader still picks the sentence, the extension still installs by hand, and nobody has tested whether it changes what readers believe. |
 | Research and Execution, 15 | **FITS** | Three blind tests, each with its plan first, and two missed targets reported next to each other. The old lookup was scored on the same sentences. |
 | Presentation, 10 | **FITS** | One new line of text on the result. No layout change. |
+
+## After job 130, the fourth test: the first lookup is back
+**Still falls short on one line of five, Potential Impact. The other four fit.** Scored by the session that built it. The two sections above are about lookups that are no longer in the app.
+
+| Line | Result | Why |
+|---|---|---|
+| Scientific Accuracy, 30 | **FITS** | Every count is the same. On 400 new sentences the first answer is wrong on 20 (5%). The changed lookup was wrong on 14 of the newest 100, so it is out. |
+| Innovation, 25 | **FITS** | Nothing changed here. |
+| Potential Impact, 20 | **FALLS SHORT** | A right full answer on 124 of 400, about 1 in 3, and three tries to raise it failed. A reader still picks the sentence, the extension still installs by hand, and nobody has tested whether it changes what readers believe. |
+| Research and Execution, 15 | **FITS** | Four blind tests, three missed targets reported, and a rule set beforehand that put the old lookup back. |
+| Presentation, 10 | **FITS** | The app looks the same as before. |

@@ -1,0 +1,67 @@
+{
+ "lookup": "7072e9c",
+ "sentences": 400,
+ "answers_that_changed": 0,
+ "tests": [
+  {
+   "set": "lookup",
+   "right": 28,
+   "wrong": 4,
+   "none": 68
+  },
+  {
+   "set": "lookup-v2",
+   "right": 34,
+   "wrong": 4,
+   "none": 62
+  },
+  {
+   "set": "lookup-v3",
+   "right": 34,
+   "wrong": 4,
+   "none": 62
+  },
+  {
+   "set": "lookup-v4",
+   "right": 28,
+   "wrong": 8,
+   "none": 64
+  }
+ ],
+ "main": {
+  "right": {
+   "count": 124,
+   "of": 400,
+   "share": 0.31,
+   "low": 0.26666296102378073,
+   "high": 0.35695184240409794
+  },
+  "wrong": {
+   "count": 20,
+   "of": 400,
+   "share": 0.05,
+   "low": 0.0325971756266401,
+   "high": 0.07596420091307252
+  },
+  "none": {
+   "count": 256,
+   "of": 400,
+   "share": 0.64,
+   "low": 0.5918335636186343,
+   "high": 0.6855028970134551
+  }
+ },
+ "right_of_answers": {
+  "count": 124,
+  "of": 144,
+  "share": 0.8611111111111112,
+  "low": 0.7951966640512391,
+  "high": 0.9082589262562251
+ },
+ "right_on_a_second_topic": 20,
+ "none_split": {
+  "missed the area": 53,
+  "nothing to count": 153,
+  "missed the feeling": 50
+ }
+}

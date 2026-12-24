@@ -13,7 +13,7 @@ function Quote({ l }: { l: Lookup }) {
 export function Result({ l }: { l: Lookup }) {
   if (l.gap) return (
     <article className="result">
-      <h3>{l.near ? "No count for that exact place" : "Nothing to count here"}</h3>
+      <h3>Nothing to count here</h3>
       <Quote l={l} />
       <p className="why">{l.gap}</p>
     </article>
@@ -32,7 +32,6 @@ function One({ l, p, first, list }: { l: Lookup; p: Pair; first: boolean; list: 
     <article className="result">
       <h3>{headingFor(p)}</h3>
       {first && <Quote l={l} />}
-      {first && l.unsure && <p className="why"><strong>{l.unsure}</strong></p>}
       <p className="why">{foundLine(p)}</p>
       <p className="honest-text">{p.fair.lead} <strong>{p.fair.rest}</strong> {p.fair.end}</p>
       <Copy text={fairText(p)} />
