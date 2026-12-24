@@ -78,13 +78,26 @@ export function findIn(text: string): { areas: Hit[]; topics: Hit[]; nickname: s
   return { areas, topics: once(topics).sort((a, b) => rank.get(b.id)! - rank.get(a.id)!), nickname, spot: spots[0]?.text ?? null };
 }
 
-/** Other ways to write the exact spots in the list: "the primary (M1) motor cortex", "the face area of the fusiform gyrus". */
-const SPOT = /\bfusiform\s+["“]?(?:face|body|word)[\s-]+(?:area|region|patch)(?:e?s)?\b|\b(?:face|body|word)[\s-]+(?:area|region|patch)(?:e?s)?\s+(?:of|in|on)\s+the\s+(?:\w+\s+)?fusiform(?:\s+(?:gyrus|cortex))?|\bprimary\s+(?:\([^)]{1,12}\)\s+|(?:and|or)\s+\w+\s+)?motor\s+cort(?:ex|ices)|\bsecond(?:ary)?\s+(?:\([^)]{1,12}\)\s+|(?:and|or)\s+\w+\s+)?(?:motor|somatosensory|auditory)\s+cort(?:ex|ices)|\bintraparietal\s+sulc(?:us|i)\b/gi;
+/** Words that can stand inside the name of a spot: "the primary (M1) motor cortex", "the primary left motor cortex". */
+const INSIDE = String.raw`(?:(?:\([^)]{1,12}\)|and|or|left|right|human|hand|foot|leg|arm|face|mouth|tongue|lip|primary|secondary|somatosensory|sensory|visual|auditory|premotor)\s+){0,4}`;
+const PATCH = String.raw`["“(]?(?:face|body|word)["”)]?(?:[\s-]+(?:form|selective|responsive|sensitive))?["”)]?[\s-]+(?:area|region|patch)(?:e?s)?`;
+/** Other ways to write the exact spots in the list. */
+const SPOT = new RegExp([
+  String.raw`\bfusiform(?:['’]s)?\s+(?:(?:gyrus|cortex)(?:['’]s)?\s+)?${PATCH}\b`,
+  String.raw`\bprimary\s+${INSIDE}motor\s+cort(?:ex|ices)`,
+  String.raw`\bprimary\s+(?:area|part|region)\s+of\s+the\s+motor\s+cortex|\bmotor\s+cortex['’]s\s+primary\s+(?:area|part|region)\b`,
+  String.raw`\bsecondary\s+${INSIDE}(?:motor|somatosensory|auditory)\s+cort(?:ex|ices)`,
+  String.raw`\bsecond\s+${INSIDE}somatosensory\s+cort(?:ex|ices)`,
+  String.raw`\bintraparietal\s+sulc(?:us|i)\b`,
+].join("|"), "gi");
 /** Short names, used only where the sentence shows what they stand for. */
-const SHORT: [RegExp, RegExp][] = [[/\bFFA\b/, /fusiform|\bface/i], [/\bM1\b/, /motor/i], [/\bS2\b|\bSII\b/, /somatosens/i]];
+const SHORT: [RegExp, RegExp][] = [
+  [new RegExp(String.raw`\b${PATCH}\b`, "i"), /fusiform/i], [/\bFFAs?\b/, new RegExp(`fusiform|\\bface|${BRAIN.source}`, "i")],
+  [/\bM1\b/, /motor/i], [/\bS2\b|\bSII\b/, /somatosens/i], [/\bIPS\b/, /parietal/i],
+];
 function spotsIn(text: string): { start: number; end: number; text: string }[] {
   const at = (m: RegExpMatchArray) => ({ start: m.index!, end: m.index! + m[0].length, text: m[0].replace(/["“”]/g, "").replace(/\s+/g, " ") });
-  const all = [...findAll(text, [{ id: "spot", words: lexicon.noCount ?? [] }]), ...[...text.matchAll(SPOT)].map(at), ...SHORT.flatMap(([word, near]) => { const m = text.match(word); return m && (near.test(text) || (word.source.includes("FFA") && BRAIN.test(text))) ? [at(m)] : []; })];
+  const all = [...findAll(text, [{ id: "spot", words: lexicon.noCount ?? [] }]), ...[...text.matchAll(SPOT)].map(at), ...SHORT.flatMap(([word, near]) => { const m = text.match(word); return m && near.test(text) ? [at(m)] : []; })];
   // The longest name first, so "primary (M1) motor cortex" is read whole.
   return all.sort((a, b) => b.end - b.start - (a.end - a.start) || a.start - b.start);
 }

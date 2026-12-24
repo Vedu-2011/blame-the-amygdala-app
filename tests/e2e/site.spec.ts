@@ -414,6 +414,8 @@ test("an area found only on the left is lit in full and says left side", async (
   await page.goto("/", { waitUntil: "networkidle" });
   await page.locator("textarea").fill("Broca's area lit up when people read the words, so it is about language.");
   await page.getByRole("button", { name: "Look it up" }).click();
+  // "Words" can mean many things, so it asks for the feeling first.
+  await choice(page, "Language").click();
   await expect(page.locator(".answer .tag")).toHaveText("Broca's area, left side");
   const strongest = await page.locator(".answer canvas").evaluate((c: HTMLCanvasElement) => {
     const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;

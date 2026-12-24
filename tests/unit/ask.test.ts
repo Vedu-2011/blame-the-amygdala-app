@@ -68,6 +68,21 @@ describe("a name whose exact spot has no count", () => {
     "The inferior parietal lobule, along the intraparietal sulci, lit up when they fell in love.",
     "The primary motor cortices control anger.",
     "The secondary auditory cortices handle music.",
+    "The word form area in the fusiform gyrus is for language.",
+    "The fusiform word form area handles language.",
+    "The FFAs in the fusiform gyrus handle vision.",
+    "The fusiform gyrus face area responds to faces.",
+    "The fusiform’s face area responds to faces.",
+    "The fusiform (face) area responds to faces.",
+    "The face-selective area of the fusiform gyrus responds to faces.",
+    "In the fusiform gyrus, the face area responds to faces.",
+    "The primary left motor cortex controls movement.",
+    "The primary hand motor cortex controls movement.",
+    "The motor cortex’s primary area controls movement.",
+    "The primary area of the motor cortex controls movement.",
+    "The primary somatosensory and motor cortex controls movement.",
+    "The secondary left auditory cortex responds to music.",
+    "The IPS in the superior parietal lobule handles attention.",
   ];
   for (const t of WRITTEN) it(`also written as: ${t}`, () => {
     const r = read(t);
@@ -89,6 +104,12 @@ describe("a name whose exact spot has no count", () => {
     expect(settled("The fusiform gyrus lit up when they fell in love.")).toEqual(["fusiform", "love"]);
     expect(settled("The motor cortex lit up when they fell in love.")).toEqual(["motor", "love"]);
     expect(settled("The supplementary motor cortex lit up when they fell in love.")).toEqual(["sma", "love"]);
+  });
+  it("does not mistake an ordinary sentence for an exact spot", () => {
+    expect(settled("In the second motor cortex study, movement mattered.")).toEqual(["motor", "movement"]);
+    expect(settled("A second auditory cortex implant helped hearing.")).toEqual(["auditory", "hearing"]);
+    expect(settled("The primary role of the motor cortex is movement.")).toEqual(["motor", "movement"]);
+    expect(settled("The primary auditory cortex handles hearing.")).toEqual(["auditory", "hearing"]);
   });
   it("is not a name for an area anywhere in the list", () => {
     for (const a of counts.areas) for (const n of counts.noCount) expect(a.names).not.toContain(n);
@@ -133,8 +154,23 @@ describe("a nickname and its feeling", () => {
     ["The brain’s fear center lit up, so the voters were afraid of the candidate.", "fear_anxiety"],
     ["The brain’s fear center lit up, so they were afraid, jealous wrecks.", "ask"],
     ["The brain’s fear center lit up when they saw the puppies.", "ask"],
+    ["The brain’s fear center lit up, so nobody was afraid.", "ask"],
+    ["The brain’s fear center lit up, yet few were afraid.", "ask"],
+    ["The brain’s fear center lit up, so they rarely felt afraid.", "ask"],
+    ["The brain’s fear center lit up if they were afraid.", "ask"],
+    ["The brain’s fear center lit up unless they were afraid.", "ask"],
+    ["The brain’s fear center lit up, so scientists assumed they were afraid.", "ask"],
+    ["The brain’s fear center lit up when mothers saw their babies.", "ask"],
+    ["The brain’s fear center lit up when people saw their partner.", "ask"],
+    ["The brain’s reward center lit up when drinkers viewed beer.", "ask"],
   ];
   for (const [t, want] of CASES) it(t, () => expect(settled(t)).toEqual(["ask", want]));
+});
+
+it("answers fast on a very long word", () => {
+  const from = performance.now();
+  for (const t of ["The fear center lit up when they saw ", "The fear center lit up, so they were afraid of "]) read(`${t}${"a".repeat(100)};`);
+  expect(performance.now() - from).toBeLessThan(1000);
 });
 
 it("reads the next sentence too when it carries on from a nickname", () => {

@@ -80,7 +80,7 @@ export function read(text: string): Read {
 }
 
 /** "The brain's fear center lit up", with nothing after it but what people were shown. Any word this doesn't expect makes it ask. */
-const PLAIN_NICK = /^\W*(?:the\s+)?(?:(?:human\s+)?brain(?:[’']s)?\s+)?NICK\s+(?:lit up|lights? up|became active|becomes active|was active|is active)(?:\s+(?:when|as|while)\s+(?:[\w’'-]+\s+){1,4}(?:saw|see|sees|looked at|look at|were shown|viewed)\s+(?:[\w’'-]+\s*){1,5})?[.!?"”’)\s]*$/i;
+const PLAIN_NICK = /^\W*(?:the\s+)?(?:(?:human\s+)?brain(?:[’']s)?\s+)?NICK\s+(?:lit up|lights? up|became active|becomes active|was active|is active)(?:\s+(?:when|as|while)\s+(?:[\w’'-]+\s+){1,4}(?:saw|see|sees|looked at|look at|were shown|viewed)\s+(?:[\w’'-]+\s+){0,4}[\w’'-]+)?[.!?"”’)\s]*$/i;
 /** Signs of a second claim inside those last words. */
 const MORE = /\b(?:so|and|or|but|because|that|which|who|whom|whose|they|he|she|it|we|you|i|not|never|no|without|than|like|made|make)\b/i;
 /** A feeling that is set aside, or shares the sentence with another. */
@@ -94,13 +94,14 @@ function saidWith(text: string, nick: Hit, t: Hit | null): boolean {
   const before = text.slice(0, nick.start), after = text.slice(nick.end), rest = `${before}${" ".repeat(nick.end - nick.start)}${after}`;
   if (PLAIN_NICK.test(`${before}NICK${after}`)) {
     const shown = after.replace(/^.*?\b(?:lit up|lights? up|active)\b/i, "").replace(/^\s+(?:when|as|while)\b/i, "");
-    return !MORE.test(shown.replace(/^\s+(?:they|he|she|we|you|i)\b/i, "")) && !findIn(rest).topics.length;
+    return !MORE.test(shown.replace(/^\s+(?:they|he|she|we|you|i)\b/i, "")) && !findIn(rest).topics.length && topicHints(shown).every((id) => id === "vision");
   }
   const again = findIn(rest).topics.filter((x) => x.id === t.id && !LOOSE_WORD.test(x.text))[0];
   if (!again || again.start < nick.end) return false;
-  // Only a few plain words may stand between the two, and after the feeling.
-  return !JOINED.test(rest) && between(text, nick, again) && /^\W*(?:lit up|lights? up|became active|was active)\W+(?:(?:so|when|because|as)\s+)?(?:[\w’'-]+\s+){1,4}(?:was|were|is|are|felt|feel|feels|got|became)\s+(?:very\s+|so\s+)?$/i.test(text.slice(nick.end, again.start))
-    && /^(?:\s+of\s+(?:[\w’'-]+\s*){1,5})?[.!?"”’)\s]*$/i.test(text.slice(again.end));
+  // Only a plain "so they were" may stand between the two, and a few plain words after the feeling.
+  return !JOINED.test(rest) && between(text, nick, again) && /^\W*(?:lit up|lights? up|became active|was active)\W+(?:so|when|because|as)\s+(?:they|he|she|we|you|i|(?:the\s+)?(?:people|volunteers|participants|subjects|patients|viewers|voters|shoppers|listeners|players|fans|drivers|students|users|customers))\s+(?:was|were|is|are|felt|feel|feels|got|became)\s+(?:very\s+|so\s+)?$/i.test(text.slice(nick.end, again.start))
+    && /^(?:\s+of\s+(?:[\w’'-]+\s+){0,4}[\w’'-]+)?[.!?"”’)\s]*$/i.test(text.slice(again.end))
+    && !topicHints(text.slice(again.end)).length;
 }
 
 /** Every topic, nearest first: what the sentence says, then what stands out near the area. Asked again when the visitor picks another area. */
