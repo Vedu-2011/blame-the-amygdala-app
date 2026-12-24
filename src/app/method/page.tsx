@@ -120,7 +120,7 @@ export default function Method() {
           <p>No person took this test. A script tapped the choices that two AI labellers both accepted. You might not know which area a story means, and you can still pick the wrong one. The sentences came from NIH pages, plain summaries of papers, and Wikipedia. None were news, ads or social posts. An AI chose them, and no person has checked the labels.</p>
           <details>
             <summary>More from this test</summary>
-            <p>For {nobody} of them there was nothing right to tap. Most name no exact area, like “brain circuits”, or one too big for a single count, like the prefrontal cortex. Of the other {askResults.both_labellers_share_a_pair}, {askResults.of_those_right_in_2_taps.count} took 2 taps or fewer.</p>
+            <p>For {nobody} of the {askResults.sentences} sentences there was nothing right to tap. Most name no exact area, like “brain circuits”, or one too big for a single count, like the prefrontal cortex. Of the other {askResults.both_labellers_share_a_pair}, {askResults.of_those_right_in_2_taps.count} took 2 taps or fewer.</p>
             <p>The old lookup, which guessed, got {askResults.guessed.right} right and {askResults.guessed.wrong} wrong on the same sentences, and had no full answer for {askResults.guessed.none}.</p>
           </details>
         </div>
