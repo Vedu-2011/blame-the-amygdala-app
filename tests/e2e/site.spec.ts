@@ -29,6 +29,48 @@ test("one tap fixes the famous claim, with both halves, and it copies", async ({
   expect(bad).toEqual([]);
 });
 
+test("a tap that lands before the page's code has loaded still fixes the claim", async ({ page }) => {
+  const bad = watch(page);
+  let send = () => {}; const held = new Promise<void>((r) => (send = r));
+  await page.route("**/*.js", async (r) => { await held; await r.continue(); });
+  await page.goto("/", { waitUntil: "commit" });
+  const button = page.getByRole("button", { name: "Fix this claim" });
+  await button.click();
+  await expect(page.locator(".honest-text")).toHaveCount(0);
+  send();
+  await expect(page.locator(".honest-text")).toBeFocused();
+  expect(bad).toEqual([]);
+});
+
+test("a remembered tap does not pull someone out of the box they are typing in", async ({ page }) => {
+  let send = () => {}; const held = new Promise<void>((r) => (send = r));
+  await page.route("**/*.js", async (r) => { await held; await r.continue(); });
+  await page.goto("/", { waitUntil: "commit" });
+  await page.getByRole("button", { name: "Fix this claim" }).click();
+  const box = page.getByLabel(/Paste a sentence/);
+  await box.click();
+  send();
+  await expect(page.locator(".honest-text")).toBeVisible();
+  await page.waitForTimeout(300);
+  await expect(box).toBeFocused();
+});
+
+test("coming back to the front page shows the claim unfixed again", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const button = page.getByRole("button", { name: "Fix this claim" });
+  await expect(button).toBeVisible();
+  await button.click();
+  await expect(page.locator(".honest-text")).toBeVisible();
+  await page.evaluate(() => ((window as any).same = true));
+  await page.getByRole("link", { name: "Guess a study from its spots" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "What was this study about?" })).toBeVisible();
+  await page.getByRole("link", { name: "Blame the Amygdala" }).first().click();
+  await expect(button).toBeVisible();
+  await page.waitForTimeout(500);
+  await expect(page.locator(".honest-text")).toHaveCount(0);
+  expect(await page.evaluate(() => (window as any).same)).toBe(true);
+});
+
 test("a pasted sentence is fixed and nothing leaves the browser", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   const sent: string[] = []; page.on("request", (r) => sent.push(r.url()));

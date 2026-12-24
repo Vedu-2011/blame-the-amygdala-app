@@ -11,11 +11,14 @@ const NONE: [number, number, number][] = [];
 export function Hero() {
   const [fixed, setFixed] = useState(false);
   const done = useRef<HTMLParagraphElement>(null);
+  const button = useRef<HTMLButtonElement & { early?: boolean }>(null);
   const spots = useMemo(() => (fixed ? (h.area.centers as [number, number, number][]) : NONE), [fixed]);
   const { odds, rest } = bothHalves(h);
   const kept = "The scan showed activation in the insular cortex.";
 
-  useEffect(() => { if (fixed) done.current?.focus({ preventScroll: true }); }, [fixed]);
+  useEffect(() => { if (button.current?.early) setFixed(true); }, []);
+  // Not when someone is already typing in the box below: a remembered tap can land late.
+  useEffect(() => { if (fixed && document.activeElement === document.body) done.current?.focus({ preventScroll: true }); }, [fixed]);
 
   return (
     <section className={fixed ? "hero is-fixed" : "hero"} aria-label="A famous claim, fixed">
@@ -27,7 +30,11 @@ export function Hero() {
           <span className="over" aria-hidden="true">“activation in the insular cortex … <span className="line-out">they loved their iPhones.”</span></span>
         </h1>
         {!fixed ? (
-          <button type="button" className="btn big" onClick={() => setFixed(true)}>Fix this claim</button>
+          <>
+            <button ref={button} type="button" className="btn big" onClick={() => setFixed(true)}>Fix this claim</button>
+            {/* On a slow line the button shows before the page's code has loaded. A tap in that gap is kept on the button, not lost. */}
+            <script dangerouslySetInnerHTML={{ __html: "document.currentScript.previousElementSibling.addEventListener('click',function(){this.early=true})" }} />
+          </>
         ) : (
           <div className="honest">
             <p ref={done} tabIndex={-1} className="honest-text">
