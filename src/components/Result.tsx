@@ -4,13 +4,13 @@ import type { Halves } from "@/lib/counts";
 import { Copy } from "./Copy";
 
 /** The visitor's own sentence, with the words that were looked up underlined. */
-function Quote({ l }: { l: Lookup }) {
+export function Quote({ l }: { l: Lookup }) {
   let at = 0;
   const parts = l.words.flatMap((w, i) => { const p = [l.text.slice(at, w.start), <u key={i}>{l.text.slice(w.start, w.end)}</u>]; at = w.end; return p; });
-  return <p className="quote">{parts}{l.text.slice(at)}</p>;
+  return <span className="quote">{parts}{l.text.slice(at)}</span>;
 }
 
-export function Result({ l }: { l: Lookup }) {
+export function Result({ l, quote = true }: { l: Lookup; quote?: boolean }) {
   if (l.gap) return (
     <article className="result">
       <h3>Nothing to count here</h3>
@@ -20,18 +20,18 @@ export function Result({ l }: { l: Lookup }) {
   );
   return (
     <>
-      {l.pairs.map((p, i) => <One key={`${p.area}-${p.topicWord}`} l={l} p={p} first={i === 0} list={l.pairs.findIndex((x) => x.area === p.area) === i} />)}
+      {l.pairs.map((p, i) => <One key={`${p.area}-${p.topicWord}`} l={l} p={p} first={i === 0} quote={quote} list={l.pairs.findIndex((x) => x.area === p.area) === i} />)}
       {l.more > 0 && <p className="why">This sentence names {l.more} more {l.more === 1 ? "pair" : "pairs"} of area and topic. Paste a shorter piece to look {l.more === 1 ? "it" : "them"} up.</p>}
     </>
   );
 }
 
-function One({ l, p, first, list }: { l: Lookup; p: Pair; first: boolean; list: boolean }) {
+function One({ l, p, first, quote, list }: { l: Lookup; p: Pair; first: boolean; quote: boolean; list: boolean }) {
   const h = p.halves;
   return (
     <article className="result">
       <h3>{headingFor(p)}</h3>
-      {first && <Quote l={l} />}
+      {first && quote && <Quote l={l} />}
       <p className="why">{foundLine(p)}</p>
       <p className="honest-text">{p.fair.lead} <strong>{p.fair.rest}</strong> {p.fair.end}</p>
       <Copy text={fairText(p)} />

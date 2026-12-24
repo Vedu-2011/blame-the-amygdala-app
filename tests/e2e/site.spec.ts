@@ -133,6 +133,44 @@ test("it counts for every area named, says when there is nothing to count, and n
   expect(await page.locator("body").innerText()).not.toMatch(/too strong|too far|fair as written/i);
 });
 
+test("a pasted article lists the sentences it can look up, in order, and a tap opens the counts", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const out = page.locator(".results").first(), picks = out.locator(".pick");
+  await page.getByRole("button", { name: /An article/ }).click();
+  await expect(out).toContainText("It doesn’t say which sentences are wrong.");
+  await expect(out.getByRole("heading").first()).toHaveText(`I can look up ${await picks.count()} of 10 sentences.`);
+  expect(await picks.locator("b").allInnerTexts()).toEqual(["Nucleus accumbens", "Amygdala", "Insula", "Hippocampus", "Fear center"]);
+  await expect(out.locator(".result")).toHaveCount(0);
+  await picks.nth(1).focus();
+  await page.keyboard.press("Enter");
+  await expect(picks.nth(1)).toHaveAttribute("aria-expanded", "true");
+  await expect(out.locator(".result")).toHaveCount(1);
+  await expect(out.locator(".result")).toContainText("% mention anxiety");
+  await noSideways(page);
+  await clean(page);
+  await picks.nth(1).click();
+  await expect(out.locator(".result")).toHaveCount(0);
+  expect(await page.locator("body").innerText()).not.toMatch(/too strong|too far|fair as written/i);
+});
+
+test("a very long paste is read to 20,000 characters, says so, and doesn't freeze the page", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const line = "When shoppers felt anxious about the wait, their amygdala became more active. The shop was busy that day, and nobody minded. ";
+  await page.getByLabel(/Paste a sentence/).fill(line.repeat(200));
+  const slow = await page.context().newCDPSession(page);
+  await slow.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  const ms = await page.evaluate(async () => {
+    const from = performance.now();
+    document.querySelector<HTMLButtonElement>(".yours form button")!.click();
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+    return performance.now() - from;
+  });
+  await expect(page.locator(".results").first()).toContainText("I read the first 20,000 characters.");
+  expect(await page.locator(".pick").count()).toBeGreaterThan(150);
+  expect(ms).toBeLessThan(2500);
+  console.log(`20,000 characters at a quarter of the speed: ${Math.round(ms)} ms`);
+});
+
 test("the extension page's button shows a note for a selected sentence, then the next one", async ({ page }) => {
   const bad = watch(page);
   await page.goto("/extension/", { waitUntil: "networkidle" });

@@ -33,3 +33,14 @@ Scored Dec 24, 2026, by the session that built it, so read it as less independen
 | Potential Impact, 20 | **FALLS SHORT** | A right full answer on 124 of 400, about 3 in 10, and three tries to raise it failed. A reader still picks the sentence, the extension still installs by hand, and nobody has tested whether it changes what readers believe. |
 | Research and Execution, 15 | **FITS** | Four blind tests, three missed targets reported, and a rule set beforehand that put the old lookup back. |
 | Presentation, 10 | **FITS** | The app looks the same as before. |
+
+## After job 130, part B (paste a whole article). Not live yet, preview only
+**Still falls short on one line of five, Potential Impact, by less. The other four fit.** Scored by the session that built it.
+
+| Line | Result | Why |
+|---|---|---|
+| Scientific Accuracy, 30 | **FITS** | The lookup gives the same answers as before on 1,440 sentences. The list says it shows what it can look up, not which sentences are wrong. |
+| Innovation, 25 | **FITS** | An article becomes a list of its brain claims, each with its counts one tap away. |
+| Potential Impact, 20 | **FALLS SHORT, by less** | A reader no longer has to pick the sentence first. It still misses many sentences, the extension still installs by hand, and nobody has tested whether it changes what readers believe. |
+| Research and Execution, 15 | **FITS** | Nothing changed here. |
+| Presentation, 10 | **FITS** | Same style, one new example button. 20,000 characters took under 1 second in the browser at a quarter of normal speed. |
