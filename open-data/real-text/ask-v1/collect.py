@@ -13,8 +13,8 @@ flat=lambda s:re.sub(r'\W+','',s.lower())
 used=[s for p in (H.parent/'sentences.json',H.parent/'v2/sentences.json',H.parent/'lookup/pool.json',H.parent/'lookup-v2/pool.json',H.parent/'lookup-v3/pool.json',H.parent/'lookup-v4/pool.json') for s in json.loads(p.read_text())]
 LINKS={s['link'] for s in used}|set((R/'eval/pages.txt').read_text().split())|set((H.parent/'lookup-v4/read-before.txt').read_text().split());TEXTS={flat(s['text']) for s in used}
 h=lambda s:hashlib.sha256(('ask-v1|'+s).encode()).hexdigest()
-def get(u,pause=.6):
-    for i in range(6):
+def get(u,pause=.6,tries=6):
+    for i in range(tries):
         time.sleep(pause)
         try:
             with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'open-text-sampler/1.0'}),timeout=60) as r: return r.read().decode('utf8','replace')
@@ -69,22 +69,28 @@ def nih(n):
         x=''.join(get(u%i) for i in (1,2,3)) if '%d' in u else get(u)
         L={l.strip().replace('http://nidcd','https://www.nidcd') for l in re.findall(r'<loc>([^<]+)',x) if re.search(ok,l) and not re.search(r'/es/|meetings|events/20|\.pdf|staff|espanol',l)};print(k,len(L),flush=True);items+=[dict(link=l,by=k.upper()) for l in sorted(L)]
     def page(r):
-        x=get(r['link'])
+        try: x=get(r['link'],tries=3)
+        except RuntimeError: return {**r,'skip':'dead link'}
         if not re.search('<title',x[:20000],re.I): return {**r,'skip':'refused, or a PDF'}
         p=T();p.feed(x);return {**r,'title':re.sub(r'\s+',' ',p.title).strip(),'licence':'US government work, public domain','text':pick(''.join(b) for b in p.out)}
     # Three pages at a time, answers kept in hash order.
     read('nih',items,n,lambda b:list(ThreadPoolExecutor(3).map(page,b)),3)
 def digest(n):
     W=['amygdala','hippocampus','insula','cingulate','cortex','striatum','accumbens','thalamus','hypothalamus','cerebellum','basal ganglia','brainstem','midbrain','brain region','brain regions','brain areas'];pool={}
-    for j,lim in (('JOURNAL:"eLife"',99),('(JOURNAL:"PLoS Biol" OR JOURNAL:"PLoS Comput Biol" OR JOURNAL:"PLoS Genet")',99)):
-        cur='*'
-        for _ in range(lim):
-            d=json.loads(get('https://www.ebi.ac.uk/europepmc/webservices/rest/search?'+urllib.parse.urlencode(dict(query=f'OPEN_ACCESS:y AND IN_EPMC:y AND LICENSE:"cc by" AND {j} AND ('+' OR '.join(f'ABSTRACT:"{w}"' for w in W)+')',format='json',pageSize=1000,cursorMark=cur))))
-            for r in d['resultList']['result']:
-                if r.get('pmcid'): l='https://pmc.ncbi.nlm.nih.gov/articles/'+r['pmcid']+'/';pool[l]=dict(link=l,id=r['pmcid'],title=r['title'],by=r.get('authorString','').split(',')[0]+' et al., '+r.get('journalTitle','')+' '+r.get('pubYear',''))
-            nxt=d.get('nextCursorMark')
-            if not nxt or nxt==cur: break
+    # Year by year, 100 rows at a time: Europe PMC timed out on bigger requests. Same papers, and the years must add up to the whole.
+    def ask(q,cur='*',n=100): return json.loads(get('https://www.ebi.ac.uk/europepmc/webservices/rest/search?'+urllib.parse.urlencode(dict(query=q,format='json',pageSize=n,cursorMark=cur))))
+    def year(q):
+        cur='*';got=[]
+        while True:
+            d=ask(q,cur);got+=d['resultList']['result'];nxt=d.get('nextCursorMark')
+            if len(got)>=d['hitCount'] or not nxt or nxt==cur: print(q[-15:],len(got),flush=True);return d['hitCount'],got
             cur=nxt
+    J=('JOURNAL:"eLife"','(JOURNAL:"PLoS Biol" OR JOURNAL:"PLoS Comput Biol" OR JOURNAL:"PLoS Genet")');Q=[f'OPEN_ACCESS:y AND IN_EPMC:y AND LICENSE:"cc by" AND {j} AND ('+' OR '.join(f'ABSTRACT:"{w}"' for w in W)+')' for j in J]
+    with ThreadPoolExecutor(3) as T3: whole=sum(T3.map(lambda q:ask(q,n=1)['hitCount'],Q));parts=list(T3.map(year,[f'{q} AND PUB_YEAR:{y}' for q in Q for y in range(2003,2027)]))
+    for _,got in parts:
+        for r in got:
+            if r.get('pmcid'): l='https://pmc.ncbi.nlm.nih.gov/articles/'+r['pmcid']+'/';pool[l]=dict(link=l,id=r['pmcid'],title=r['title'],by=r.get('authorString','').split(',')[0]+' et al., '+r.get('journalTitle','')+' '+r.get('pubYear',''))
+    print('whole',whole,'years',sum(n for n,_ in parts),flush=True);assert whole==sum(n for n,_ in parts)
     def text(e):
         if e.tag in ('fig','table-wrap','ref-list','fn','label','title') or e.tag=='xref': return e.tail or ''
         return (e.text or '')+''.join(text(c) for c in e)+(e.tail or '')
