@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { lookup, type Lookup } from "@/lib/lookup";
 import { Result } from "./Result";
 
@@ -11,26 +11,35 @@ const TRY = [
 ];
 
 const SHOW = 8;
+type Early = HTMLElement & { ready?: boolean; early?: string };
+/** On a slow line the box and buttons show before the page's code has loaded. A press in that gap is kept here, not lost. */
+const KEEP = `(function(s){s.addEventListener("submit",function(e){if(!s.ready){e.preventDefault();s.early=s.querySelector("textarea").value}});s.addEventListener("click",function(e){var b=!s.ready&&e.target.closest(".try");if(b)s.early=b.querySelector("span").textContent})})(document.currentScript.parentElement)`;
 
 export function Paste() {
   const [text, setText] = useState("");
   const [list, setList] = useState<Lookup[] | null>(null);
   const [note, setNote] = useState("");
-  const answer = useRef<HTMLDivElement>(null);
+  const answer = useRef<HTMLDivElement>(null), all = useRef<Early>(null), box = useRef<HTMLTextAreaElement>(null);
   const run = (t: string) => {
     if (!t.trim()) { setList(null); setNote("Paste a sentence first."); return; }
-    const all = lookup(t), about = all.filter((l) => l.pairs.length);
-    setNote(all.length > 1 ? `I read ${all.length} sentences. ${about.length ? `${about.length} ${about.length === 1 ? "names" : "name"} a brain area I can count.${about.length > SHOW ? ` These are the first ${SHOW}.` : ""}` : "None of them names a brain area I can count."}` : "");
-    setList(about.length ? about.slice(0, SHOW) : all.slice(0, 1));
+    const read = lookup(t), about = read.filter((l) => l.pairs.length);
+    setNote(read.length > 1 ? `I read ${read.length} sentences. ${about.length ? `${about.length} ${about.length === 1 ? "names" : "name"} a brain area I can count.${about.length > SHOW ? ` These are the first ${SHOW}.` : ""}` : "None of them names a brain area I can count."}` : "");
+    setList(about.length ? about.slice(0, SHOW) : read.slice(0, 1));
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     requestAnimationFrame(() => answer.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }));
   };
+  useEffect(() => {
+    const s = all.current!, typed = s.early ?? box.current!.value;
+    s.ready = true;
+    if (typed) setText(typed);
+    if (s.early !== undefined) run(s.early);
+  }, []);
   return (
-    <section id="yours" className="yours" aria-labelledby="yours-h">
+    <section ref={all} id="yours" className="yours" aria-labelledby="yours-h">
       <h2 id="yours-h">Now look up one you’ve read</h2>
       <form onSubmit={(e) => { e.preventDefault(); run(text); }}>
         <label htmlFor="claim">Paste a sentence, or a whole paragraph, about the brain</label>
-        <textarea id="claim" rows={4} maxLength={20000} value={text} onChange={(e) => setText(e.target.value)} placeholder="The amygdala lit up, so…" aria-describedby="private" />
+        <textarea ref={box} id="claim" rows={4} maxLength={20000} value={text} onChange={(e) => setText(e.target.value)} placeholder="The amygdala lit up, so…" aria-describedby="private" />
         <div className="row">
           <button className="btn" type="submit">Look it up</button>
           <p id="private" className="small">It finds the area and the feeling, then counts studies. It doesn’t judge your sentence. What you paste never leaves your browser.</p>
@@ -43,6 +52,7 @@ export function Paste() {
         {note && <p className="small">{note}</p>}
         {list?.map((l, i) => <Result key={`${i}-${l.text}`} l={l} />)}
       </div>
+      <script dangerouslySetInnerHTML={{ __html: KEEP }} />
     </section>
   );
 }

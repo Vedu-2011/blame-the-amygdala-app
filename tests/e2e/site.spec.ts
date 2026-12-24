@@ -55,6 +55,20 @@ test("a remembered tap does not pull someone out of the box they are typing in",
   await expect(box).toBeFocused();
 });
 
+for (const how of ["Look it up", "an example"]) test(`${how}, pressed before the page's code has loaded, still gets its answer`, async ({ page }) => {
+  let send = () => {}; const held = new Promise<void>((r) => (send = r));
+  await page.route("**/*.js", async (r) => { await held; await r.continue(); });
+  await page.goto("/", { waitUntil: "commit" });
+  const mine = "The insula lit up when they heard the phone, so they were in love.", example = page.getByRole("button", { name: /^A feeling/ });
+  if (how === "an example") await example.click();
+  else { await page.locator("#claim").fill(mine); await page.getByRole("button", { name: "Look it up" }).click(); }
+  await expect(page.locator(".results .result")).toHaveCount(0);
+  send();
+  await expect(page.locator(".results .honest-text").first()).toContainText(how === "an example" ? "fear, threat or anxiety" : "love or attachment");
+  await expect(page.locator("#claim")).toHaveValue(how === "an example" ? /voters/ : mine);
+  expect(new URL(page.url()).search).toBe("");
+});
+
 test("coming back to the front page shows the claim unfixed again", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   const button = page.getByRole("button", { name: "Fix this claim" });
