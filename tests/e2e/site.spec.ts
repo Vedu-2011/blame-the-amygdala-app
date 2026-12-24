@@ -383,3 +383,17 @@ for (const [width, height] of [[375, 667], [390, 664], [820, 1180], [1366, 625],
     expect(height - brain!.y).toBeGreaterThan(75);
     await noSideways(page);
   });
+
+test("an area found only on the left is lit in full and says left side", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.locator("textarea").fill("Broca's area lit up when people read the words, so it is about language.");
+  await page.getByRole("button", { name: "Look it up" }).click();
+  await expect(page.locator(".answer .tag")).toHaveText("Broca's area, left side");
+  const strongest = await page.locator(".answer canvas").evaluate((c: HTMLCanvasElement) => {
+    const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+    let a = 0;
+    for (let i = 3; i < d.length; i += 4) a = Math.max(a, d[i]);
+    return a;
+  });
+  expect(strongest).toBeGreaterThan(240);
+});

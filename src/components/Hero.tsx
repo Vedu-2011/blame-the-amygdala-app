@@ -36,7 +36,7 @@ export function Hero() {
             <button ref={button} type="button" className="btn big" onClick={() => setLooked(true)}>Look up this claim</button>
             {/* On a slow line the button shows before the page's code has loaded. A tap in that gap, on it or on the brain, is kept on the button, not lost. */}
             <script dangerouslySetInnerHTML={{ __html: "(function(b){b.closest('.hero').addEventListener('click',function(e){if(e.target.closest('.hero-brain')||b.contains(e.target))b.early=true})})(document.currentScript.previousElementSibling)" }} />
-          <p className="small source">The claim: Martin Lindstrom, The New York Times, 2011. Shortened; the full passage is below.</p>
+          <p className="small source">The claim: Martin Lindstrom, The New York Times, 2011. Shortened; a longer quote is below.</p>
           </>
         ) : (
           <div className="honest">
@@ -45,7 +45,7 @@ export function Hero() {
               <span className="line">{odds} </span>
               <span className="line"><strong>{rest}</strong></span>
             </p>
-            <p className="small">The claim: Martin Lindstrom, The New York Times, 2011. Shortened; the full passage is below.</p>
+            <p className="small">The claim: Martin Lindstrom, The New York Times, 2011. Shortened; a longer quote is below.</p>
             <div className="row">
               <Copy text={`${kept} ${odds} ${rest}`} />
               <a className="btn quiet" href="#yours">Look up your own</a>

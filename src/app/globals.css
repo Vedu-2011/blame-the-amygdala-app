@@ -202,7 +202,7 @@ section.game { position: relative; background: var(--night); color: var(--light)
 .picks button { border: 0; border-radius: 9px; background: var(--night-2); color: var(--light); font: 700 18px/1.2 var(--head); text-align: left; padding: 17px 18px 13px; min-height: 48px; cursor: pointer; transition: transform .14s var(--out), background-color .14s, color .14s; }
 .picks button:active { transform: scale(.97); } .picks button:disabled { opacity: .5; cursor: default; }
 @media (hover: hover) { .picks button:not(:disabled):hover { background: var(--field); color: var(--ink); } }
-.game :focus-visible { outline-color: #ffd640; }
+.game :focus-visible, .answered :focus-visible, .limit-box :focus-visible { outline-color: #ffd640; }
 .verdicts { font: 600 clamp(19px, 1.6vw, 24px)/1.35 var(--head); }
 .paper { font: 500 italic 19px/1.45 var(--read); }
 .chances { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; width: min(440px, 100%); font: 600 16px/1.2 var(--head); }
