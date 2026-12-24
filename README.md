@@ -29,9 +29,11 @@ The simple check caught 9 of the 13 sentences that were too strong, and the read
 
 Forty sentences is a small test, and an AI wrote the labels. One of the 40 was the home page claim, which the reader had already seen. Without it: 28 and 16 of 39. On the 40 sentences the rules were built with, the reader gets 39, which isn't a fair score.
 
-After that test I changed some rules, because the reader flagged too many fair sentences in real text. So the sealed score belongs to the version before the change. I compared the two versions on 2,326 new sentences from papers, Wikipedia and NIH pages. Wrong flags fell from 52 to 36, and right flags stayed at 10. Most of its flags on that kind of text are still wrong. An AI wrote those labels too, and no person has checked them.
-
 So there are two 39s: 39 right out of the 40 it was built with, and the 40 sealed sentences minus the home page claim.
+
+After that test I changed some rules, because the reader flagged too many fair sentences in real text. The 29 of 40 belongs to the version before the change.
+
+**On new real text, 36 of the 46 flags were wrong.** I ran both versions on 2,326 new sentences from papers, Wikipedia and NIH pages. Before the change it was 62 flags and 52 wrong. Right flags stayed at 10. An AI labelled those sentences too, and no person has checked the labels. The sentences, labels and scripts are in [`open-data/real-text/`](open-data/README.md#real-text).
 
 ## Run it
 
@@ -70,7 +72,7 @@ The study data isn't mine. It comes from NeuroQuery and stays under its own BSD-
 - `public/data/model.json`: the model I trained on it
 - `open-data/raw/`, `open-data/data/` and `open-data/eval/browser_check.json`: the data files I used, and what I made from them
 
-The extension zip holds both license texts. The 40 sentences in `tests/unit/open40.json` are short quotes from public web pages, each with its link. They belong to their authors, not to me.
+The extension zip holds both license texts. The 40 sentences in `tests/unit/open40.json` are short quotes from public web pages, each with its link. They belong to their authors, not to me. The sentences in `open-data/real-text/` are quotes too, each with its link, author and license: CC BY for papers, CC BY-SA 4.0 for Wikipedia, public domain for NIH pages.
 
 The fonts, Epilogue and Literata, are under the SIL Open Font License. The papers and atlases behind the area centers are credited on /method.
 

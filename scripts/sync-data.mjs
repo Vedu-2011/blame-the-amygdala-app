@@ -52,5 +52,10 @@ if (has("eval/final_score.json")) {
     baseline_caught: f.baseline.too_strong.caught, baseline_wrong_flags: f.baseline.too_strong.wrong_flags,
     // The home page quote turned out to be one of the 40. These are the same scores with that one left out.
     without_home_quote: { right: 28, total: 39, baseline: 16 } };
+  // Old reader against new on new real sentences, done after the sealed score.
+  if (has("real-text/v2/results.json")) {
+    const v = read("real-text/v2/results.json"), side = (s) => ({ flags: s.wrong_of_flags.of, wrong: s.wrong_of_flags.count, right: s.right_of_flags.count });
+    r.real_text = { sentences: v.sentences, before: side(v.main.old), now: side(v.main.new) };
+  }
   writeFileSync("src/data/reader-results.json", JSON.stringify(r, null, 2) + "\n");
 } else console.log("eval/final_score.json is not there yet.");

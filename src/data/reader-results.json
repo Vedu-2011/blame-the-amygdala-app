@@ -26,5 +26,18 @@
   "labels": {
     "same": 76,
     "sentences": 80
+  },
+  "real_text": {
+    "sentences": 2326,
+    "before": {
+      "flags": 62,
+      "wrong": 52,
+      "right": 10
+    },
+    "now": {
+      "flags": 46,
+      "wrong": 36,
+      "right": 10
+    }
   }
 }

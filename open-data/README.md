@@ -9,6 +9,7 @@ Everything behind the numbers in Blame the Amygdala, so you can read it and run 
 - `data/counts.csv`: one row for each area, topic and distance.
 - `eval/final_score.json`: the 40 sealed sentences, row by row. Under `rows`: the label, what my reader said, and what the simple rule said.
 - `eval/open_score.json`: the same for the 40 sentences the reader was built with. That isn't a fair test.
+- `real-text/v2/RESULTS.md`: the newer reader against the older one on 2,326 new real sentences. Most flags there are wrong.
 
 In the plan and the results, "I" is Claude Code, the AI tool that wrote them.
 
@@ -48,10 +49,33 @@ cd open-data
 
 The released file has 469,260 rows of points. The paper counts 418,772. Without exact repeats within a study, 418,200 rows are left, and the model scores 44.0% instead of 43.9%. The answer is saved in `data/no_repeats.json`.
 
+## Real text
+
+Done after the main test, to see how the reader does on ordinary text. An AI made every label, and no person has checked them.
+
+| Folder | What it is | Flags | Wrong flags |
+|---|---|---|---|
+| `real-text/` | 1,199 sentences, the reader that got the sealed score | 38 | 25 |
+| `real-text/v2/` | 2,326 other sentences, that same reader | 62 | 52 |
+| `real-text/v2/` | the same 2,326, the reader in this repo now | 46 | 36 |
+
+I changed the rules after reading the first 1,199, so those can't score the new reader. `real-text/v2/CHANGES.md` lists each change. In each folder, `PLAN.md` was written before collecting and lists what changed later, and `RESULTS.md` has the limits.
+
+To count it all again from the saved answers and labels:
+
+```
+python3 -I open-data/real-text/analyse.py
+python3 -I open-data/real-text/recount.py
+python3 -I open-data/real-text/v2/analyse.py
+```
+
+`npm test` also runs the reader in this repo on the 2,326 sentences and checks that it gives the saved answers.
+
 ## What you can't check from here
 
 - **That the plan came first.** The dates are in the history of a private repo. There, sections 0 to 8 were committed on Dec 23, 2026 at 7:10 AM Pacific, before the counts, and haven't changed since. This public repo can't prove that, so you have my word for it.
 - **The sealed score.** The texts of those 40 sentences aren't in this folder, so you can read each row but not score it again. One of them, the iPhone line, is on the home page. The reader that was scored is an earlier version, commit `21f2052` in the public repo (the plan calls it `05049d9`, its name in the private one). Run `npm run reader` there and you get the fingerprint in `final_score.json`. Since then I changed some of the rules, so that the reader flags fewer fair sentences, and the code that writes the fairer sentence. The sealed score is for the version before that.
+- **The 80 older sentences in `real-text/v2/check80.json`.** Half of them are the sealed ones, so `check80.mjs` needs a file I don't share.
 - **The labels.** An AI session wrote them, and a second one agreed on 76 of 80. No person has checked them.
 
 The plan wasn't blind either. A rough trial earlier that day had already shown which way the answer went. The plan says this too.
@@ -60,6 +84,7 @@ The plan wasn't blind either. A rough trial earlier that day had already shown w
 
 - In the plan, my name became "the student", twice, and I added a dated note at the end about the number of points. Nothing else in it changed.
 - The second count and the sentence scorer now find their files inside this repo. The scorer also saves its rows for the open sentences.
+- In `real-text/`, commit names are the ones in this public repo, and the commands start from its top folder. One draft of the new reader was never public, so it has no name. The three scripts that read the 40 open sentences now read `eval/open_score.json`. The sentences, answers, labels and results are exact copies.
 
 ## What I left out
 
@@ -80,5 +105,6 @@ The 40 open sentences are in `tests/unit/open40.json`, each with its link.
 
 - **NeuroQuery**, BSD-3-Clause, copyright 2019 jeromedockes. License in `raw/NEUROQUERY-LICENSE.txt`. The five data files in `raw/` are exact copies from [neuroquery_data](https://github.com/neuroquery/neuroquery_data/tree/4580f86267fb7c14ac1f601e298cbed898d79f2d). Everything in `data/`, and `eval/browser_check.json`, is built from them.
 - **My code** is under the MIT License at the top of this repo. I built it with Claude Code, an AI coding tool.
+- **The sentences in `real-text/`** are not mine and not under the MIT License. `sentences.json` in each folder gives the link, author and license of every one. Papers from PubMed Central are [CC BY](https://creativecommons.org/licenses/by/4.0/), at the version each paper names. Wikipedia sentences are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). NIH pages are US government work, in the public domain unless a page says otherwise. I cut single sentences out of the pages, took out many of the reference marks, and tidied the spaces. The words are the authors'.
 
 The people behind this data haven't reviewed my work.

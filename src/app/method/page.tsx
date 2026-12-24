@@ -8,6 +8,7 @@ import readerResults from "@/data/reader-results.json";
 export const metadata: Metadata = { title: "Method", description: "Why one brain area can’t name a feeling, how the counts, the sentence rules and the model work, and where they fail." };
 
 const test = readerResults as unknown as Omit<typeof readerResults, "sealed"> & { sealed: null | { right: number; total: number; baseline: number; low: number; high: number; strong: number; caught: number; wrong_flags: number; baseline_wrong_flags: number; baseline_caught: number; without_home_quote: { right: number; total: number; baseline: number } } };
+const real = readerResults.real_text;
 const pc = (x: number) => Math.round(100 * x);
 const one = (x: number) => (100 * x).toFixed(1);
 const num = (n: number) => n.toLocaleString("en-US");
@@ -97,7 +98,8 @@ export default function Method() {
               <p>{test.sealed.total} sentences is a small test: the 95% range is {pc(test.sealed.low)}% to {pc(test.sealed.high)}%. One of them was the iPhone claim on the home page, which I had already seen. Without it the scores are {test.sealed.without_home_quote.right} and {test.sealed.without_home_quote.baseline} of {test.sealed.without_home_quote.total}.</p>
             </>
             : <p>Another 40 are sealed for one final score. It hasn’t been run yet.</p>}
-          <p>After that test I changed some rules, because it flagged too many fair sentences in real text. So the sealed score is for the version before. On 2,326 new sentences from papers, Wikipedia and NIH pages, wrong flags fell from 52 to 36, and right flags stayed at 10. <strong>Most of its flags on that kind of text are still wrong.</strong> An AI labelled those too.</p>
+          <p>After that test I changed some rules, because it flagged too many fair sentences in real text. So the {test.sealed ? `${test.sealed.right} of ${test.sealed.total}` : "sealed score"} belongs to the version before.</p>
+          <p><strong>On new real text, {real.now.wrong} of its {real.now.flags} flags were wrong.</strong> That is on {num(real.sentences)} new sentences from papers, Wikipedia and NIH pages. Before the change it was {real.before.wrong} wrong out of {real.before.flags}. Right flags stayed at {real.now.right}. An AI labelled those sentences, and no person has checked the labels.</p>
           <p>On the {test.open.total} I built it with, it gets {test.open.right}. That isn’t a fair score, because I fixed the rules by looking at them. The first version got {test.open.first_try}.</p>
           {test.sealed && <p>There are two 39s here. One is {test.open.right} right out of the {test.open.total} it was built with. The other is the {test.sealed.total} sealed sentences, minus the home page claim.</p>}
           <p>An AI labelled the sentences as too strong, fair or neither, and a second AI session agreed on {test.labels.same} of {test.labels.sentences}. No expert has checked those labels.</p>
