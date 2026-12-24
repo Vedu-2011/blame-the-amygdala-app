@@ -237,3 +237,22 @@ test("reduced motion shows the fixed sentence at once", async ({ page }) => {
   expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && Number(a.effect?.getTiming().duration) > 50).length)).toBe(0);
   expect(await page.locator(".honest-text .line").evaluateAll((l) => l.map((e) => getComputedStyle(e).opacity))).toEqual(["1", "1", "1"]);
 });
+
+test("only the pencil line moves, and the brain holds still", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const brain = () => page.locator("canvas").evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+  const before = await brain();
+  await page.mouse.move(20, 300); await page.waitForTimeout(400);
+  expect(await brain()).toBe(before);
+  // Read in the same task as the tap, so a slow machine can't miss the line being drawn.
+  const moving = await page.evaluate(async () => {
+    const seen = new Set<string>();
+    document.addEventListener("transitionrun", (e) => { if (!(e.target as Element).closest("button, a")) seen.add((e.target as Element).className); });
+    document.addEventListener("animationstart", (e) => seen.add(e.animationName));
+    [...document.querySelectorAll("button")].find((b) => b.textContent === "Fix this claim")!.click();
+    await new Promise((r) => setTimeout(r, 900));
+    return [...seen];
+  });
+  expect(moving).toEqual(["line-out"]);
+  expect(await brain()).not.toBe(before);
+});

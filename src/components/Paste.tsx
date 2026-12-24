@@ -34,8 +34,7 @@ export function Paste() {
       : `I read ${read.length} sentences. ${about.length ? "One names a brain area I can count." : "None of them names a brain area I can count."}${cut}`);
     setList(about.length ? about : read.slice(0, 1));
     if (stay) return;
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    requestAnimationFrame(() => answer.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }));
+    requestAnimationFrame(() => answer.current?.scrollIntoView({ block: "start" }));
   };
   useEffect(() => {
     const s = all.current!, typed = box.current!.value;
