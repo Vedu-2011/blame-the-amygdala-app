@@ -27,7 +27,7 @@ No language model, no API key, no account. What you paste stays in your browser.
 
 The study file lists some points more than once. I took out the exact repeats within each study and trained again: 44.0%, against 43.9%.
 
-The 42 named areas put together reach only 32.6% on those 1,244 studies, so the model's lead isn't just from using many areas at once. Only 15% of the points in them fall inside an area I count. I ran this check after the results: [`open-data/checks/all_areas.py`](open-data/checks/all_areas.py).
+The 42 named areas put together reach only 32.6% on those 1,244 studies, so the model's lead isn't just from using many areas at once. Only 15% of the points in the 1,459 test studies fall inside an area I count. I ran this check after the results: [`open-data/checks/all_areas.py`](open-data/checks/all_areas.py).
 
 The topic model was trained and tested only on studies that mention exactly one of its eight topics. Real studies are often messier.
 

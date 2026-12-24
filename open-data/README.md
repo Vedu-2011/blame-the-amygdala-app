@@ -52,6 +52,8 @@ cd open-data
 .venv/bin/python checks/no_repeats.py
 ```
 
+The released file has 469,260 rows of points. The paper counts 418,772. Without exact repeats within a study, 418,200 rows are left, and the model scores 44.0% instead of 43.9%. The answer is saved in `data/no_repeats.json`.
+
 To see if all the named areas together explain the model's lead over one area:
 
 ```
@@ -60,8 +62,6 @@ cd open-data
 ```
 
 They don't. On the 1,244 test studies with a point near a named area, the best single area gets 31.6%, all 42 together 32.6%, and the model 43.7%. The answer is saved in `data/all_areas.json`. I added this after the results.
-
-The released file has 469,260 rows of points. The paper counts 418,772. Without exact repeats within a study, 418,200 rows are left, and the model scores 44.0% instead of 43.9%. The answer is saved in `data/no_repeats.json`.
 
 ## Real text
 
