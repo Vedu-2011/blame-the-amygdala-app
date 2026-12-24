@@ -76,7 +76,7 @@ export default function Home() {
                 <i className="ring" /><i className="hit" style={{ left: `${50 + 340 * (hit.x - c.x)}%`, top: `${50 + (340 * (hit.y - c.y) * 980) / 800}%` }} /></div><b>8 mm</b>
               </div>
               <h3>Find the spot</h3>
-              <p>It reported a point {EXAMPLE.mm} mm from the amygdala’s center. Anything within {counts.mm} mm counts.</p>
+              <p>It reported a point {EXAMPLE.mm} mm from the amygdala’s center. Anything within {counts.mm} mm counts.</p>
             </li>
             <li>
               <div className="draw title" aria-hidden><p>{EXAMPLE.title.split(EXAMPLE.word)[0]}<mark>{EXAMPLE.word}</mark>{EXAMPLE.title.split(EXAMPLE.word)[1]}</p></div>

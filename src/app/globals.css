@@ -212,7 +212,7 @@ section.game { position: relative; background: var(--night); color: var(--light)
 @media (max-width: 760px) { section.game { align-items: start; padding-top: 78px; } .game-brain { position: relative; right: auto; top: 0; translate: none; margin: auto; width: min(100%, 38svh * .816); } .game .btn { min-height: 48px; } }
 
 /* Extension */
-section.ext-top { padding-top: 128px; } .ext-top .w { align-items: center; } .ext-words { grid-column: 1 / 6; display: grid; gap: 26px; justify-items: start; } .w > .ext-shot { grid-column: 6 / 13; width: 100%; height: auto; border-radius: 20px; box-shadow: var(--deep); }
+section.ext-top { padding-top: 128px; } .ext-top .w { align-items: center; } .ext-words { grid-column: 1 / 6; display: grid; gap: 26px; justify-items: start; } .w > .ext-shot { grid-column: 6 / 13; } .ext-shot img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: var(--deep); }
 .ext-top h1, .method-top h1 { font-size: var(--t5); line-height: .98; letter-spacing: -.055em; max-width: 8em; }
 .ext-page { background: var(--paper); }
 .sample { display: grid; grid-template-columns: calc((100% - 264px) / 12 * 5 + 96px) minmax(0, 1fr); gap: 20px 24px; } .sample > p { grid-column: 2; max-width: 34em; } .sample header { grid-row: 1 / span 5; } .sample header .small { margin-top: 20px; }

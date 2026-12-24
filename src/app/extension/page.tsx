@@ -12,7 +12,10 @@ export default function Extension() {
             <p>Select a sentence in any article. A note shows what studies of that area mention.</p>
             <RunHere />
           </div>
-          <img className="ext-shot" src="/ext-note.webp" width={1400} height={1216} alt="The extension running on the article below: one sentence is selected, and a note beside it shows the counts." fetchPriority="high" />
+          <picture className="ext-shot">
+            <source media="(max-width: 760px)" srcSet="/ext-note-phone.webp" width={1125} height={1236} />
+            <img src="/ext-note.webp" width={1400} height={1216} alt="The extension running on the article below: one sentence is selected, and a note beside it shows the counts." fetchPriority="high" />
+          </picture>
         </div>
       </section>
       <section className="ext-page">
