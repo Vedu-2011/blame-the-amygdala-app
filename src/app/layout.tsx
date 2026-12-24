@@ -7,7 +7,7 @@ import { Nav } from "@/components/Nav";
 
 export const metadata: Metadata = {
   title: { default: "Blame the Amygdala", template: "%s | Blame the Amygdala" },
-  description: "Fix sentences that say one brain area lit up, so someone felt something. Counts from published brain-scan studies.",
+  description: "A brain area lit up, so someone felt something? See what published brain-scan studies with a result there really mention.",
 };
 export const viewport: Viewport = { themeColor: "#ffc4bc" };
 

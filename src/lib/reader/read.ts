@@ -1,26 +1,17 @@
+import { findAll, NICK_AREA, NICKNAME, OTHER_AREA } from "./find";
 import type { Hit, Lexicon, Reading, Span, Verdict } from "./types";
 
 /**
+ * RETIRED. The site and the extension do not use this: most of its flags on real text were wrong.
+ * It stays here so the test results on /method can be run again (tests/unit/real-text.test.ts).
+ *
  * The sentence reader. Plain rules, no language model, no network.
  * The question it answers: does the sentence go from "this area was active" to "so they felt X"?
  * Going from a known feeling or task to the area is the direction studies actually test.
  */
 
-const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\?[\s-]+/g, "[\\s-]+");
 const all = (re: RegExp, text: string): Span[] =>
   [...text.matchAll(new RegExp(re.source, "gi"))].map((m) => ({ start: m.index, end: m.index + m[0].length }));
-
-// "fear center": a nickname that already contains the leap.
-const NICKNAME =
-  /\b(?:brain(?:['’]s)?\s+)?(?:(?:own|so-called)\s+)?["“'‘]?(fear|pleasure|reward|love|pain|disgust|empathy|anger|memory|language|emotion(?:al)?|addiction|happiness|anxiety)[\s-]+(?:cent(?:er|re)s?|hubs?|spots?|headquarters)\b["”'’]?/;
-const NICK_AREA: Record<string, string[]> = {
-  fear: ["amygdala"], anxiety: ["amygdala"], anger: ["amygdala"], emotion: ["amygdala"], emotional: ["amygdala"],
-  pleasure: ["nucleus accumbens", "ventral striatum"], reward: ["nucleus accumbens", "ventral striatum"],
-  addiction: ["nucleus accumbens", "ventral striatum"], happiness: ["nucleus accumbens", "ventral striatum"],
-  love: ["insula", "anterior insula"], disgust: ["insula", "anterior insula"],
-  pain: ["insula", "anterior insula"], empathy: ["insula", "anterior insula"],
-  memory: ["hippocampus"], language: ["broca's area", "inferior frontal gyrus"],
-};
 
 const ACT =
   /\b(?:lit|lights?|lighting|lighted)(?:\s+\w+){0,2}?\s+up\b|\b(?:light|lit)\s+(?=the\b)|\b(?:hyper|over|re)?-?(?:activ(?:e|ity|ities|ation|ations|ated|ates|ate|ating)|engag(?:e|es|ed|ing)|recruit(?:s|ed)?|fir(?:es|ed|ing)(?:\s+up)?|respon(?:d|ds|ded|se|ses|ding)|react(?:s|ed|ion|ions)?|spik(?:e|es|ed)|surg(?:e|es|ed)|ignit(?:es|ed)|switch(?:es|ed) on|turn(?:s|ed) on|kick(?:s|ed) in|blood flow|trigger(?:s|ed)?|stimulat(?:es|ed)|flar(?:es|ed)|glow(?:s|ed)?|buzz(?:es|ed|ing)?)\b/;
@@ -64,9 +55,6 @@ const MAYBE = /\b(?:may|might|could|possibly|perhaps|one\s+possib\w+|among\s+oth
 const STRUCTURE =
   /\b(?:larger|bigger|smaller|thicker|thinner|shr[aiu]nk\w*|shrinks?|grew|grows?|volume|size|gr[ae]y\s+matter|white\s+matter|structure|shaped?|located|lies|sits|tissue|lesions?|damage[ds]?|removed|surgery|injur\w+|tumou?rs?|neurons?|cells|receptors?|mice|mouse|rats?|monkeys?|stroke|connect(?:ion|ions|ivity)|wired|wiring|implant\w*|electrodes?)\b/;
 const BRAIN = /\b(?:brains?|cortex|cortical|neural|neuro\w*|f?MRI|scans?|scanners?|lobes?|gyrus|sulcus|subcortical)\b/;
-const OTHER_AREA =
-  /\b(?:zona incerta|habenula|claustrum|(?:[a-z-]+\s+){0,2}(?:cortex|gyrus|sulcus|lobule|lobes?|nucleus|nuclei|striatum|thalamus|colliculus|cerebell\w+|brainstem|junction))\b/;
-
 // "The amygdala controls fear" gives an area the whole job. "Plays a part in" does not.
 const WHOLE_JOB = /\b(?:responsible\s+for|in\s+charge\s+of|the\s+seat\s+of|(?:is|are)\s+where\s+(?:we|you)|(?:is|are)\s+where\s+(?=(?:\w+\s+){1,3}(?:lives?|resides?|happens?|(?:is|are)\s+(?:stored|made)|comes?\s+from)\b)|controls?|governs?|generates?|produces?|houses?)\b/;
 // "Fear memories are stored in the amygdala."
@@ -89,19 +77,6 @@ const STATE =
 // "the anterior cingulate, a part of the brain that processes X, ..."
 const ASIDE = /,\s*(?:a|an|the)\s+(?:part|area|region)\s+(?:of\s+the\s+brain\s+)?(?:that|which|associated|linked|tied|known|responsible)\b/;
 const asideEnd = (text: string, from: number) => { const n = text.slice(from + 1).search(/[,.;)]/); return n < 0 ? text.length : from + 1 + n; };
-
-export function findAll(text: string, entries: { id: string; words: string[] }[]): Hit[] {
-  const hits: Hit[] = [];
-  for (const e of entries)
-    for (const w of e.words)
-      for (const m of text.matchAll(new RegExp(`(?<![\\w-])${esc(w)}(?![\\w])`, "gi")))
-        hits.push({ id: e.id, start: m.index, end: m.index + m[0].length, text: m[0] });
-  // Longest match wins where two overlap ("anterior insula" beats "insula").
-  hits.sort((a, b) => b.end - b.start - (a.end - a.start) || a.start - b.start);
-  const kept: Hit[] = [];
-  for (const h of hits) if (!kept.some((k) => h.start < k.end && k.start < h.end)) kept.push(h);
-  return kept.sort((a, b) => a.start - b.start);
-}
 
 export function read(raw: string, lex: Lexicon): Reading {
   const text = raw.slice(0, 1200);

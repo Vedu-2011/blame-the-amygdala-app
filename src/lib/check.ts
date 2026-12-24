@@ -1,28 +1,11 @@
+/** RETIRED with the reader. The site uses lookup.ts. Kept so the old test results can be run again. */
 import { lexicon } from "./counts";
 import { fix, type Fix } from "./rewrite";
 import { read } from "./reader/read";
+import { sentences } from "./sentences";
 import type { Reading } from "./reader/types";
 
 export type Checked = { text: string; start: number; reading: Reading; fix: Fix | null };
-
-const ABBR = /(?:\b(?:Dr|Mr|Mrs|Ms|Prof|St|vs|etc|e\.g|i\.e|U\.S|U\.K|No|Jr|Sr|Inc|al)|\b[A-Z])\.$/;
-
-export function sentences(text: string): { text: string; start: number }[] {
-  const out: { text: string; start: number }[] = [];
-  let from = 0;
-  const push = (to: number) => {
-    const s = text.slice(from, to), lead = s.length - s.trimStart().length;
-    if (s.trim()) out.push({ text: s.trim(), start: from + lead });
-    from = to;
-  };
-  for (const m of text.matchAll(/[.!?…]+["”’)\]]*(?=\s)|\n+/g)) {
-    const end = m.index + m[0].length;
-    if (m[0] === "." && ABBR.test(text.slice(from, end))) continue;
-    push(end);
-  }
-  push(text.length);
-  return out;
-}
 
 const CARRIES_ON = /^(?:so\b|therefore|thus|in short|in other words|(?:that|this|it|which) (?:means?|proves?|shows?|suggests?|tells us|is why)|that[’']s why|the (?:conclusion|result|verdict)\b)/i;
 

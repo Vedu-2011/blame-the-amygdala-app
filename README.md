@@ -1,15 +1,17 @@
 # Blame the Amygdala
 
-Paste a sentence that blames one brain area for a feeling. It says whether the sentence goes too far, and rewrites it with counts from 13,459 published brain-scan studies.
+Paste a sentence that blames one brain area for a feeling. It shows how many published brain-scan studies with a result there really mention that feeling, out of 13,459, and gives you a fair sentence to copy.
 
-"The amygdala lit up, so they were afraid" reads a scan backwards. Scientists call that reverse inference. A study near the amygdala mentions fear, threat or anxiety 23% of the time, against 8.8% of all studies. So it's a real clue, and 77% never mention it. Every rewrite gives both halves.
+"The amygdala lit up, so they were afraid" reads a scan backwards. Scientists call that reverse inference. A study near the amygdala mentions fear, threat or anxiety 23% of the time, against 8.8% of all studies. So it's a real clue, and 77% never mention it. Every fair sentence gives both halves.
+
+It doesn't say whether your sentence is right. I tried automatic flags, most were wrong, so I took them out.
 
 ## What's here
 
-- **Home:** a famous 2011 claim gets fixed, then you fix your own.
+- **Home:** a famous 2011 claim gets fixed, then you look up your own.
 - **Guess the study:** a real study's points light up. You guess the topic, then a trained model guesses, in your browser.
-- **Chrome extension:** click it on a page. It marks brain claims and shows the honest sentence beside each.
-- **/method:** how it counts, how it reads a sentence, the test results, and the limits.
+- **Chrome extension:** click it, then select a sentence about the brain. A note shows the counts and the fair sentence. It marks nothing by itself.
+- **/method:** how it counts, how it looks up a sentence, the flags I took out, the test results, and the limits.
 
 No language model, no API key, no account. What you paste stays in your browser.
 
@@ -19,11 +21,15 @@ No language model, no API key, no account. What you paste stays in your browser.
 |---|---|---|
 | Topic model, 1,459 unseen studies | 43.9% right | 19.7% for always saying "memory" |
 | Topic model, the 1,244 of them with a point near a named area | 43.7% right | 31.6% from the best single area |
-| Sentence reader before its last rule change, 40 sealed sentences, scored once | 29 right | 17 for flagging any sentence with an area and a feeling |
+| Automatic flags (taken out), first version, 40 sealed sentences, scored once | 29 right | 17 for flagging any sentence with an area and a feeling |
 
 The study file lists some points more than once. I took out the exact repeats within each study and trained again: 44.0%, against 43.9%.
 
 The topic model was trained and tested only on studies that mention exactly one of its eight topics. Real studies are often messier.
+
+### The flags I took out
+
+An earlier version read each sentence and flagged the ones it thought went too far. These are its tests. The site and the extension no longer use it. The code stays in `src/lib/reader/` so the tests can be run again.
 
 The simple check caught 9 of the 13 sentences that were too strong, and the reader caught 8. But the simple check wrongly flagged 19 others, against 3, and it can never answer "fair".
 
@@ -50,9 +56,11 @@ npm start                         # http://localhost:3180
 `npm start` keeps running, so open a second terminal in the same folder for the tests:
 
 ```
-npm test         # reader, counts, and the model on all 80 studies
+npm test         # lookup, counts, the old flags, and the model on all 80 studies
 npm run e2e      # the site and the extension in the test browser
 ```
+
+If port 3180 is taken, put `PORT=3181` in front of `npm start` and `npm run e2e`.
 
 The plan, the counting and training scripts, and the row-by-row sentence scores are in [`open-data/`](open-data/README.md), with how to run them again. `npm run data` copies the numbers from there into the app. The copies are already here, so you can skip it.
 

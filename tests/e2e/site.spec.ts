@@ -71,30 +71,55 @@ test("coming back to the front page shows the claim unfixed again", async ({ pag
   expect(await page.evaluate(() => (window as any).same)).toBe(true);
 });
 
-test("a pasted sentence is fixed and nothing leaves the browser", async ({ page }) => {
+test("a pasted sentence is looked up and nothing leaves the browser", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   const sent: string[] = []; page.on("request", (r) => sent.push(r.url()));
   await page.getByLabel(/Paste a sentence/).fill("The amygdala lit up, so the voters were afraid of the candidate.");
-  await page.getByRole("button", { name: "Check it" }).click();
-  await expect(page.locator(".results")).toContainText(/too strong/i);
+  await page.getByRole("button", { name: "Look it up" }).click();
+  await expect(page.locator(".results")).toContainText("% mention fear, threat or anxiety");
   await expect(page.locator(".results")).toContainText(area("amygdala").lit.toLocaleString("en-US"));
   await page.waitForTimeout(500);
   expect(sent).toEqual([]);
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, ""]);
   await page.getByLabel(/Paste a sentence/).fill("");
-  await page.getByRole("button", { name: "Check it" }).click();
+  await page.getByRole("button", { name: "Look it up" }).click();
   await expect(page.getByText("Paste a sentence first.")).toBeVisible();
 });
 
-test("the fair and the off-topic sentences are left alone", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: /A fair one/ }).click();
-  await expect(page.locator(".results")).toContainText(/fair as written/i);
+test("it counts for every area named, says when there is nothing to count, and never judges", async ({ page, context, baseURL }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: baseURL });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const out = page.locator(".results");
+  await page.getByRole("button", { name: /Two areas/ }).click();
+  await expect(out.locator(".result")).toHaveCount(2);
+  await expect(out.locator(".quote")).toHaveCount(1);
+  await out.getByRole("button", { name: "Copy the sentence" }).first().click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await out.locator(".honest-text").first().innerText());
+  await noSideways(page);
+  await page.getByRole("button", { name: /A nickname/ }).click();
+  await expect(out).toContainText("my best guess");
   await page.getByRole("button", { name: /No area named/ }).click();
-  await expect(page.locator(".results")).toContainText(/can.t tell/i);
-  await page.getByLabel(/Paste a sentence/).fill("The bakery on the corner opens at seven.");
-  await page.getByRole("button", { name: "Check it" }).click();
-  await expect(page.locator(".results")).toContainText(/not this kind/i);
+  await expect(out).toContainText("Nothing to count here");
+  await page.getByLabel(/Paste a sentence/).fill("When volunteers looked at fearful faces, their amygdala became more active.");
+  await page.getByRole("button", { name: "Look it up" }).click();
+  await expect(out).toContainText("% mention fear, threat or anxiety");
+  expect(await page.locator("body").innerText()).not.toMatch(/too strong|too far|fair as written/i);
+});
+
+test("the extension page's button shows a note for a selected sentence, then the next one", async ({ page }) => {
+  const bad = watch(page);
+  await page.goto("/extension/", { waitUntil: "networkidle" });
+  const go = page.getByRole("button", { name: "Try it on this page" }), note = page.locator(".note");
+  await go.click();
+  await expect(note).toContainText("nucleus accumbens");
+  await expect(note).toBeInViewport();
+  await page.evaluate(() => scrollTo(0, 0));
+  await go.click();
+  await expect(note).toContainText("% mention fear, threat or anxiety");
+  await expect(note).toHaveCount(1);
+  await page.locator(".bar").getByRole("button", { name: "Clear" }).click();
+  await expect(note).toHaveCount(0);
+  expect(bad).toEqual([]);
 });
 
 test("guess the study: you, then the model, then the next one", async ({ page }) => {
@@ -123,8 +148,8 @@ for (const path of ["/", "/guess/", "/method/", "/extension/"])
     await clean(page); await noSideways(page);
     if (path === "/") {
       await page.getByRole("button", { name: "Fix this claim" }).click();
-      await page.getByRole("button", { name: /A leap/ }).click();
-      await expect(page.locator(".results")).toContainText(/too strong/i);
+      await page.getByRole("button", { name: /A feeling/ }).click();
+      await expect(page.locator(".results")).toContainText("never mention it.");
       await clean(page);
     }
     expect(bad).toEqual([]);

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { check, headline } from "@/lib/check";
 import { counts, halves } from "@/lib/counts";
-import { compareLine, whyLine } from "@/lib/rewrite";
+import { whyLine } from "@/lib/rewrite";
+import { compareLine } from "@/lib/words";
 import open40 from "./open40.json";
 import first20 from "./first20.json";
 

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { bothHalves } from "@/lib/rewrite";
+import { bothHalves } from "@/lib/words";
 import { halves } from "@/lib/counts";
 import { Brain } from "./Brain";
 import { Copy } from "./Copy";
@@ -45,7 +45,7 @@ export function Hero() {
             <p className="small">The claim: Martin Lindstrom, The New York Times, 2011. Shortened; the full passage is below.</p>
             <div className="row">
               <Copy text={`${kept} ${odds} ${rest}`} />
-              <a className="btn quiet" href="#yours">Fix your own</a>
+              <a className="btn quiet" href="#yours">Look up your own</a>
             </div>
           </div>
         )}

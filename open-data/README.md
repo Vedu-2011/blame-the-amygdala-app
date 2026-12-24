@@ -9,6 +9,7 @@ Everything behind the numbers in Blame the Amygdala, so you can read it and run 
 - `data/counts.csv`: one row for each area, topic and distance.
 - `eval/final_score.json`: the 40 sealed sentences, row by row. Under `rows`: the label, what my reader said, and what the simple rule said.
 - `eval/open_score.json`: the same for the 40 sentences the reader was built with. That isn't a fair test.
+- The reader is no longer used. The site and the extension now only look a sentence up. These tests are why.
 - `real-text/v2/RESULTS.md`: the newer reader against the older one on 2,326 new real sentences. Most flags there are wrong.
 
 In the plan and the results, "I" is Claude Code, the AI tool that wrote them.

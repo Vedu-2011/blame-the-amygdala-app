@@ -5,9 +5,9 @@ import { TOPIC } from "@/lib/model";
 import results from "@/data/model-results.json";
 import readerResults from "@/data/reader-results.json";
 
-export const metadata: Metadata = { title: "Method", description: "Why one brain area can’t name a feeling, how the counts, the sentence rules and the model work, and where they fail." };
+export const metadata: Metadata = { title: "Method", description: "Why one brain area can’t name a feeling, how the counts, the sentence lookup and the model work, and where they fail." };
 
-const test = readerResults as unknown as Omit<typeof readerResults, "sealed"> & { sealed: null | { right: number; total: number; baseline: number; low: number; high: number; strong: number; caught: number; wrong_flags: number; baseline_wrong_flags: number; baseline_caught: number; without_home_quote: { right: number; total: number; baseline: number } } };
+const test = readerResults as unknown as { sealed: { right: number; total: number; baseline: number; strong: number; caught: number; wrong_flags: number } };
 const real = readerResults.real_text;
 const pc = (x: number) => Math.round(100 * x);
 const one = (x: number) => (100 * x).toFixed(1);
@@ -79,30 +79,16 @@ export default function Method() {
       </section>
 
       <section className="method pink" id="sentences">
-        <h2>How it reads a sentence</h2>
+        <h2>How it looks up a sentence</h2>
         <div className="prose">
-          <p>Plain rules, no language model. They find the area, the feeling and which way the sentence runs. Then they give one of four answers.</p>
-          <dl className="answers">
-            <dt>Too strong</dt><dd>It goes from the area to the feeling, or calls the area the place for one feeling.</dd>
-            <dt>Fair as written</dt><dd>It goes from the feeling to the area, or says the area plays a part.</dd>
-            <dt>Not this kind of claim</dt><dd>It names an area but doesn’t tie it to a feeling or ability.</dd>
-            <dt>Can’t tell</dt><dd>The area is too big, unknown, or the sentence could go either way.</dd>
-          </dl>
-          <p>The rules run on your device. What you paste is never sent or saved.</p>
-          <h3>Does it work?</h3>
-          <p>I tested it on real sentences from public web pages.</p>
-          {test.sealed
-            ? <>
-              <p><strong>On {test.sealed.total} sentences kept sealed until the first rules were finished, it got {test.sealed.right} right.</strong> A simple check, which flags any sentence naming both an area and a feeling, got {test.sealed.baseline}.</p>
-              <p>It caught {test.sealed.caught} of the {test.sealed.strong} sentences that were too strong, and wrongly flagged {test.sealed.wrong_flags} others. The simple check caught {test.sealed.baseline_caught}, but wrongly flagged {test.sealed.baseline_wrong_flags}. It can never answer “fair as written”, so it can’t get those right.</p>
-              <p>{test.sealed.total} sentences is a small test: the 95% range is {pc(test.sealed.low)}% to {pc(test.sealed.high)}%. One of them was the iPhone claim on the home page, which I had already seen. Without it the scores are {test.sealed.without_home_quote.right} and {test.sealed.without_home_quote.baseline} of {test.sealed.without_home_quote.total}.</p>
-            </>
-            : <p>Another 40 are sealed for one final score. It hasn’t been run yet.</p>}
-          <p>After that test I changed some rules, because it flagged too many fair sentences in real text. So the {test.sealed ? `${test.sealed.right} of ${test.sealed.total}` : "sealed score"} belongs to the version before.</p>
-          <p><strong>On new real text, {real.now.wrong} of its {real.now.flags} flags were wrong.</strong> That is on {num(real.sentences)} new sentences from papers, Wikipedia and NIH pages. Before the change it was {real.before.wrong} wrong out of {real.before.flags}. Right flags stayed at {real.now.right}. An AI labelled every flagged sentence and a random 150, and no person has checked the labels.</p>
-          <p>On the {test.open.total} I built it with, it gets {test.open.right}. That isn’t a fair score, because I fixed the rules by looking at them. The first version got {test.open.first_try}.</p>
-          {test.sealed && <p>There are two 39s here. One is {test.open.right} right out of the {test.open.total} it was built with. The other is the {test.sealed.total} sealed sentences, minus the home page claim.</p>}
-          <p>An AI labelled those first {test.labels.sentences} sentences as too strong, fair or neither, and a second AI session agreed on {test.labels.same} of {test.labels.sentences}. No expert has checked those labels.</p>
+          <p>Plain word lists, no language model. They find the brain area in your sentence, and the feeling or ability it names. Then I show how many studies with a result there mention it, next to all studies.</p>
+          <p>It doesn’t say whether your sentence is right. It shows the words it picked, so you can see when it picked the wrong ones. A nickname like “fear center” is a guess at the area, and it says so.</p>
+          <p>The lookup runs on your device. What you paste is never sent or saved.</p>
+          <h3>What I took out</h3>
+          <p><strong>I tried automatic flags. Most were wrong, so I took them out.</strong> An earlier version read each sentence and marked the ones it thought went too far.</p>
+          <p>I ran it on {num(real.sentences)} new sentences from papers, Wikipedia and NIH pages. It flagged {real.now.flags}, and {real.now.wrong} of those flags were wrong. The version before that was wrong on {real.before.wrong} of {real.before.flags}. Both got the same {real.now.right} right.</p>
+          <p>An earlier test looked better. On {test.sealed.total} sentences kept sealed until the first rules were finished, it got {test.sealed.right} right, against {test.sealed.baseline} for flagging any sentence with an area and a feeling. But it caught only {test.sealed.caught} of the {test.sealed.strong} that went too far, and wrongly flagged {test.sealed.wrong_flags}. One of the {test.sealed.total} was the iPhone claim on the home page, which I had already seen. I changed some rules after that test, so its score belongs to the first version.</p>
+          <p>An AI wrote the labels in both tests, and no person has checked them.</p>
         </div>
       </section>
 
@@ -149,7 +135,7 @@ export default function Method() {
           <li><a href="https://doi.org/10.7554/eLife.53385">Dockès and colleagues, 2020</a>. NeuroQuery, the study data. <a href="/data/NEUROQUERY-LICENSE.txt">BSD-3 license</a>.</li>
           <li><a href="https://doi.org/10.1016/j.tics.2005.12.004">Poldrack, 2006</a>. Can cognitive processes be inferred from neuroimaging data?</li>
           <li><a href="https://doi.org/10.1016/j.neuron.2011.11.001">Poldrack, 2011</a>. From reverse inference to large-scale decoding.</li>
-          <li><a href="https://doi.org/10.1038/nmeth.1635">Yarkoni and colleagues, 2011</a>. Neurosynth did this kind of counting and guessing first. My part is the sentence check and the rewrite.</li>
+          <li><a href="https://doi.org/10.1038/nmeth.1635">Yarkoni and colleagues, 2011</a>. Neurosynth did this kind of counting and guessing first. My part is the sentence lookup and the fair sentence.</li>
           <li><a href="https://doi.org/10.1016/j.neuroimage.2019.116189">Rolls and colleagues, 2020</a>. The AAL3 atlas, for area centers. The hypothalamus comes from <a href="https://doi.org/10.1038/sdata.2018.63">Pauli and colleagues, 2018</a>, and the temporoparietal junction from <a href="https://doi.org/10.1371/journal.pone.0075468">Dufour and colleagues, 2013</a>.</li>
           <li>The 2011 iPhone claim, <a href="https://talyarkoni.org/blog/2011/10/01/the-new-york-times-blows-it-big-time-on-brain-imaging/">as quoted by Tal Yarkoni</a>, and the scientists’ letter, <a href="https://www.research-live.com/article/news/lindstrom-brain-science-claims-unsupported/id/4006159">as reported by Research Live</a>.</li>
         </ul>

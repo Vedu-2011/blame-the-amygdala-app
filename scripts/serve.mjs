@@ -1,4 +1,4 @@
-// Serves out/ on port 3180 with the same headers as the live site. For tests and local looks.
+// Serves out/ on port 3180 (or PORT) with the same headers as the live site. For tests and local looks.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -14,4 +14,4 @@ createServer(async (q, r) => {
   for (const h of rules) r.setHeader(h.key, h.value);
   r.writeHead(code, { "content-type": type[extname(file)] ?? "application/octet-stream" });
   r.end(body);
-}).listen(3180, () => console.log("http://localhost:3180"));
+}).listen(Number(process.env.PORT ?? 3180), function () { console.log(`http://localhost:${this.address().port}`); });
