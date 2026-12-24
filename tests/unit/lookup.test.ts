@@ -152,6 +152,29 @@ describe("what it says", () => {
   });
 });
 
+/** Sentences a fresh reader used to break the lookup on Dec 24. */
+describe("sentences that used to get a wrong answer", () => {
+  it.each([
+    "The pre-supplementary motor area handles decisions.", "Cingulate motor areas respond to pain.", "Visual area V4 processes color.", "The secondary visual areas respond to faces.",
+    "Secondary somatosensory cortex responds to pain.", "The cerebellar vermis helps with balance.", "The middle temporal cortex (MT) responds to moving dots.",
+    "Tones were played at 70 dB SPL during the scan.", "A herniated disc at S1 causes pain.", "Free fatty acid (FFA) levels rose after a meal.", "Children with SMA struggle to walk.", "The new M1 chip moves data faster.",
+    "The region controls movement of goods, and brain drain hurts it.", "These parts control movement in a robot inspired by the brain.", "The part of the brain that controls eye movements lit up.",
+    "Responses to visual and auditory stimuli across areas were weak.",
+  ])("picks no area: %s", (t) => expect(found(t)).toEqual([]));
+  it.each([
+    ["In a landmark study, the amygdala lit up.", "amygdala"], ["Nobel Prize-winning work mapped the hippocampus.", "hippocampus"], ["Dr. Tania Singer found that the insula lit up.", "insula"],
+    ["The orbitofrontal cortex sits just above the eyes.", "orbitofrontal cortex"], ["In awake monkeys, the amygdala lit up.", "amygdala"], ["Don't forget that the insula does many jobs.", "insula"],
+    ["Neurons feeding information to the amygdala lit up.", "amygdala"], ["The word amygdala comes from the Greek for almond.", "amygdala"],
+  ])("finds no feeling or ability: %s", (t, area) => expect(found(t)).toEqual([`${area} / -`]));
+  it.each([
+    ["The hippocampus is near the amygdala, which processes fear.", "amygdala / fear_anxiety"], ["The hippocampus sends signals to the amygdala, which triggers fear.", "amygdala / fear_anxiety"],
+    ["The amygdala and the cingulate cortex handle fear and anger.", "amygdala / fear_anxiety"], ["The right pars opercularis is key for impulse control.", "right inferior frontal gyrus / self_control"],
+    ["The anterior cingulate cortex, part of the cingulate cortex, processes pain.", "anterior cingulate cortex / pain"], ["The SMA, a brain region, handles movement.", "supplementary motor area / movement"],
+    ["The part of the brain that handles sight lit up.", "primary visual cortex / vision"],
+  ])("puts the right one first: %s", (t, first) => expect(found(t)[0]).toBe(first));
+  it("drops what the sentence says it is not linked to", () => expect(found("The amygdala is linked to fear, not to memory.")).toEqual(["amygdala / fear_anxiety"]));
+});
+
 /** The old flags must not come back by accident, not even as code nobody sees. */
 describe("the shipped files", () => {
   const js = (d: string): string[] => (existsSync(d) ? readdirSync(d, { recursive: true, encoding: "utf8" }).filter((f) => /\.(?:js|html)$/.test(f)).map((f) => join(d, f)) : []);

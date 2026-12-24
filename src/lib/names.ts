@@ -20,7 +20,7 @@ export const SAME: Words = {
   vmpfc: ["ventromedial pfc", "ventromedial prefrontal", "ventral medial prefrontal"],
   dmpfc: ["dorsomedial pfc", "dorsomedial prefrontal", "dorsal medial prefrontal cortex"],
   ofc: ["orbitofrontal cortices", "orbito-frontal cortex", "orbital prefrontal cortex"],
-  dlpfc: ["dorsolateral pfc", "dorsolateral prefrontal cortices", "dorso-lateral prefrontal cortex", "middle frontal gyrus"],
+  dlpfc: ["dorsolateral pfc", "dorsolateral prefrontal cortices", "dorso-lateral prefrontal cortex", "dorsal lateral prefrontal cortex", "middle frontal gyrus"],
   broca: ["broca's region", "broca’s region", "broca region", "left ifg", "left inferior frontal cortex", "left inferior frontal", "left inferior frontal gyri", "brocas area"],
   ifg_right: ["right ifg", "right inferior frontal"],
   wernicke: ["wernicke's region", "wernicke’s region", "wernickes area", "left posterior superior temporal gyrus"],
@@ -46,17 +46,32 @@ export const SAME: Words = {
   hypothalamus: ["hypothalami"],
   vta: ["ventral tegmental"],
   substantia_nigra: ["nigral", "substantia nigra pars compacta"],
-  cerebellum: ["cerebella", "cerebellar cortex", "cerebellar vermis"],
+  cerebellum: ["cerebella", "cerebellar cortex"],
 };
 
 /** Short forms, matched with their capitals. The ones other fields use too also need a brain word nearby. */
 export const SHORT: Record<string, RegExp> = {
-  visual_primary: /\bV1\b/g, somatosensory: /(?<!\b(?:Fig|Figs|Figure|Figures|Table|Tables|Text|Movie|Video|File|Data|Appendix|and|to)\.?\s)\bS1\b/g,
-  auditory: /\bA1\b(?=[^.]*(?:audit|sound|hear|tone))|(?<=(?:audit|sound|hear|tone)[^.]*)\bA1\b/g, motor: /\bM1\b(?=[^.]*(?:motor|mov))|(?<=(?:motor|mov)[^.]*)\bM1\b/g,
-  sma: /\b(?:pre-?)?SMA\b/g, occipital_outer: /\bLOC\b(?=[^.]*(?:object|shape|visual|occipital))/g, fusiform: /\bFFA\b/g, accumbens: /\bNAcc?\b/g,
+  visual_primary: /\bV1\b/g, somatosensory: /(?<!\b(?:Fig|Figs|Figure|Figures|Table|Tables|Text|Movie|Video|File|Data|Appendix|and|to)\.?\s)\bS1\b(?!\s+(?:nerve|root|vertebra|dis[ck]))/g,
+  auditory: /\bA1\b(?=[^.]*(?:audit|sound|hear|tone))|(?<=(?:audit|sound|hear|tone)[^.]*)\bA1\b/g, motor: /\bM1\b(?!\s+(?:chips?|Macs?|Pro|Max|processors?|macrophages?|receptors?))(?=[^.]*(?:motor|mov))|(?<=(?:motor|mov)[^.]*)\bM1\b/g,
+  sma: /(?<!pre-?)\bSMA\b/gi, occipital_outer: /\bLOC\b(?=[^.]*(?:object|shape|visual|occipital))/g, fusiform: /\bFFA\b/g, accumbens: /\bNAcc?\b/g,
   cingulate_mid: /\bMCC\b/g, acc_upper: /\bdACC\b/g, acc_front: /\b(?:pgACC|rACC)\b/g, acc_lower: /\bsgACC\b/g, dlpfc: /\bDL-?PFC\b/gi, tpj: /\brTPJ\b/g,
-  temporal_sup: /\bp?STG\b/g, parietal_inf: /\bIPL\b/g, parietal_sup: /\bSPL\b/g, vta: /\bVTA\b/g, substantia_nigra: /\bSNc\b/g,
+  temporal_sup: /\bp?STG\b/g, parietal_inf: /\bIPL\b/g, parietal_sup: /(?<!\bdB\s*)\bSPL\b/g, vta: /\bVTA\b/g, substantia_nigra: /\bSNc\b/g,
 };
+
+/** Short forms with a common second meaning: a muscle disease, a fatty acid, a bone in the back. They count only next to a word about the brain. */
+export const SHORT_NEEDS_BRAIN = /^(?:S1|SMA|FFA|SPL|IPL|VTA|NAcc?|MCC|p?STG|SNc|M1)$/i;
+export const BRAIN_WORD = /\b(?:brains?|neuro\w*|neural|neurons?|cort(?:ex|ices|ical)|gyrus|gyri|parietal|midbrain|f?MRI|dopamin\w*|activat\w*|(?:lit|lights?)\s+up)\b/i;
+
+/** A counted name inside a longer one that is a different place: "cingulate motor area", "visual area V4". [the area, the name, what comes before, what comes after] */
+export const LONGER: [string, RegExp, RegExp | null, RegExp | null][] = [
+  ["motor", /^motor/i, /\b(?:cingulate|supplementary|pre-?supplementary|pre-?motor|secondary|second|higher|frontal|eye|speech)[\s-]+$/i, null],
+  ["visual_primary", /^visual/i, /\b(?:secondary|second|higher|higher-order|higher-level|associative|association|other|lateral|ventral|dorsal|motion|parietal|temporal)[\s-]+$/i, /^\s*[,(]?\s*(?:areas?\s+)?(?:h?V[2-8]|MT|MST)\b/],
+  ["somatosensory", /^somatosensory/i, /\b(?:secondary|second|associative|association)\s+$/i, null],
+  ["temporal_mid", /^middle temporal/i, null, /^\s*[,(]?\s*(?:areas?\b|visual\b|MT\b|V5\b)/],
+  ["dlpfc", /^lateral prefrontal/i, /\b(?:ventral|ventro|anterior|rostral|inferior)[\s-]+$/i, null],
+  ["part", /^lateral prefrontal/i, /\b(?:ventral|ventro|anterior|rostral|inferior)[\s-]+$/i, null],
+  ["cerebellum", /^cerebell/i, null, /^\s+vermis\b/i],
+];
 
 /** Smaller places that sit inside an area that is counted. The answer says so. */
 export const INSIDE: Words = {
@@ -68,13 +83,13 @@ export const INSIDE: Words = {
   somatosensory: ["barrel cortex"],
   fusiform: ["visual word form area"],
   cingulate_back: ["retrosplenial cortex", "retrosplenial"],
-  cerebellum: ["vestibulo-cerebellum", "vestibulocerebellum", "cerebellar peduncle", "cerebellar peduncles", "purkinje cells", "purkinje cell"],
+  cerebellum: ["cerebellar peduncle", "cerebellar peduncles", "purkinje cells", "purkinje cell"],
 };
 
 /** Bigger places whose main parts are counted. The answer looks up the parts, and says they are parts. "unclear" ones have parts that do different things, so none is picked. */
 export const HOLDS: { words: string[]; parts: string[]; sides?: boolean; unclear?: boolean }[] = [
   { words: ["occipital lobe", "occipital lobes", "occipital cortex", "occipital cortices", "occipital regions", "occipital areas"], parts: ["visual_primary", "occipital_outer"] },
-  { words: ["inferior frontal gyrus", "inferior frontal cortex", "inferior frontal gyri", "ventrolateral prefrontal cortex", "ventrolateral prefrontal", "vlpfc", "pars opercularis", "pars triangularis"], parts: ["broca", "ifg_right"], sides: true },
+  { words: ["inferior frontal gyrus", "inferior frontal cortex", "inferior frontal gyri", "ventrolateral prefrontal cortex", "ventrolateral prefrontal", "vlpfc", "ventral lateral prefrontal cortex", "ventral lateral prefrontal", "ventro-lateral prefrontal cortex", "pars opercularis", "pars triangularis"], parts: ["broca", "ifg_right"], sides: true },
   { words: ["medial prefrontal cortex", "medial prefrontal cortices", "medial prefrontal", "medial pfc", "mpfc"], parts: ["vmpfc", "dmpfc"] },
   { words: ["cingulate cortex", "cingulate gyrus", "cingulate cortices"], parts: ["acc", "cingulate_mid", "cingulate_back"], unclear: true },
   { words: ["medial temporal lobe", "medial temporal lobes", "medial temporal cortex", "medial temporal areas", "medial temporal regions", "medial temporal"], parts: ["hippocampus", "parahippocampal"] },
@@ -95,24 +110,28 @@ export const NEAR: { words: string[]; parts: string[]; beside?: boolean }[] = [
   { words: ["midbrain", "mesencephalon"], parts: ["vta", "substantia_nigra"] },
   { words: ["reward system", "reward systems", "reward circuit", "reward circuits", "reward circuitry", "reward network", "reward networks", "reward pathway", "reward pathways", "reward areas", "reward regions", "pleasure circuit", "pleasure circuits", "pleasure system", "pleasure pathway", "pleasure pathways"], parts: ["accumbens", "vta", "ofc"] },
   { words: ["limbic system"], parts: ["amygdala", "hippocampus"] },
+  { words: ["pre-supplementary motor area", "presupplementary motor area", "pre-supplementary motor cortex", "presupplementary motor cortex", "pre-sma"], parts: ["sma"], beside: true },
+  { words: ["cerebellar vermis", "vermis", "vestibulo-cerebellum", "vestibulocerebellum"], parts: ["cerebellum"], beside: true },
   { words: ["premotor cortex", "pre-motor cortex", "premotor cortices", "premotor areas", "premotor area", "premotor"], parts: ["motor", "sma"], beside: true },
 ];
 /** More places there are no counts for. A sentence that names one of these is not a riddle to guess at. */
-export const MORE_PLACES = /\b(?:locus\s+coeruleus|raphe|thalamocortical|(?:optic\s+)?tectum|olfactory\s+bulbs?|corpus\s+callosum|pons|medulla|spinal\s+cord|subthalamic)\b/i;
+export const MORE_PLACES = /\b(?:locus\s+coeruleus|raphe|thalamocortical|(?:optic\s+)?tectum|olfactory\s+bulbs?|corpus\s+callosum|pons|medulla|spinal\s+cord|subthalamic|(?:visual|motor|somatosensory|middle\s+temporal)\s+(?:areas?|regions?))\b/i;
 
 /** "The visual and auditory cortices": the first name has no "cortex" of its own. */
-export const SHARED = /\b(visual|auditory|motor|somatosensory)(?=(?:,\s+[\w-]+){0,2},?\s+(?:and|or)\s+(?:[\w-]+\s+){1,3}(?:cortex|cortices|areas|regions)\b)/gi;
+export const SHARED = /\b(visual|auditory|motor|somatosensory)(?=(?:,\s+[\w-]+){0,2},?\s+(?:and|or)\s+(?:the\s+)?(?:(?:primary|early|sensory|posterior|anterior|superior|inferior|lateral|medial|dorsal|ventral)\s+)?(?:visual|auditory|motor|premotor|somatosensory|parietal|temporal|frontal|prefrontal|olfactory|gustatory|insular)\s+(?:cortex|cortices|areas|regions)\b)/gi;
 export const SHARED_AREA: Record<string, string> = { visual: "visual_primary", auditory: "auditory", motor: "motor", somatosensory: "somatosensory" };
 
 /** "Fear circuit": a nickname like "fear center". A reward system or circuit is several places at once, so it is in NEAR and gets no guess. */
 export const CIRCUIT = /\b(?:brain(?:['’]s)?\s+)?["“'‘]?(fear)[\s-]+(?:systems?|circuits?|circuitry|networks?|pathways?|areas?|regions?)\b["”'’]?/i;
 
-/** One place described by what it does: "the part of the brain that controls movement". */
-export const JOB = /\b(?:parts?|areas?|regions?)\s+(?:of\s+(?:the|your|our|their)\s+brain\s+)?(?:(?:that|which)\s+)?(?:(?:is|are|was|were)\s+)?(?:(?:mainly|mostly|largely)\s+)?(?:responsible\s+for|controls?|controlling|process(?:es|ing)?|handles?|handling|involved\s+in|in\s+charge\s+of|dedicated\s+to|devoted\s+to|(?:helps?|allows?|lets?)\s+(?:us|you|people|them)(?:\s+to)?)\s+((?:[\w-]+\s+)?)([\w-]+)/i;
+/** One place described by what it does: "the part of the brain that handles sight". It has to say "brain". */
+/** Movement is shared by many places, so there is no guess when the sentence is about one of these. */
+export const NOT_MOTOR = /\b(?:parkinson|huntington|tremor|ataxia|dystonia|balance|eye\s+movements?|dopamin)/i;
+export const JOB = /\b(?:(?<=\bbrain\s+)(?:parts?|areas?|regions?)|(?:parts?|areas?|regions?)\s+of\s+(?:the|your|our|their)\s+brain)\s+(?:(?:that|which)\s+)?(?:(?:is|are|was|were)\s+)?(?:(?:mainly|mostly|largely)\s+)?(?:responsible\s+for|controls?|controlling|process(?:es|ing)?|handles?|handling|involved\s+in|in\s+charge\s+of|dedicated\s+to|devoted\s+to|(?:helps?|allows?|lets?)\s+(?:us|you|people|them)(?:\s+to)?)\s+((?:[\w-]+\s+)?)([\w-]+)/i;
 export const JOB_AREA: [RegExp, string, boolean][] = [
   [/^(?:sight|vision|seeing|see|visual)$/i, "visual_primary", true],
   [/^(?:hearing|hear|sounds?|auditory)$/i, "auditory", true],
-  [/^(?:movements?|motions?|moving|move|moves)$/i, "motor", true],
+  [/^(?:movements?|motions?)$/i, "motor", true],
   [/^touch$/i, "somatosensory", true],
   [/^(?:memory|memories)$/i, "hippocampus", false],
   [/^(?:fear)$/i, "amygdala", false],
@@ -131,7 +150,7 @@ export const SAY: Words = {
   emotion_control: ["regulate emotions", "regulate emotion", "regulating emotions", "regulating emotion", "regulates emotions", "regulation of emotion", "regulation of emotions", "emotional control", "emotion control", "control emotions", "controlling emotions", "controls emotions",
     "control our emotions", "control their emotions", "control your emotions", "regulate our emotions", "regulate their emotions", "regulate your emotions", "manage emotions", "manage our emotions", "manage their emotions", "manage your emotions"],
   pain: ["headache", "headaches", "migraine", "migraines", "aches", "painkiller", "painkillers"],
-  reward: ["prize", "prizes", "place preference", "reward-based", "reward-related"],
+  reward: ["place preference", "reward-based", "reward-related"],
   addiction: ["addictiveness", "drug abuse", "substance abuse", "substance use", "drug use", "drug seeking", "drugs of abuse", "alcohol use disorder", "alcohol abuse", "smoking", "smoker"],
   empathy: ["empathising", "empathically"],
   theory_of_mind: ["theory of mind", "mentalize", "mentalizes", "mentalise", "thinks about others", "think about others", "thinking about others", "what others think", "what others are thinking", "what other people think", "what other people are thinking", "other people’s thoughts", "other people's thoughts", "other people’s minds", "other people's minds"],
@@ -143,9 +162,9 @@ export const SAY: Words = {
   self_control: ["inhibiting", "inhibit", "impulses", "impulsively", "self-regulation", "executive function", "executive functions", "executive functioning", "executive control", "willpower", "involved in inhibition", "inhibition of behavior", "inhibition of behaviour", "behavioral inhibition", "behavioural inhibition", "resist temptation", "resisting temptation", "controlling behavior", "controlling behaviour"],
   attention: ["pay attention", "alertness", "concentrate", "concentrating", "us to focus", "you focus", "ability to focus", "able to focus", "hard to focus", "harder to focus", "stay focused", "focus on tasks", "focus on a task", "distraction", "distractions", "attend to", "attentively"],
   working_memory: ["short-term memories", "memory span"],
-  memory: ["mental time travel", "remembrance", "memorize", "memorise", "memorized", "memorised", "recalled", "recalling", "recalls", "recollections", "forget", "forgets", "forgot", "forgotten", "amnesia"],
+  memory: ["mental time travel", "remembrance", "memorize", "memorise", "memorized", "memorised", "recalling", "recollections", "forget", "forgets", "forgot", "forgotten", "amnesia"],
   learning: ["learnt", "learner", "conditioning"],
-  language: ["speak", "spoke", "speaks", "spoken", "talk", "talks", "grammar", "grammatical", "vocabulary", "bilingual", "bilinguals", "bilingualism", "aphasia", "word", "phonetic", "dyslexia"],
+  language: ["speak", "spoke", "speaks", "spoken", "talk", "talks", "grammar", "grammatical", "vocabulary", "bilingual", "bilinguals", "bilingualism", "aphasia", "phonetic", "dyslexia"],
   music: ["sing", "sings", "singing", "singer", "singers", "piano", "violin"],
   hearing: ["hear", "hears", "pitch", "noise", "noises", "audio", "listen", "listens", "listener", "listeners", "tone", "deaf", "deafness", "hearing loss", "ears"],
   vision: ["object recognition", "recognize objects", "recognise objects", "color vision", "colour vision", "sight", "eyesight", "eyes", "blind", "blindness", "retina", "retinal", "sees", "optical illusion", "optical illusions"],
@@ -165,13 +184,28 @@ export const SAY: Words = {
 
 /** The same letters with another meaning. [the word, what comes before it, what comes after it]; one of the two sides has to match. */
 export const OTHER_SENSE: [RegExp, RegExp | null, RegExp | null][] = [
+  [/^landmarks?$/i, /\b(?:19\d\d|20\d\d)\s+$/, /^\s+(?:[\w-]+\s+)?(?:stud|paper|trial|work|research|case|ruling|discover|finding|report|decision|event|moment|experiment|law|review)/i],
+  [/^Singer$/, /[A-Za-z.]\s+$/, null],
+  [/^(?:talk|talks|talking|speaks?|spoke|listens?|listening)$/i, null, /^\s+(?:[\w-]+\s+){0,2}(?:to|with)\s+(?:the|its|their|each|one|other|another|many|reporters)\b/i],
+  [/^eyes$/i, /\b(?:above|behind|between|near|below|beneath)\s+(?:the|your|our)\s+$/i, null],
+  [/^awake$/i, null, /^(?:,|\s+(?:and\s+)?(?:[\w-]+\s+)?(?:monkeys?|mice|mouse|rats?|animals?|rodents?|humans?|patients?|macaques?|subjects?|participants?|primates?|people|surger\w+|craniotom\w+)\b)/i],
+  [/^forgets?$/i, /\b(?:don['’]t|not|never|let['’]s)\s+$/i, /^\s+(?:that|about|to)\b/i],
+  [/^grasp$/i, /\b(?:a|an|firm|better|full|fully|our|their)\s+$/i, /^\s+(?:how|what|why|that|the\s+(?:idea|concept|meaning|point|importance))\b/i],
+  [/^feeding$/i, null, /^\s+(?:(?:[\w-]+\s+)?(?:information|signals?|inputs?|data)\b|into|back)/i],
+  [/^word$/i, null, /^\s+["“]?\w+["”]?\s+(?:comes|means|is|refers|derives|was)\b/i],
+  [/^sight$/i, /\b(?:first|lose|lost|losing|in|plain)\s+$/i, null],
+  [/^smoking$/i, null, /^\s+gun/i],
+  [/^pitch$/i, /\bsales\s+$/i, null],
+  [/^walks?$/i, null, /^\s+(?:us\s+|you\s+)?through\b/i],
+  [/^movements?$/i, null, /^\s+of\s+(?:goods|money|people|ions?|molecules?|water|blood|cells?|proteins?)\b/i],
+  [/^inhibition$/i, /(?<!\b(?:linked\s+to|related\s+to|tied\s+to|roles?\s+in|involved\s+in|important\s+for|responsible\s+for|response|behaviou?ral|impulse)\s+)$/i, null],
   // How the pictures or the animals were, not what the sentence is about.
   [/^(?:pleasant|happy|sad)$/i, null, /^\s+(?:(?:or|and|vs\.?|versus)\s+[\w-]+\s+)?(?:pictures?|images?|photos?|photographs?|scenes?|stimul\w+|sounds?|clips?|films?|movies?|words?)\b/i],
   [/^(?:moving|walking|running)$/i, /\b(?:freely|awake|head-fixed)[\s-]+$/i, null],
   [/^talking$/i, null, /^\s+to\s+the\s+(?:same|other|rest)\b/i],
   [/^threats?$/i, /\b(?:under|serious|major)\s+$/i, null],
   [/^learn\w*$/i, /\b(?:machine|deep|supervised|unsupervised|statistical|lessons?|we(?: have)?|scientists(?: have)?|researchers(?: have)?|I|you(?:['’]ll| will)?|want to|wanted to|hope to|let['’]s)[\s-]+$/i, /^\s+(?:more\b|about\b|that\b|algorithms?\b|a lot\b|how the\b)/i],
-  [/^inhibit\w*$/i, null, /^(?!\s+(?:control|(?:their|our|your|an?|the|his|her)?\s*(?:behaviou?rs?|responses?|actions?|impulses?|urges?)))/i],
+  [/^inhibit(?!ion$)\w*$/i, null, /^(?!\s+(?:control|(?:their|our|your|an?|the|his|her)?\s*(?:behaviou?rs?|responses?|actions?|impulses?|urges?)))/i],
   [/^(?:words?)$/i, /\b(?:in other|other|key|bold)\s+$/i, /^\s+(?:printed|in bold|for\b|limit|count)/i],
   [/^attention$/i, /\b(?:received|attracted|gained|drawn|garnered|much|little|growing|increasing|considerable|special|particular)\s+$/i, null],
   [/^focused$/i, null, /^\s+(?:on|in)\b/i],
