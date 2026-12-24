@@ -1,0 +1,740 @@
+{
+ "0456cbc8de": {
+  "areas": [],
+  "main": "movement",
+  "also": []
+ },
+ "7bda1d6e71": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "fear_anxiety",
+  "also": [
+   "smell"
+  ]
+ },
+ "c1f76c00c4": {
+  "areas": [],
+  "main": null,
+  "also": []
+ },
+ "21043bf8f2": {
+  "areas": [
+   "thalamus"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "15c07fedd8": {
+  "areas": [
+   "motor",
+   "somatosensory"
+  ],
+  "main": "movement",
+  "also": [
+   "learning"
+  ]
+ },
+ "4786cb8dc8": {
+  "areas": [
+   "cingulate_back"
+  ],
+  "main": "navigation",
+  "also": []
+ },
+ "251502bb0a": {
+  "areas": [
+   "auditory"
+  ],
+  "main": "surprise",
+  "also": [
+   "hearing"
+  ]
+ },
+ "53c60bec70": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "0726de55f0": {
+  "areas": [
+   "sma",
+   "motor"
+  ],
+  "main": "movement",
+  "also": []
+ },
+ "1a22d493f1": {
+  "areas": [],
+  "main": "emotion_control",
+  "also": [
+   "meditation"
+  ]
+ },
+ "117dd1b8ab": {
+  "areas": [
+   "accumbens"
+  ],
+  "main": "music",
+  "also": [
+   "reward",
+   "happiness"
+  ]
+ },
+ "93170ba302": {
+  "areas": [],
+  "main": "imagination",
+  "also": []
+ },
+ "191e32bd15": {
+  "areas": [],
+  "main": "learning",
+  "also": []
+ },
+ "11b2730634": {
+  "areas": [
+   "fusiform",
+   "amygdala"
+  ],
+  "main": "faces",
+  "also": []
+ },
+ "0d0ff421a7": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer"
+  ],
+  "main": "language",
+  "also": [
+   "hearing"
+  ]
+ },
+ "2feb8dff83": {
+  "areas": [],
+  "main": "self_control",
+  "also": []
+ },
+ "0352d5ebdc": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "memory",
+  "also": []
+ },
+ "264f21b58a": {
+  "areas": [],
+  "main": null,
+  "also": []
+ },
+ "30c2ff0c59": {
+  "areas": [],
+  "main": "addiction",
+  "also": [
+   "reward",
+   "happiness"
+  ]
+ },
+ "28a6442655": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "navigation",
+  "also": []
+ },
+ "0c671121a9": {
+  "areas": [
+   "accumbens"
+  ],
+  "main": "addiction",
+  "also": [
+   "reward"
+  ]
+ },
+ "1df5c824e7": {
+  "areas": [
+   "vmpfc"
+  ],
+  "main": "decision",
+  "also": []
+ },
+ "b35fbf3d91": {
+  "areas": [
+   "accumbens"
+  ],
+  "main": null,
+  "also": []
+ },
+ "297607ccc2": {
+  "areas": [],
+  "main": "reward",
+  "also": [
+   "movement",
+   "learning"
+  ]
+ },
+ "24f40d0cd2": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer"
+  ],
+  "main": "attention",
+  "also": [
+   "vision"
+  ]
+ },
+ "0aa833578d": {
+  "areas": [],
+  "main": "smell",
+  "also": [
+   "memory"
+  ]
+ },
+ "0b939fe3c2": {
+  "areas": [
+   "motor"
+  ],
+  "main": "language",
+  "also": []
+ },
+ "01d4b790c9": {
+  "areas": [],
+  "main": "vision",
+  "also": [
+   "attention"
+  ]
+ },
+ "0262419c06": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "emotion",
+  "also": [
+   "sleep"
+  ]
+ },
+ "01c38e1a6d": {
+  "areas": [
+   "vmpfc",
+   "accumbens"
+  ],
+  "main": "decision",
+  "also": [
+   "reward"
+  ]
+ },
+ "28dec0344c": {
+  "areas": [
+   "dlpfc"
+  ],
+  "main": "attention",
+  "also": []
+ },
+ "0de8385481": {
+  "areas": [
+   "hypothalamus"
+  ],
+  "main": "food",
+  "also": []
+ },
+ "0baec042ba": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "emotion",
+  "also": [
+   "learning"
+  ]
+ },
+ "09dee76d43": {
+  "areas": [],
+  "main": "decision",
+  "also": []
+ },
+ "395a076e93": {
+  "areas": [
+   "auditory"
+  ],
+  "main": "hearing",
+  "also": []
+ },
+ "01377e87ca": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "stress",
+  "also": []
+ },
+ "060e9717d8": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "memory",
+  "also": [
+   "learning"
+  ]
+ },
+ "36fc6436ab": {
+  "areas": [],
+  "main": "numbers",
+  "also": [
+   "navigation"
+  ]
+ },
+ "5c931ae9e0": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "smell",
+  "also": [
+   "social"
+  ]
+ },
+ "341fc742ef": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "fear_anxiety",
+  "also": []
+ },
+ "d311d196b7": {
+  "areas": [],
+  "main": "memory",
+  "also": [
+   "learning"
+  ]
+ },
+ "1d2eb88846": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "memory",
+  "also": []
+ },
+ "5d15572ec3": {
+  "areas": [
+   "cerebellum"
+  ],
+  "main": "learning",
+  "also": [
+   "movement"
+  ]
+ },
+ "31c38d343b": {
+  "areas": [
+   "somatosensory",
+   "thalamus"
+  ],
+  "main": "touch",
+  "also": []
+ },
+ "4c25acdff3": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "learning",
+  "also": [
+   "emotion",
+   "navigation"
+  ]
+ },
+ "115f57fc41": {
+  "areas": [],
+  "main": "learning",
+  "also": [
+   "language",
+   "movement"
+  ]
+ },
+ "6330a80240": {
+  "areas": [],
+  "main": "numbers",
+  "also": []
+ },
+ "74f04dde2e": {
+  "areas": [
+   "visual_primary"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "11b3d1962d": {
+  "areas": [
+   "accumbens"
+  ],
+  "main": "reward",
+  "also": [
+   "addiction"
+  ]
+ },
+ "2012970686": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "memory",
+  "also": [
+   "learning"
+  ]
+ },
+ "048a281e35": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "navigation",
+  "also": []
+ },
+ "0eaeed039e": {
+  "areas": [],
+  "main": "hearing",
+  "also": []
+ },
+ "00da34394f": {
+  "areas": [
+   "striatum"
+  ],
+  "main": "learning",
+  "also": [
+   "attention"
+  ]
+ },
+ "2bf244fa04": {
+  "areas": [
+   "hippocampus",
+   "amygdala"
+  ],
+  "main": "fear_anxiety",
+  "also": []
+ },
+ "298e670971": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer"
+  ],
+  "main": "language",
+  "also": [
+   "vision"
+  ]
+ },
+ "158baf5153": {
+  "areas": [
+   "accumbens"
+  ],
+  "main": "happiness",
+  "also": [
+   "love",
+   "reward"
+  ]
+ },
+ "0fed4c18ae": {
+  "areas": [],
+  "main": "vision",
+  "also": [
+   "movement"
+  ]
+ },
+ "12b20a8c44": {
+  "areas": [
+   "auditory"
+  ],
+  "main": "hearing",
+  "also": [
+   "language"
+  ]
+ },
+ "5b9509ed29": {
+  "areas": [],
+  "main": null,
+  "also": []
+ },
+ "12111c449f": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "memory",
+  "also": []
+ },
+ "067c51a593": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "navigation",
+  "also": []
+ },
+ "7597feff42": {
+  "areas": [],
+  "main": null,
+  "also": []
+ },
+ "7acb37d2b0": {
+  "areas": [
+   "vta",
+   "substantia_nigra"
+  ],
+  "main": "reward",
+  "also": []
+ },
+ "6da9ac1695": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "memory",
+  "also": []
+ },
+ "17e284ccaf": {
+  "areas": [],
+  "main": "movement",
+  "also": []
+ },
+ "d4c2f28ac1": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer"
+  ],
+  "main": "memory",
+  "also": [
+   "vision"
+  ]
+ },
+ "4b9f7a8de8": {
+  "areas": [],
+  "main": null,
+  "also": []
+ },
+ "1f07bc6101": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "sadness",
+  "also": [
+   "stress"
+  ]
+ },
+ "ce9434ee46": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "emotion",
+  "also": []
+ },
+ "1c627bf8b5": {
+  "areas": [
+   "cerebellum"
+  ],
+  "main": "movement",
+  "also": []
+ },
+ "3ee02124d2": {
+  "areas": [
+   "thalamus"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "06d62ffac5": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "memory",
+  "also": [
+   "emotion",
+   "sleep"
+  ]
+ },
+ "2e8e1839e4": {
+  "areas": [
+   "visual_primary"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "02223b112b": {
+  "areas": [],
+  "main": "addiction",
+  "also": [
+   "reward"
+  ]
+ },
+ "0bd272895a": {
+  "areas": [
+   "ifg_right",
+   "broca"
+  ],
+  "main": "self_control",
+  "also": []
+ },
+ "846e4a4181": {
+  "areas": [],
+  "main": "language",
+  "also": [
+   "vision"
+  ]
+ },
+ "23be395541": {
+  "areas": [
+   "acc"
+  ],
+  "main": "attention",
+  "also": []
+ },
+ "1b512c8fc3": {
+  "areas": [],
+  "main": "attention",
+  "also": [
+   "vision",
+   "hearing"
+  ]
+ },
+ "17fbc22f49": {
+  "areas": [],
+  "main": null,
+  "also": []
+ },
+ "1178c37c3c": {
+  "areas": [
+   "auditory"
+  ],
+  "main": "hearing",
+  "also": []
+ },
+ "082b636973": {
+  "areas": [
+   "somatosensory"
+  ],
+  "main": "touch",
+  "also": []
+ },
+ "2f3c33e117": {
+  "areas": [],
+  "main": "fear_anxiety",
+  "also": [
+   "memory"
+  ]
+ },
+ "0129c83bd2": {
+  "areas": [
+   "fusiform",
+   "occipital_outer"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "4176a5548d": {
+  "areas": [],
+  "main": "stress",
+  "also": []
+ },
+ "58f2d4bc46": {
+  "areas": [
+   "insula"
+  ],
+  "main": "reward",
+  "also": []
+ },
+ "1f4bdb8dee": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "memory",
+  "also": []
+ },
+ "41567f74f7": {
+  "areas": [],
+  "main": null,
+  "also": []
+ },
+ "425355dd66": {
+  "areas": [
+   "fusiform",
+   "tpj",
+   "broca"
+  ],
+  "main": "language",
+  "also": []
+ },
+ "a9bb205128": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "memory",
+  "also": [
+   "imagination"
+  ]
+ },
+ "3074f5b5b4": {
+  "areas": [
+   "temporal_pole"
+  ],
+  "main": "language",
+  "also": []
+ },
+ "aed10585cc": {
+  "areas": [],
+  "main": "working_memory",
+  "also": []
+ },
+ "0993a4a980": {
+  "areas": [
+   "hypothalamus"
+  ],
+  "main": "food",
+  "also": []
+ },
+ "98e0b98f12": {
+  "areas": [
+   "motor",
+   "somatosensory"
+  ],
+  "main": "movement",
+  "also": [
+   "touch"
+  ]
+ },
+ "266e4fdb76": {
+  "areas": [],
+  "main": null,
+  "also": []
+ },
+ "032e445a3d": {
+  "areas": [
+   "cerebellum"
+  ],
+  "main": "movement",
+  "also": []
+ },
+ "0351c6fc42": {
+  "areas": [],
+  "main": null,
+  "also": []
+ },
+ "693a542b19": {
+  "areas": [
+   "visual_primary"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "738962523a": {
+  "areas": [],
+  "main": "language",
+  "also": [
+   "memory"
+  ]
+ },
+ "243b1322b7": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer"
+  ],
+  "main": "hearing",
+  "also": []
+ },
+ "02d4d973cc": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "memory",
+  "also": []
+ }
+}

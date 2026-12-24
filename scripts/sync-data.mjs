@@ -41,7 +41,11 @@ copy("data/guess_studies.json", "public/data/studies.json", (g) => ({
   studies: firstUp(g.studies).map((s) => ({ id: s.id, title: s.title, link: s.link, topic: s.topic, guess: s.model_guess, points: s.points })),
 }));
 copy("data/model_results.json", "src/data/model-results.json");
-copy("real-text/lookup/results.json", "src/data/lookup-results.json");
+// The second test is the one for the lookup as it is now. The first test, and the earlier lookup on the same new sentences, sit beside it.
+copy("real-text/lookup-v2/results.json", "src/data/lookup-results.json", (r) => ({
+  ...r, first_test: read("real-text/lookup/results.json").main, earlier_lookup: read("real-text/lookup-v2/results-old.json").main,
+  second_topic: read("real-text/lookup-v2/second-topic.json").right_on_a_second_topic,
+}));
 if (has("eval/sentences_open.json")) copy("eval/sentences_open.json", "tests/unit/open40.json");
 if (has("raw/NEUROQUERY-LICENSE.txt")) writeFileSync("public/data/NEUROQUERY-LICENSE.txt", readFileSync(join(from, "raw/NEUROQUERY-LICENSE.txt")));
 
