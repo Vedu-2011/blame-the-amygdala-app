@@ -1,0 +1,363 @@
+{
+ "note": "Done after the main test. All labels are by an AI. No person has checked them.",
+ "sentences": 1199,
+ "pages": 507,
+ "answers": {
+  "neither": 749,
+  "fair": 374,
+  "cant_tell": 38,
+  "too_strong": 38
+ },
+ "flagged_all": {
+  "count": 38,
+  "of": 1199,
+  "share": 0.0317,
+  "low": 0.0232,
+  "high": 0.0432,
+  "range_resampling_pages": [
+   0.0215,
+   0.0428
+  ]
+ },
+ "flagged_by_source": {
+  "pmc": {
+   "count": 11,
+   "of": 651,
+   "share": 0.0169,
+   "low": 0.0095,
+   "high": 0.03
+  },
+  "wiki": {
+   "count": 15,
+   "of": 352,
+   "share": 0.0426,
+   "low": 0.026,
+   "high": 0.0691
+  },
+  "nih": {
+   "count": 12,
+   "of": 196,
+   "share": 0.0612,
+   "low": 0.0354,
+   "high": 0.104
+  }
+ },
+ "flagged_by_area": {
+  "hippocampus": {
+   "count": 5,
+   "of": 413,
+   "share": 0.0121,
+   "low": 0.0052,
+   "high": 0.028
+  },
+  "amygdala": {
+   "count": 8,
+   "of": 125,
+   "share": 0.064,
+   "low": 0.0328,
+   "high": 0.1212
+  },
+  "cerebellum": {
+   "count": 6,
+   "of": 107,
+   "share": 0.0561,
+   "low": 0.026,
+   "high": 0.117
+  },
+  "thalamus": {
+   "count": 2,
+   "of": 98,
+   "share": 0.0204,
+   "low": 0.0056,
+   "high": 0.0714
+  },
+  "hypothalamus": {
+   "count": 1,
+   "of": 81,
+   "share": 0.0123,
+   "low": 0.0022,
+   "high": 0.0667
+  },
+  "striatum": {
+   "count": 4,
+   "of": 70,
+   "share": 0.0571,
+   "low": 0.0224,
+   "high": 0.1379
+  },
+  "motor": {
+   "count": 1,
+   "of": 50,
+   "share": 0.02,
+   "low": 0.0035,
+   "high": 0.105
+  },
+  "visual_primary": {
+   "count": 0,
+   "of": 48,
+   "share": 0.0,
+   "low": 0,
+   "high": 0.0741
+  },
+  "insula": {
+   "count": 3,
+   "of": 44,
+   "share": 0.0682,
+   "low": 0.0235,
+   "high": 0.1823
+  },
+  "accumbens": {
+   "count": 4,
+   "of": 44,
+   "share": 0.0909,
+   "low": 0.0359,
+   "high": 0.2116
+  },
+  "caudate": {
+   "count": 0,
+   "of": 28,
+   "share": 0.0,
+   "low": 0,
+   "high": 0.1206
+  },
+  "ofc": {
+   "count": 2,
+   "of": 26,
+   "share": 0.0769,
+   "low": 0.0214,
+   "high": 0.2414
+  },
+  "acc": {
+   "count": 2,
+   "of": 26,
+   "share": 0.0769,
+   "low": 0.0214,
+   "high": 0.2414
+  },
+  "auditory": {
+   "count": 1,
+   "of": 22,
+   "share": 0.0455,
+   "low": 0.0081,
+   "high": 0.218
+  },
+  "putamen": {
+   "count": 1,
+   "of": 22,
+   "share": 0.0455,
+   "low": 0.0081,
+   "high": 0.218
+  },
+  "dlpfc": {
+   "count": 1,
+   "of": 21,
+   "share": 0.0476,
+   "low": 0.0085,
+   "high": 0.2267
+  }
+ },
+ "areas_under_20": [
+  "acc_upper",
+  "angular",
+  "broca",
+  "cingulate_back",
+  "dmpfc",
+  "fusiform",
+  "ifg_right",
+  "insula_back",
+  "insula_front",
+  "pallidum",
+  "parahippocampal",
+  "parietal_inf",
+  "parietal_sup",
+  "precuneus",
+  "sma",
+  "somatosensory",
+  "substantia_nigra",
+  "supramarginal",
+  "temporal_mid",
+  "temporal_pole",
+  "temporal_sup",
+  "tpj",
+  "vmpfc",
+  "vta",
+  "wernicke"
+ ],
+ "main": {
+  "random_labels": {
+   "fair": 48,
+   "neither": 96,
+   "too_strong": 6
+  },
+  "random_false_alarms": {
+   "count": 4,
+   "of": 144,
+   "share": 0.0278,
+   "low": 0.0109,
+   "high": 0.0692
+  },
+  "random_misses": {
+   "count": 5,
+   "of": 6,
+   "share": 0.8333,
+   "low": 0.4365,
+   "high": 0.9699
+  },
+  "random_precision": {
+   "count": 1,
+   "of": 5,
+   "share": 0.2,
+   "low": 0.0362,
+   "high": 0.6245
+  },
+  "precision_all_labelled_flags": {
+   "count": 13,
+   "of": 38,
+   "share": 0.3421,
+   "low": 0.2121,
+   "high": 0.5011
+  },
+  "false_alarm_labels": {
+   "neither": 1,
+   "fair": 24
+  }
+ },
+ "headline": {
+  "false_alarms": 25.0,
+  "not_too_strong": 1146.0,
+  "share": 0.0218,
+  "range_resampling_pages": [
+   0.0137,
+   0.0313
+  ],
+  "caught_share": 0.2451,
+  "caught_range_resampling_pages": [
+   0.1086,
+   0.5921
+  ]
+ },
+ "agreement": {
+  "same": 167,
+  "of": 183,
+  "kappa": 0.845,
+  "same_on_too_strong_or_not": 178,
+  "table": {
+   "fair / fair": 57,
+   "neither / neither": 95,
+   "too_strong / too_strong": 15,
+   "fair / neither": 11,
+   "neither / too_strong": 1,
+   "fair / too_strong": 1,
+   "too_strong / fair": 3
+  }
+ },
+ "with_second_labels": {
+  "random_labels": {
+   "fair": 39,
+   "neither": 105,
+   "too_strong": 6
+  },
+  "random_false_alarms": {
+   "count": 4,
+   "of": 144,
+   "share": 0.0278,
+   "low": 0.0109,
+   "high": 0.0692
+  },
+  "random_misses": {
+   "count": 5,
+   "of": 6,
+   "share": 0.8333,
+   "low": 0.4365,
+   "high": 0.9699
+  },
+  "random_precision": {
+   "count": 1,
+   "of": 5,
+   "share": 0.2,
+   "low": 0.0362,
+   "high": 0.6245
+  },
+  "precision_all_labelled_flags": {
+   "count": 12,
+   "of": 38,
+   "share": 0.3158,
+   "low": 0.1908,
+   "high": 0.4746
+  },
+  "false_alarm_labels": {
+   "neither": 2,
+   "fair": 24
+  },
+  "false_alarm_share": 0.0227,
+  "caught_share": 0.2306
+ },
+ "without_reported_claims": {
+  "random_labels": {
+   "fair": 42,
+   "neither": 96,
+   "too_strong": 4
+  },
+  "random_false_alarms": {
+   "count": 4,
+   "of": 138,
+   "share": 0.029,
+   "low": 0.0113,
+   "high": 0.0722
+  },
+  "random_misses": {
+   "count": 3,
+   "of": 4,
+   "share": 0.75,
+   "low": 0.3006,
+   "high": 0.9544
+  },
+  "random_precision": {
+   "count": 1,
+   "of": 5,
+   "share": 0.2,
+   "low": 0.0362,
+   "high": 0.6245
+  },
+  "precision_all_labelled_flags": {
+   "count": 13,
+   "of": 35,
+   "share": 0.3714,
+   "low": 0.2317,
+   "high": 0.5366
+  },
+  "false_alarm_labels": {
+   "neither": 1,
+   "fair": 21
+  }
+ },
+ "flags_by_rule": {
+  "hint": {
+   "flags": 16,
+   "labelled": 16,
+   "false_alarms": 14
+  },
+  "one-job": {
+   "flags": 14,
+   "labelled": 14,
+   "false_alarms": 7
+  },
+  "area-so-feeling": {
+   "flags": 6,
+   "labelled": 6,
+   "false_alarms": 4
+  },
+  "nickname": {
+   "flags": 2,
+   "labelled": 2,
+   "false_alarms": 0
+  }
+ },
+ "three_way_right_random_150": {
+  "count": 105,
+  "of": 150,
+  "share": 0.7,
+  "low": 0.6224,
+  "high": 0.7676
+ }
+}

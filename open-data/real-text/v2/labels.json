@@ -1,0 +1,1877 @@
+{
+ "made_by": "Two separate AI sessions (Claude). No person has checked them.",
+ "rows": [
+  {
+   "id": "9e13372b75",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Neuron electrical properties only",
+   "second_note": "",
+   "second_reason": "Electrical signals in cultured neurites only"
+  },
+  {
+   "id": "c0c57ea6b7",
+   "label": "too_strong",
+   "second": "too_strong",
+   "note": "",
+   "reason": "Reads fear from amygdala activity",
+   "second_note": "",
+   "second_reason": "Reads fear from amygdala activity"
+  },
+  {
+   "id": "fdf337b305",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Cytokine assay detail",
+   "second_note": "",
+   "second_reason": "Cytokine assay detail"
+  },
+  {
+   "id": "38081eb1c9",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Functions mentioned but not named",
+   "second_note": "",
+   "second_reason": "Pathway chosen; functions not named"
+  },
+  {
+   "id": "b25c85da82",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Memory storage and hippocampus mentioned, not directly linked",
+   "second_note": "unsure",
+   "second_reason": "Names hippocampus location; memory not directly tied to it"
+  },
+  {
+   "id": "f20ab7bbe0",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Membrane permeability measurement",
+   "second_note": "",
+   "second_reason": "Membrane permeability measurement"
+  },
+  {
+   "id": "f72a2b8400",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Connectivity method detail",
+   "second_note": "",
+   "second_reason": "Connectivity method only"
+  },
+  {
+   "id": "91fe026737",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Structural aging changes only",
+   "second_note": "",
+   "second_reason": "Structural aging change only"
+  },
+  {
+   "id": "d26b2f5a2b",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Place cells engaged, no ability claimed",
+   "second_note": "unsure",
+   "second_reason": "Place cells engaged; no ability clearly claimed"
+  },
+  {
+   "id": "f12ecd090c",
+   "label": "too_strong",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Calls regions responsible for learning and memory",
+   "second_note": "unsure",
+   "second_reason": "Two regions called responsible for memory, neither exclusive"
+  },
+  {
+   "id": "767d3fa015",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported",
+   "reason": "Music anhedonia associated with auditory-reward connections",
+   "second_note": "",
+   "second_reason": "Musical anhedonia linked to reduced connections"
+  },
+  {
+   "id": "11ab2f41eb",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Structures described as involved in memory and learning",
+   "second_note": "",
+   "second_reason": "Structures described as involved in memory and learning"
+  },
+  {
+   "id": "0fcf0bb3ad",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Language production lost after frontal lesion",
+   "second_note": "unsure",
+   "second_reason": "Language production lost after lesion; not activity reading"
+  },
+  {
+   "id": "e34a5988f8",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Hormone axis drug effect",
+   "second_note": "",
+   "second_reason": "Hormone axis drug effect"
+  },
+  {
+   "id": "ce7a78ff33",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Blood vessel anatomy",
+   "second_note": "",
+   "second_reason": "Blood vessel anatomy"
+  },
+  {
+   "id": "c762edec7c",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Title links hypothalamus to food intake control",
+   "second_note": "unsure",
+   "second_reason": "Title links hypothalamus to controlling eating"
+  },
+  {
+   "id": "3007da9500",
+   "label": "too_strong",
+   "second": "too_strong",
+   "note": "unsure",
+   "reason": "Structures described as devoted to facial recognition",
+   "second_note": "unsure",
+   "second_reason": "Structures said to be devoted to face recognition"
+  },
+  {
+   "id": "7d516753dc",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Hallucinations potentially due to disrupted connections",
+   "second_note": "unsure",
+   "second_reason": "Hallucinations linked to pons lesions, hedged"
+  },
+  {
+   "id": "2220919b57",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "History of anatomical naming",
+   "second_note": "",
+   "second_reason": "History of naming the hippocampus"
+  },
+  {
+   "id": "d0aa2ad560",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Emotions correlated with activity, partly runs both ways",
+   "second_note": "unsure",
+   "second_reason": "Emotions correlated with activity; later part runs backwards"
+  },
+  {
+   "id": "1545b76dfe",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Gene transcript expression",
+   "second_note": "",
+   "second_reason": "Transcript variant expression"
+  },
+  {
+   "id": "c61f03e5b7",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Drug delivery to putamen",
+   "second_note": "",
+   "second_reason": "Drug delivery into putamen"
+  },
+  {
+   "id": "d0611f31fe",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Anatomical projections",
+   "second_note": "",
+   "second_reason": "Anatomical projections"
+  },
+  {
+   "id": "bd04c76921",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Tissue dissection method",
+   "second_note": "",
+   "second_reason": "Tissue dissection"
+  },
+  {
+   "id": "4fcc5a6799",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Memory test increased hippocampal activation",
+   "second_note": "",
+   "second_reason": "Memory test raised hippocampus activation"
+  },
+  {
+   "id": "719d15a10b",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported, unsure",
+   "reason": "Phobia trigger sends signals to amygdala, starting panic",
+   "second_note": "unsure, reported",
+   "second_reason": "Phobia triggers amygdala route, though it initiates panic"
+  },
+  {
+   "id": "938de15b13",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Hippocampal dependent task only mentioned in passing",
+   "second_note": "unsure",
+   "second_reason": "Main claim is GIRK2; hippocampal task only mentioned"
+  },
+  {
+   "id": "e75e377e72",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Receptor expression and glycemia",
+   "second_note": "",
+   "second_reason": "Receptor expression and glycemia"
+  },
+  {
+   "id": "3da112bb5d",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "ACC may specialize in aspects of emotional response",
+   "second_note": "",
+   "second_reason": "ACC may be specialized in aspects of emotion"
+  },
+  {
+   "id": "e047ebb4ed",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Fissure anatomy",
+   "second_note": "",
+   "second_reason": "Fossil brain anatomy"
+  },
+  {
+   "id": "3b7a429d4a",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Neurotransmitter system in visual cortex",
+   "second_note": "",
+   "second_reason": "Drug alters serotonin system in visual cortex"
+  },
+  {
+   "id": "84005b28ab",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported",
+   "reason": "Regions involved in numerical and spatial cognition",
+   "second_note": "reported",
+   "second_reason": "Parietal regions involved in numerical cognition"
+  },
+  {
+   "id": "3341826c1b",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Circadian signaling in tissue",
+   "second_note": "",
+   "second_reason": "Circadian signaling, no feeling or ability"
+  },
+  {
+   "id": "8949ad4088",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Disease pathology",
+   "second_note": "",
+   "second_reason": "Disease pathology"
+  },
+  {
+   "id": "c63bc05b6f",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Reject versus accept task raised activity",
+   "second_note": "",
+   "second_reason": "Decision contrast showed changed activity"
+  },
+  {
+   "id": "5afc57415d",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported",
+   "reason": "Hippocampus described as involved in learning and memory",
+   "second_note": "",
+   "second_reason": "Hippocampus involved in learning and memory"
+  },
+  {
+   "id": "edb9cc72cf",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Cell transfection method",
+   "second_note": "",
+   "second_reason": "Cell transfection method"
+  },
+  {
+   "id": "ff385c525e",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Protein levels in DLPFC",
+   "second_note": "",
+   "second_reason": "Enzyme levels in tissue"
+  },
+  {
+   "id": "885d7128c7",
+   "label": "fair",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Motor cortex computations linked to preparing movement",
+   "second_note": "unsure",
+   "second_reason": "About computations in motor cortex, no clear ability claim"
+  },
+  {
+   "id": "657e263722",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Hormone synthesis",
+   "second_note": "",
+   "second_reason": "Hormone synthesis"
+  },
+  {
+   "id": "eb2f9c2736",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "States a question, not a link",
+   "second_note": "unsure",
+   "second_reason": "Asks whether connectivity relates to depression; no claim"
+  },
+  {
+   "id": "4803a39b61",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Hippocampal-dependent memory deficits correlate with impairments",
+   "second_note": "",
+   "second_reason": "Memory described as hippocampal-dependent"
+  },
+  {
+   "id": "17aaa1b1c9",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Toxicity and tissue thickness findings",
+   "second_note": "",
+   "second_reason": "Toxicity thickness measurements"
+  },
+  {
+   "id": "31802eeb14",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Burst-suppression correlation, no feeling or ability",
+   "second_note": "",
+   "second_reason": "Striatum correlated with burst-suppression"
+  },
+  {
+   "id": "018939277e",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Gene expression",
+   "second_note": "",
+   "second_reason": "Gene expression"
+  },
+  {
+   "id": "0589328447",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Research area for anxiety treatment, link only indirect",
+   "second_note": "unsure",
+   "second_reason": "Anxiety treatment research; link only implied"
+  },
+  {
+   "id": "54259f4a6a",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Language loss attributed to thalamic hemorrhage",
+   "second_note": "unsure",
+   "second_reason": "Language loss due to thalamic damage"
+  },
+  {
+   "id": "3055731eae",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Task period increased ACC firing",
+   "second_note": "unsure",
+   "second_reason": "Task period raised ACC firing"
+  },
+  {
+   "id": "a748208346",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Amyloid burden and volume decline",
+   "second_note": "",
+   "second_reason": "Amyloid and volume decline"
+  },
+  {
+   "id": "9da244d994",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Clinical findings of epilepsy",
+   "second_note": "",
+   "second_reason": "Clinical scan findings"
+  },
+  {
+   "id": "6b665e18f1",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported",
+   "reason": "VTA system plays role in anxiety disorder",
+   "second_note": "reported",
+   "second_reason": "VTA system plays a role in anxiety"
+  },
+  {
+   "id": "52e2d46c6c",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Visual motion processing activates these areas",
+   "second_note": "",
+   "second_reason": "Visual motion processing activates these areas"
+  },
+  {
+   "id": "1dccfd6092",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported",
+   "reason": "DMH may be involved in food anticipation",
+   "second_note": "reported",
+   "second_reason": "DMH may be involved in food anticipation"
+  },
+  {
+   "id": "4969e6b098",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Regions implicated in memory retrieval processing",
+   "second_note": "",
+   "second_reason": "Regions implicated in memory retrieval processing"
+  },
+  {
+   "id": "de3d900fb7",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Cerebellum may play a role in spatial processing",
+   "second_note": "",
+   "second_reason": "Cerebellum may play a role in spatial processing"
+  },
+  {
+   "id": "a8eb36feb0",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Amygdala involved in conditioned fear response",
+   "second_note": "",
+   "second_reason": "Amygdala involved in conditioned fear response"
+  },
+  {
+   "id": "62c25ede56",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Names stimulation target only",
+   "second_note": "",
+   "second_reason": "Surgical target only"
+  },
+  {
+   "id": "373018b678",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Gene function in cells",
+   "second_note": "",
+   "second_reason": "Gene function in cells"
+  },
+  {
+   "id": "9d335a6559",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Gene changes in hippocampus",
+   "second_note": "",
+   "second_reason": "Gene expression changes"
+  },
+  {
+   "id": "212fe4dc5b",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported, unsure",
+   "reason": "Sole-responsibility claim marked outdated; other links remain",
+   "second_note": "unsure",
+   "second_reason": "Sole-responsibility view presented as outdated"
+  },
+  {
+   "id": "b762e36414",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported, unsure",
+   "reason": "Thalamic nuclei thought to control sleep-wake transitions",
+   "second_note": "unsure, reported",
+   "second_reason": "Thalamic nuclei thought to control sleep-wake transitions"
+  },
+  {
+   "id": "ebb895c860",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Anatomical outputs",
+   "second_note": "",
+   "second_reason": "Anatomy"
+  },
+  {
+   "id": "693f22dc7d",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "BDNF and neurogenesis levels",
+   "second_note": "",
+   "second_reason": "BDNF and neurogenesis levels"
+  },
+  {
+   "id": "68b27fcb1f",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Depression change correlated with cingulate alpha sources",
+   "second_note": "",
+   "second_reason": "Depression change correlated with cingulate source"
+  },
+  {
+   "id": "ac008f436f",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Pleasant pictures raised ventral striatum activity",
+   "second_note": "",
+   "second_reason": "Pleasant pictures raised striatum activity"
+  },
+  {
+   "id": "62035cbaec",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Regions involved in stress and mood regulation",
+   "second_note": "",
+   "second_reason": "Regions involved in mood regulation"
+  },
+  {
+   "id": "70d8cf0073",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Histone marking in neurons",
+   "second_note": "",
+   "second_reason": "Protein overexpression result"
+  },
+  {
+   "id": "e85ad4fc54",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Trial group assignment",
+   "second_note": "",
+   "second_reason": "Trial group assignment"
+  },
+  {
+   "id": "9daeb9ebe6",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported, unsure",
+   "reason": "Models say motor cortex patterns encode motor commands",
+   "second_note": "unsure",
+   "second_reason": "Models link motor commands to motor cortex patterns"
+  },
+  {
+   "id": "3c2cf8875e",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Publication title on transmitters",
+   "second_note": "",
+   "second_reason": "Publication title"
+  },
+  {
+   "id": "0e966a6faf",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Gene expression location",
+   "second_note": "",
+   "second_reason": "Gene expression location"
+  },
+  {
+   "id": "72d68fd959",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Stimulation protocol and plasticity",
+   "second_note": "",
+   "second_reason": "Stimulation protocol description"
+  },
+  {
+   "id": "7e99c8218c",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Tissue preparation",
+   "second_note": "",
+   "second_reason": "Tissue preparation"
+  },
+  {
+   "id": "6b9e7f4104",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Gene expression across areas",
+   "second_note": "",
+   "second_reason": "Gene expression method"
+  },
+  {
+   "id": "4dd1fe6106",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported",
+   "reason": "Music drives specific auditory cortex pathways",
+   "second_note": "unsure, reported",
+   "second_reason": "Music evokes response in auditory cortex pathways"
+  },
+  {
+   "id": "f239c538a2",
+   "label": "fair",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Cells respond to reward state and direction",
+   "second_note": "unsure",
+   "second_reason": "Cell tuning; no clear feeling or ability claim"
+  },
+  {
+   "id": "8bb9dda791",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Microstructure changes only",
+   "second_note": "",
+   "second_reason": "Microstructure asymmetry"
+  },
+  {
+   "id": "2ac2e7cf07",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Reward-related ventral striatum activity",
+   "second_note": "",
+   "second_reason": "Dependence associated with reward-related striatum activity"
+  },
+  {
+   "id": "b99ef44648",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Regions described as implicated in depression",
+   "second_note": "unsure",
+   "second_reason": "Areas implicated in depression"
+  },
+  {
+   "id": "77a94f280e",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Study aim about hippocampal inflammation",
+   "second_note": "unsure",
+   "second_reason": "Study aim about hippocampal inflammation, no claim"
+  },
+  {
+   "id": "83c5473f95",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Expression sites",
+   "second_note": "",
+   "second_reason": "Expression across tissues"
+  },
+  {
+   "id": "ba37739107",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Fusiform has a role in facial recognition",
+   "second_note": "",
+   "second_reason": "Fusiform has a role in face recognition"
+  },
+  {
+   "id": "1e676e2495",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Cell culture method",
+   "second_note": "",
+   "second_reason": "Neuron culture method"
+  },
+  {
+   "id": "bbbe096671",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Statistical method on transporter binding",
+   "second_note": "",
+   "second_reason": "Statistical method for transporter binding"
+  },
+  {
+   "id": "dbeb3b79e1",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported, unsure",
+   "reason": "Hippocampal IL-1beta rise lowered learning and memory",
+   "second_note": "unsure, reported",
+   "second_reason": "Hippocampal inflammation lowered learning and memory"
+  },
+  {
+   "id": "b6bc7c7744",
+   "label": "too_strong",
+   "second": "too_strong",
+   "note": "",
+   "reason": "Says vmPFC controls decisions, amygdala processes emotion",
+   "second_note": "unsure",
+   "second_reason": "Says single areas control decisions and process emotion"
+  },
+  {
+   "id": "0532a02020",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported",
+   "reason": "Sounds activated amygdala, involved in fear and emotion",
+   "second_note": "reported",
+   "second_reason": "Sounds activated amygdala, involved in fear"
+  },
+  {
+   "id": "840a54985b",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Vesicle accumulation",
+   "second_note": "",
+   "second_reason": "Vesicle accumulation"
+  },
+  {
+   "id": "d5069725bd",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Tissue profiling method",
+   "second_note": "",
+   "second_reason": "Tissue profiling method"
+  },
+  {
+   "id": "655ea5f88f",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "TPJ implicated in social inference",
+   "second_note": "",
+   "second_reason": "TPJ implicated in mentalizing"
+  },
+  {
+   "id": "13e820c4b4",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "MMP-9 levels",
+   "second_note": "",
+   "second_reason": "Enzyme levels"
+  },
+  {
+   "id": "7e8d593080",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Pain uncertainty signals found in parietal region",
+   "second_note": "",
+   "second_reason": "Pain uncertainty signals found in parietal region"
+  },
+  {
+   "id": "296cccd13c",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Electrode implant description",
+   "second_note": "",
+   "second_reason": "Electrode array test"
+  },
+  {
+   "id": "fb8c601881",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Cerebellum size in fossils",
+   "second_note": "",
+   "second_reason": "Fossil cerebellum size"
+  },
+  {
+   "id": "8b15be68d9",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Gene response to antibody",
+   "second_note": "",
+   "second_reason": "RNA counts and antibody response"
+  },
+  {
+   "id": "a57a4110af",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Electrode location for speller, no function claimed",
+   "second_note": "unsure",
+   "second_reason": "Hippocampal electrodes ran speller; no function claim"
+  },
+  {
+   "id": "9585790d8f",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Lower activation linked to diagnosis and oxidative stress",
+   "second_note": "unsure",
+   "second_reason": "Impairment, activation and oxidative stress; no specific ability"
+  },
+  {
+   "id": "f2157518b5",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported",
+   "reason": "Activation linked to inhibitory eye movement processes",
+   "second_note": "reported",
+   "second_reason": "Links activation to inhibitory eye-movement processes"
+  },
+  {
+   "id": "7a58087c88",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Atlas segmentation method",
+   "second_note": "",
+   "second_reason": "Atlas segmentation method"
+  },
+  {
+   "id": "b82eafbae5",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported",
+   "reason": "Infant cries activated areas associated with functions",
+   "second_note": "reported",
+   "second_reason": "Infant cries activated areas linked to speech, movement"
+  },
+  {
+   "id": "c4937e0485",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Cell lineage method",
+   "second_note": "",
+   "second_reason": "Lineage tracing method"
+  },
+  {
+   "id": "0b30af4987",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Anatomical projections",
+   "second_note": "",
+   "second_reason": "Anatomical projections"
+  },
+  {
+   "id": "1c4208062c",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Motor score correlates with transporter binding, not activity",
+   "second_note": "",
+   "second_reason": "Transporter binding and disease score"
+  },
+  {
+   "id": "20e7544f9d",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Predicts anxiety correlates with amygdala connectivity",
+   "second_note": "",
+   "second_reason": "Predicts anxiety correlates with amygdala connectivity"
+  },
+  {
+   "id": "d11df6d0a4",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Connections and oscillations, no ability",
+   "second_note": "",
+   "second_reason": "Connections and oscillations"
+  },
+  {
+   "id": "5e17eceaf6",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Cause of activation is not stated",
+   "second_note": "unsure",
+   "second_reason": "Activation stated, cause unnamed"
+  },
+  {
+   "id": "aeecc3a110",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Injection expression",
+   "second_note": "",
+   "second_reason": "Protein expression after injection"
+  },
+  {
+   "id": "3ef32ad4e8",
+   "label": "too_strong",
+   "second": "fair",
+   "note": "reported, unsure",
+   "reason": "Activation taken to reflect implicit perspective processing",
+   "second_note": "reported",
+   "second_reason": "Perspective judgments activated TPJ and other areas"
+  },
+  {
+   "id": "df164aeddb",
+   "label": "too_strong",
+   "second": "too_strong",
+   "note": "unsure",
+   "reason": "Amygdala activity said to produce overactive emotional brain",
+   "second_note": "unsure",
+   "second_reason": "Amygdala activity said to yield overactive emotional brain"
+  },
+  {
+   "id": "3253e3b123",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Connectivity changes in disease",
+   "second_note": "",
+   "second_reason": "Connectivity changes in disease"
+  },
+  {
+   "id": "acbe491a38",
+   "label": "too_strong",
+   "second": "too_strong",
+   "note": "reported, unsure",
+   "reason": "Says this learning is controlled by the cerebellum",
+   "second_note": "unsure, reported",
+   "second_reason": "Learning said to be controlled by cerebellum"
+  },
+  {
+   "id": "52545b16a7",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Anatomical projections",
+   "second_note": "",
+   "second_reason": "Anatomical projections"
+  },
+  {
+   "id": "eba03d5ebd",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Development and neurogenesis only",
+   "second_note": "",
+   "second_reason": "Development and neurogenesis"
+  },
+  {
+   "id": "1e93de159b",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Slice preparation",
+   "second_note": "",
+   "second_reason": "Slice preparation"
+  },
+  {
+   "id": "368efc1953",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Auditory cortex size in musicians, ability only implied",
+   "second_note": "",
+   "second_reason": "Auditory cortex size only"
+  },
+  {
+   "id": "97b3c3e2f3",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Perspective taking needs activation of several areas",
+   "second_note": "",
+   "second_reason": "Perspective taking needs activation in several areas"
+  },
+  {
+   "id": "c4353b0c68",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Receptor dysfunction pattern",
+   "second_note": "",
+   "second_reason": "Receptor dysfunction pattern"
+  },
+  {
+   "id": "a3a4e9c399",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "CA1 manipulation produced memory deficit",
+   "second_note": "unsure",
+   "second_reason": "Hippocampal manipulation produced memory deficit"
+  },
+  {
+   "id": "a05dfede1c",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported",
+   "reason": "Sadness associated with increased activity in several areas",
+   "second_note": "reported",
+   "second_reason": "Sadness associated with increased activity in many areas"
+  },
+  {
+   "id": "58b6e59779",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Signal acquisition from motor cortex during tasks",
+   "second_note": "unsure",
+   "second_reason": "Signal classification method using motor cortex"
+  },
+  {
+   "id": "03e3883fe5",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Hormone feedback",
+   "second_note": "",
+   "second_reason": "Hormone feedback"
+  },
+  {
+   "id": "07c921842f",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Cortex development linked to processing and enhanced vision",
+   "second_note": "unsure",
+   "second_reason": "Sensory cortices process senses; size hints at eyesight"
+  },
+  {
+   "id": "be07f4fd57",
+   "label": "too_strong",
+   "second": "too_strong",
+   "note": "reported, unsure",
+   "reason": "Says reward learning is controlled by dorsal striatum",
+   "second_note": "unsure",
+   "second_reason": "Reward learning said to be controlled by dorsal striatum"
+  },
+  {
+   "id": "526f5783d9",
+   "label": "too_strong",
+   "second": "fair",
+   "note": "reported, unsure",
+   "reason": "Says hypothalamus serves to control mating behavior",
+   "second_note": "unsure",
+   "second_reason": "Links hypothalamus to controlling mating behavior"
+  },
+  {
+   "id": "05e0c37943",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Diffusion metrics by age",
+   "second_note": "",
+   "second_reason": "Diffusion metrics by age"
+  },
+  {
+   "id": "e21fdf3000",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Section counting method",
+   "second_note": "",
+   "second_reason": "Cell counting method"
+  },
+  {
+   "id": "40b7122c50",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Alcohol cue response measured in putamen",
+   "second_note": "unsure",
+   "second_reason": "Alcohol cue response measured in putamen"
+  },
+  {
+   "id": "e565e8791d",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported",
+   "reason": "Unpleasant pictures raised activity in empathy-associated area",
+   "second_note": "reported",
+   "second_reason": "Unpleasant pictures raised activity in empathy-associated area"
+  },
+  {
+   "id": "4ff173532c",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Stress response largely, not solely, governed by axis",
+   "second_note": "unsure",
+   "second_reason": "Stress response largely governed by HPA axis"
+  },
+  {
+   "id": "157bdf81c3",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Learning tied to signaling pathway, not area",
+   "second_note": "unsure",
+   "second_reason": "Learning tied to receptor pathways, not the area"
+  },
+  {
+   "id": "436b780473",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Several areas of interest for memory",
+   "second_note": "",
+   "second_reason": "Areas of interest for studying memory"
+  },
+  {
+   "id": "ecc583b22c",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "IL-6 expression with age",
+   "second_note": "",
+   "second_reason": "IL-6 expression by age"
+  },
+  {
+   "id": "72b49fa8ad",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Visual expertise associated with increased reward activation",
+   "second_note": "",
+   "second_reason": "Expertise associated with increased reward activation"
+  },
+  {
+   "id": "be09d61e4d",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Hypothalamus hormones influence mood and sleep",
+   "second_note": "",
+   "second_reason": "Hypothalamus produces hormones that influence mood"
+  },
+  {
+   "id": "a435f054fe",
+   "label": "too_strong",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Amygdala called essential area responsible for emotion",
+   "second_note": "unsure",
+   "second_reason": "Called an essential area, yet responsible for emotion"
+  },
+  {
+   "id": "e622699291",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Pain inference encoded in and involves several regions",
+   "second_note": "",
+   "second_reason": "Pain inference encoded in and involves several regions"
+  },
+  {
+   "id": "d3b743ad4b",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Thalamic connection changes in illness",
+   "second_note": "",
+   "second_reason": "Thalamic connection changes in illness"
+  },
+  {
+   "id": "b6621cfb7d",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Hyperactivity related to perfusion",
+   "second_note": "",
+   "second_reason": "Hyperactivity and perfusion only"
+  },
+  {
+   "id": "b97a119ff3",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Toxin acts on cells",
+   "second_note": "",
+   "second_reason": "Toxin acts on granule cells"
+  },
+  {
+   "id": "2307f1269e",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Disease seed region",
+   "second_note": "",
+   "second_reason": "Disease spread and atrophy"
+  },
+  {
+   "id": "f62ba9070e",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Hippocampal atrophy measurement",
+   "second_note": "",
+   "second_reason": "Hippocampal atrophy in disease"
+  },
+  {
+   "id": "9f3dde9b39",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Broca's area damage linked to expressive aphasia",
+   "second_note": "",
+   "second_reason": "Broca's area damage linked to aphasia"
+  },
+  {
+   "id": "c7f0f1a958",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Imaging figure caption",
+   "second_note": "",
+   "second_reason": "Imaging figure caption"
+  },
+  {
+   "id": "2364090fe3",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Synaptic plasticity finding",
+   "second_note": "",
+   "second_reason": "LTP maintenance only"
+  },
+  {
+   "id": "97773050e9",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Role mentioned but not specified",
+   "second_note": "",
+   "second_reason": "Role mentioned but not named"
+  },
+  {
+   "id": "bdbf1059d1",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "BDNF expression after exercise",
+   "second_note": "",
+   "second_reason": "Exercise and BDNF expression"
+  },
+  {
+   "id": "4144636b26",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Striatal circuits may drive action selection",
+   "second_note": "unsure",
+   "second_reason": "Striatal cell assemblies may drive action selection"
+  },
+  {
+   "id": "e2f44cafd4",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Hippocampus supports memory formation",
+   "second_note": "",
+   "second_reason": "Hippocampus supports memory formation"
+  },
+  {
+   "id": "396cf61242",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Reflex pathway wiring to eye muscles",
+   "second_note": "unsure",
+   "second_reason": "Motor wiring for eye movement"
+  },
+  {
+   "id": "55c3d3e488",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported, unsure",
+   "reason": "Amygdala damage removes fear in dogs",
+   "second_note": "unsure, reported",
+   "second_reason": "Amygdala damage removes fear; lesion finding"
+  },
+  {
+   "id": "9b72bb3e58",
+   "label": "too_strong",
+   "second": "too_strong",
+   "note": "",
+   "reason": "Wernicke's area responsible for assigning language meaning",
+   "second_note": "",
+   "second_reason": "Wernicke's area alone responsible for language meaning"
+  },
+  {
+   "id": "1aeaf55d35",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Receptor location",
+   "second_note": "",
+   "second_reason": "Receptor signaling"
+  },
+  {
+   "id": "b8bcf1edd5",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Group differences in ALFF values",
+   "second_note": "",
+   "second_reason": "ALFF differences between groups"
+  },
+  {
+   "id": "002fdb5fcd",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported, unsure",
+   "reason": "Hippocampal neurogenesis could counter stress and depression",
+   "second_note": "unsure, reported",
+   "second_reason": "Hippocampal neurogenesis could counter stress and depression"
+  },
+  {
+   "id": "e4c29c1630",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Encoding and memory tasks changed regional activity",
+   "second_note": "",
+   "second_reason": "Memory tasks showed activity differences in regions"
+  },
+  {
+   "id": "13dfc957b6",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported, unsure",
+   "reason": "SCN receptors thought involved in sleep",
+   "second_note": "unsure",
+   "second_reason": "Receptors in suprachiasmatic nucleus contribute to sleep"
+  },
+  {
+   "id": "e1ff020cec",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Imaging tool demonstration",
+   "second_note": "",
+   "second_reason": "Imaging demonstration in mice"
+  },
+  {
+   "id": "db23c4ef04",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Trial design with stimulation site",
+   "second_note": "unsure",
+   "second_reason": "Trial design; no claim about area's job"
+  },
+  {
+   "id": "d60e7816c2",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported, unsure",
+   "reason": "Threat sensitivity and politics associated with amygdala volume",
+   "second_note": "unsure, reported",
+   "second_reason": "Conservatism associated with amygdala volume"
+  },
+  {
+   "id": "51b4ac9800",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Radiation doses",
+   "second_note": "",
+   "second_reason": "Radiation doses"
+  },
+  {
+   "id": "a547211835",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Protein detection method",
+   "second_note": "",
+   "second_reason": "Protein detection method"
+  },
+  {
+   "id": "9797ff5ec5",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Naming problem caused by cortex-language center disconnect",
+   "second_note": "unsure",
+   "second_reason": "Naming loss tied to cortex-language center disconnect"
+  },
+  {
+   "id": "5bed91c685",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Protein levels in schizophrenia",
+   "second_note": "",
+   "second_reason": "Protein levels in schizophrenia"
+  },
+  {
+   "id": "e15ceef445",
+   "label": "fair",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Hippocampal theta role tied to understanding memory",
+   "second_note": "unsure",
+   "second_reason": "Theta role and memory mentioned without a claim"
+  },
+  {
+   "id": "73ed1060ec",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Movement disorder course",
+   "second_note": "",
+   "second_reason": "Disease course"
+  },
+  {
+   "id": "621945a9e1",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Protein accumulation in neurons",
+   "second_note": "",
+   "second_reason": "Protein accumulation"
+  },
+  {
+   "id": "9e596ecd5b",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Receptor properties",
+   "second_note": "",
+   "second_reason": "Channel properties"
+  },
+  {
+   "id": "c5d415ca21",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Attachment predicted to activate OFC and DLPFC",
+   "second_note": "",
+   "second_reason": "Predicts attachment will activate these areas"
+  },
+  {
+   "id": "f7865f000b",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Aggression associated with several regions",
+   "second_note": "",
+   "second_reason": "Aggression associated with several brain regions"
+  },
+  {
+   "id": "50d73b7c23",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "dlPFC associated with angry responses",
+   "second_note": "",
+   "second_reason": "dlPFC associated with angry responses"
+  },
+  {
+   "id": "41a4b53de1",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Certain hypothalamic neurons regulate appetite",
+   "second_note": "unsure",
+   "second_reason": "Arcuate neurons regulate appetite, among heterogeneous populations"
+  },
+  {
+   "id": "e13d1d00f7",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Cell preparation",
+   "second_note": "",
+   "second_reason": "Cell preparation"
+  },
+  {
+   "id": "b94ecdf81a",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Insular means island here",
+   "second_note": "",
+   "second_reason": "Insular means island; not the brain"
+  },
+  {
+   "id": "cbea7958e9",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Book title, insular means island",
+   "second_note": "",
+   "second_reason": "Book title about island reptiles"
+  },
+  {
+   "id": "05db0de1e6",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Neuron excitability",
+   "second_note": "",
+   "second_reason": "Neuron excitability"
+  },
+  {
+   "id": "c894f225e5",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Striatal atrophy timing",
+   "second_note": "",
+   "second_reason": "Striatal atrophy timing"
+  },
+  {
+   "id": "5cca0732ac",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Peptide stimulates neurons",
+   "second_note": "",
+   "second_reason": "Peptide stimulates neurons"
+  },
+  {
+   "id": "dc82f65dc2",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Fluid drainage route",
+   "second_note": "",
+   "second_reason": "Fluid drainage route"
+  },
+  {
+   "id": "d200d91c5d",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Gene expression in tissue",
+   "second_note": "",
+   "second_reason": "Lipids and gene expression"
+  },
+  {
+   "id": "a3f259204f",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Projections may be needed for learned actions",
+   "second_note": "",
+   "second_reason": "Striatal projections necessary for learned motor actions"
+  },
+  {
+   "id": "c7c17a69dc",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Enzyme and carbohydrate metabolism",
+   "second_note": "",
+   "second_reason": "Glucokinase and metabolism"
+  },
+  {
+   "id": "2799311497",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Transcriptome dataset description",
+   "second_note": "",
+   "second_reason": "Transcriptome dataset"
+  },
+  {
+   "id": "4afde6bffa",
+   "label": "too_strong",
+   "second": "too_strong",
+   "note": "unsure",
+   "reason": "Prefrontal cortex called responsible for emotional regulation",
+   "second_note": "unsure",
+   "second_reason": "Prefrontal cortex being responsible for emotion regulation"
+  },
+  {
+   "id": "84a1a29aa7",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported, unsure",
+   "reason": "Auditory activation interpreted as correlate of music fondness",
+   "second_note": "reported",
+   "second_reason": "Auditory cortex activation correlated with musical fondness"
+  },
+  {
+   "id": "68e3afdd82",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Cell counting method",
+   "second_note": "",
+   "second_reason": "Cell damage counting"
+  },
+  {
+   "id": "988a6a0322",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Stimulating motor areas may improve motor control",
+   "second_note": "unsure",
+   "second_reason": "Stimulating motor areas may improve motor control"
+  },
+  {
+   "id": "306dcc16e7",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Connectivity mediated trauma and cognitive symptom link",
+   "second_note": "",
+   "second_reason": "ACC connectivity mediated link with depression score"
+  },
+  {
+   "id": "596927647c",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Impulsivity correlated with putamen volume",
+   "second_note": "reported",
+   "second_reason": "Impulsivity scores related to putamen volume"
+  },
+  {
+   "id": "efc860029a",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Atrophy alters connectivity",
+   "second_note": "",
+   "second_reason": "Atrophy and connectivity"
+  },
+  {
+   "id": "56f5c5ddcb",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Areas involved in motor and cognitive functions",
+   "second_note": "",
+   "second_reason": "Areas involved in motor and cognitive functions"
+  },
+  {
+   "id": "c6dce56021",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Thalamus engaged during nostalgia and pain encoding",
+   "second_note": "",
+   "second_reason": "Nostalgia and pain encoding engaged thalamus"
+  },
+  {
+   "id": "b763cea19c",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Amygdala coupling linked to lower anxiety",
+   "second_note": "",
+   "second_reason": "Coupling linked to threat reactivity and lower anxiety"
+  },
+  {
+   "id": "30773bec8a",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Reports no significant correlation",
+   "second_note": "unsure",
+   "second_reason": "Reports no correlation, so no positive link"
+  },
+  {
+   "id": "1c5b62ab4f",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Blocking pathway stops depressive-like consequences",
+   "second_note": "",
+   "second_reason": "Inhibiting pathway blocks depressive-like behavior"
+  },
+  {
+   "id": "406d8457cf",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Reduced hippocampal neurogenesis contributes to depression-like behavior",
+   "second_note": "unsure",
+   "second_reason": "Reduced hippocampal neurogenesis contributes to depression-like behavior"
+  },
+  {
+   "id": "87ce1aafec",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "DLPFC stimulation eases depression and cognitive impairment",
+   "second_note": "unsure",
+   "second_reason": "DLPFC stimulation eases depression"
+  },
+  {
+   "id": "ff5faddd90",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Species used in research",
+   "second_note": "",
+   "second_reason": "Which species are studied"
+  },
+  {
+   "id": "6f720d48aa",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Regions involved in balance and motor learning",
+   "second_note": "",
+   "second_reason": "Regions involved in balance control and learning"
+  },
+  {
+   "id": "81b760dcaa",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Visual neuron stimulation, no explicit ability claim",
+   "second_note": "unsure",
+   "second_reason": "Stimulation of visual cortex; experience not named"
+  },
+  {
+   "id": "56896eed78",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Transporter location",
+   "second_note": "",
+   "second_reason": "Transporter location"
+  },
+  {
+   "id": "fc65c2dd2f",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Anatomical innervation",
+   "second_note": "",
+   "second_reason": "Anatomical innervation"
+  },
+  {
+   "id": "ce4ad35cd7",
+   "label": "fair",
+   "second": "fair",
+   "note": "",
+   "reason": "Unfamiliar music raised activity in attention areas",
+   "second_note": "",
+   "second_reason": "Unfamiliar music raised activity in attention areas"
+  },
+  {
+   "id": "7e1d785792",
+   "label": "fair",
+   "second": "fair",
+   "note": "reported",
+   "reason": "Attachment task activated orbitofrontal cortex",
+   "second_note": "reported",
+   "second_reason": "Attachment task activated orbitofrontal cortex"
+  },
+  {
+   "id": "8fe94b122c",
+   "label": "fair",
+   "second": "fair",
+   "note": "unsure",
+   "reason": "Visual input activates visual cortex",
+   "second_note": "unsure",
+   "second_reason": "Visual field input activates visual cortex"
+  },
+  {
+   "id": "72cda223fe",
+   "label": "neither",
+   "second": "neither",
+   "note": "unsure",
+   "reason": "Hippocampal efficiency is only a passing factor",
+   "second_note": "unsure",
+   "second_reason": "Hippocampal efficiency mentioned; ability not named"
+  },
+  {
+   "id": "97ce8959b2",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Hormone drug effect",
+   "second_note": "",
+   "second_reason": "Hormonal ovulation trigger"
+  },
+  {
+   "id": "3391ca3271",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Volume loss prevention",
+   "second_note": "",
+   "second_reason": "Volume loss and treatment"
+  },
+  {
+   "id": "fc2d6c3fe3",
+   "label": "neither",
+   "second": "neither",
+   "note": "",
+   "reason": "Cortical layer anatomy",
+   "second_note": "",
+   "second_reason": "Anatomy"
+  }
+ ]
+}

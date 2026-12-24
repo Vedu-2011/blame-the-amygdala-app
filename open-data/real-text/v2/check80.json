@@ -1,0 +1,43 @@
+{
+ "note": "A check that nothing got worse. Not a new blind score.",
+ "open_40": {
+  "old": {
+   "of": 40,
+   "right": 39,
+   "caught": 14,
+   "too_strong": 14,
+   "wrong_flags": 0
+  },
+  "new": {
+   "of": 40,
+   "right": 39,
+   "caught": 14,
+   "too_strong": 14,
+   "wrong_flags": 0
+  }
+ },
+ "formerly_sealed_40": {
+  "old": {
+   "of": 40,
+   "right": 29,
+   "caught": 8,
+   "too_strong": 13,
+   "wrong_flags": 3
+  },
+  "new": {
+   "of": 40,
+   "right": 30,
+   "caught": 8,
+   "too_strong": 13,
+   "wrong_flags": 2
+  }
+ },
+ "answers_changed": [
+  {
+   "id": "0890812fde",
+   "label": "fair",
+   "old": "too_strong",
+   "new": "fair"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "negation": {
+  "sentences": 90,
+  "flagged": 0,
+  "false_alarms": [],
+  "in_random_150": 18,
+  "misses_in_random_150": []
+ },
+ "lesion or damage": {
+  "sentences": 71,
+  "flagged": 3,
+  "false_alarms": [
+   "7d7d981a2f",
+   "d76b15d21c"
+  ],
+  "in_random_150": 7,
+  "misses_in_random_150": []
+ },
+ "animal study": {
+  "sentences": 180,
+  "flagged": 2,
+  "false_alarms": [
+   "43b012a2fb"
+  ],
+  "in_random_150": 22,
+  "misses_in_random_150": []
+ },
+ "quote marks": {
+  "sentences": 36,
+  "flagged": 0,
+  "false_alarms": [],
+  "in_random_150": 5,
+  "misses_in_random_150": [
+   "fcd573b1e6"
+  ]
+ }
+}
