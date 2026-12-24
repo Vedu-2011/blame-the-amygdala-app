@@ -72,7 +72,7 @@ The study data isn't mine. It comes from NeuroQuery and stays under its own BSD-
 - `public/data/model.json`: the model I trained on it
 - `open-data/raw/`, `open-data/data/` and `open-data/eval/browser_check.json`: the data files I used, and what I made from them
 
-The extension zip holds both license texts. The 40 sentences in `tests/unit/open40.json` are short quotes from public web pages, each with its link. They belong to their authors, not to me. The sentences in `open-data/real-text/` are quotes too, each with its link, author and license: CC BY for papers, CC BY-SA 4.0 for Wikipedia, and NIH pages, which are public domain unless a page says otherwise.
+The extension zip holds both license texts. The 40 sentences in `tests/unit/open40.json` are short quotes from public web pages, each with its link. They belong to their authors, not to me. The sentences in `open-data/real-text/` are quotes too, each with its link, author and license: CC BY for papers and CC BY-SA 4.0 for Wikipedia. NIH pages are public domain unless a page says otherwise.
 
 The fonts, Epilogue and Literata, are under the SIL Open Font License. The papers and atlases behind the area centers are credited on /method.
 

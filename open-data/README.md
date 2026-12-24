@@ -59,7 +59,7 @@ Done after the main test, to see how the reader does on ordinary text. An AI lab
 | `real-text/v2/` | 2,326 other sentences, the same rules | 62 | 52 |
 | `real-text/v2/` | the same 2,326, the reader in this repo now | 46 | 36 |
 
-I changed the rules after reading the first 1,199, so those can't score the new reader. `real-text/v2/CHANGES.md` lists each change. In each folder, `PLAN.md` was written before collecting (again, you have my word for it) and lists what changed later, and `RESULTS.md` has the limits.
+I changed the rules after reading the first 1,199, so those can't score the new reader. `real-text/v2/CHANGES.md` lists each change. In each folder, `PLAN.md` was written before collecting (this repo can't prove that, so you have my word for it) and lists what changed later, and `RESULTS.md` has the limits.
 
 To count it all again from the saved answers and labels:
 
