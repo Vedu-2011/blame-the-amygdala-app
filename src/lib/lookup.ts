@@ -1,5 +1,5 @@
 import { counts, halves, lexicon as base, type Halves } from "./counts";
-import { BRAIN_WORD, CIRCUIT, HOLDS, INSIDE, JOB, JOB_AREA, KIN, LONGER, MORE_PLACES, NATIVE, NEAR, NOT_MOTOR, OTHER_SENSE, PASSING, SAME, SAY, SEE, SHARED, SHARED_AREA, SHORT, SHORT_NEEDS_BRAIN, TIED } from "./names";
+import { BRAIN_WORD, CIRCUIT, HOLDS, INSIDE, JOB, JOB_AREA, KIN, LONGER, MORE_PLACES, NATIVE, NEAR, NOT_BRAIN, NOT_MOTOR, OTHER_SENSE, PASSING, SAME, SAY, SEE, SHARED, SHARED_AREA, SHORT, SHORT_NEEDS_BRAIN, TIED } from "./names";
 import { findAll, NICK_AREA, NICKNAME, OTHER_AREA } from "./reader/find";
 import type { Hit } from "./reader/types";
 import { sentences } from "./sentences";
@@ -72,7 +72,9 @@ function places(text: string): Place[] {
     const start = m.index!, end = start + word.length;
     if (!hits.some((h) => start < h.end && h.start < end)) hits.push({ id, start, end, text: word });
   };
-  for (const [id, re] of Object.entries(SHORT)) for (const m of text.matchAll(re)) if (!SHORT_NEEDS_BRAIN.test(m[0]) || BRAIN_WORD.test(text)) add(id, m);
+  const short = Object.entries(SHORT).flatMap(([id, re]) => [...text.matchAll(re)].map((m) => ({ id, m })));
+  const sure = hits.length > 0 || new Set(short.map((x) => x.id)).size > 1 || BRAIN_WORD.test(text);
+  for (const { id, m } of short) if (sure || !SHORT_NEEDS_BRAIN.test(m[0])) add(id, m);
   for (const m of text.matchAll(SHARED)) add(SHARED_AREA[m[1].toLowerCase()], m);
   // "Visual area V4" is not the visual area that is counted.
   const other = (h: Hit) => LONGER.some(([id, word, before, after]) => id === h.id.split(":")[0] && word.test(h.text) && (before?.test(text.slice(Math.max(0, h.start - 40), h.start)) || after?.test(text.slice(h.end))));
@@ -81,6 +83,8 @@ function places(text: string): Place[] {
     // "The right pars opercularis" says which side it is.
     const side = kind === "part" && HOLDS[Number(rest)].sides && !/\b(?:left|right)\s+(?:and|or)\s+(?:left|right)\s+$/i.test(text.slice(0, h.start)) && text.slice(0, h.start).match(/\b(left|right)[\s-]+$/i)?.[1].toLowerCase();
     if (side) return [{ ...h, id: side === "left" ? "broca" : "ifg_right", place: "inside" }];
+    // "The left and right inferior frontal gyrus" is both.
+    if (/^(?:left|right)\b/i.test(h.text) && /^(?:broca|ifg_right)$/.test(kind) && /\b(?:left|right)\s+(?:and|or)\s+$/i.test(text.slice(0, h.start))) return ["broca", "ifg_right"].map((id) => ({ ...h, id, place: null }));
     if (kind === "inside") return [{ ...h, id: rest, place: "inside" }];
     if (kind === "part") return HOLDS[Number(rest)].parts.map((id) => ({ ...h, id, place: HOLDS[Number(rest)].sides ? "side" : "part", unclear: HOLDS[Number(rest)].unclear }));
     return [{ ...h, place: null }];
@@ -88,16 +92,19 @@ function places(text: string): Place[] {
 }
 
 function find(text: string): { areas: Place[]; topics: Hit[]; nickname: string | null } {
-  let areas = places(text)
+  const every = places(text);
+  let areas = every
     // "acc. to the report" and "an insular town" are not brain areas.
-    .filter((a) => !/^(?:acc|pcc|ofc|vta|tpj)$/i.test(a.text) || a.text === a.text.toUpperCase())
+    .filter((a) => !/^(?:acc|pcc|ofc|vta|tpj)$/i.test(a.text) || (a.text === a.text.toUpperCase() && !(/^(?:ACC|VTA)$/.test(a.text) && NOT_BRAIN.test(text))))
     .filter((a) => a.text.toLowerCase() !== "insular" || BRAIN.test(text));
   // "It sits between the visual cortex and the motor cortex" is about another place.
   const others = uncounted(text, areas);
   const only = areas.filter((a) => !passing(text, a, areas));
   if (only.length || others.some((o) => o.start < areas[0]?.start)) areas = only;
   const seen = [...text.matchAll(SEE)].map((m) => ({ id: "vision", start: m.index, end: m.index + m[0].length, text: m[0] }));
-  let topics = [...findAll(text, lexicon.topics), ...seen].filter((t) => !areas.some((a) => t.start < a.end && a.start < t.end))
+  let topics = [...findAll(text, lexicon.topics), ...seen].filter((t) => ![...areas, ...every].some((a) => t.start < a.end && a.start < t.end))
+    // "The olfactory cortex is close to the amygdala": the name of a place is not what the amygdala does.
+    .filter((t) => !/^olfactory$/i.test(t.text) || !/^\s+(?:cortex|cortices|nucle(?:us|i))\b/i.test(text.slice(t.end)))
     .filter((t) => !NOT_A_FEELING.some(([word, after]) => word.test(t.text) && after.test(text.slice(t.end))))
     .filter((t) => !OTHER_SENSE.some(([word, before, after]) => word.test(t.text) && (before?.test(text.slice(Math.max(0, t.start - 40), t.start)) || after?.test(text.slice(t.end)))))
     .filter((t) => !(/^treats?$/i.test(t.text) && /\b(?:to|can|could|may|might|will|would|that|which|drugs?|doctors?|they|we)\s+$/i.test(text.slice(0, t.start))))
@@ -183,7 +190,7 @@ function gapIn(text: string): string {
 function own(a: Place): Hit | null {
   const short = ({ V1: "visual", A1: "auditory", M1: "motor", S1: "somatosensory" } as Record<string, string>)[a.text];
   if (short) return { ...findAll(short, lexicon.topics)[0], start: a.start, end: a.end, text: a.text };
-  const word = a.text.match(/^(?:primary )?(visual|auditory|motor|somatosensory)\b/i);
+  const word = a.text.match(/^(?:(?:primary|early|sensory) )?(visual|auditory|motor|somatosensory)\b/i);
   const t = word && findAll(word[1], lexicon.topics)[0];
   return t ? { ...t, start: a.start + word[0].length - word[1].length, end: a.start + word[0].length } : null;
 }
@@ -222,13 +229,16 @@ function choose(text: string, areas: Place[], topics: Hit[], all: Pair[], nickna
   const wide = areas.every((a) => a.unclear) ? areas[0] : null;
   const others = uncounted(text, areas), places = [...areas, ...others];
   const free = (from: number, to: number) => !places.some((p) => p.start >= from && p.end <= to);
+  // "The brain stem controls sleep, the cerebellum controls movement": sleep already belongs to the brain stem.
+  const named = [...places, ...findAll(text, [{ id: "", words: lexicon.tooBroad ?? [] }])];
+  const taken = (t: Hit, a?: Hit) => named.some((p) => p !== a && p.end <= t.start && !named.some((x) => x.start >= p.end && x.end <= t.start) && TIED.test(text.slice(p.end, t.start)));
   const tied = (a: Hit, t: Hit) => (t.start >= a.end ? free(a.end, t.start) && (TIED.test(text.slice(a.end, t.start)) || RIGHT_AFTER.test(text.slice(a.end, t.start)))
     // "The area that controls sleep, called the hypothalamus".
-    : t.end <= a.start && TIED.test(text.slice(Math.max(0, t.start - 60), t.start)) && /^(?:\s+[\w-]+){0,2}\s*[,:(–—-]+\s*(?:is\s+|called\s+|known\s+as\s+|such\s+as\s+|including\s+)?(?:the\s+)?$/i.test(text.slice(t.end, a.start)));
+    : t.end <= a.start && !taken(t, a) && TIED.test(text.slice(Math.max(0, t.start - 60), t.start)) && /^(?:\s+[\w-]+){0,2}\s*[,:(–—-]+\s*(?:is\s+|called\s+|known\s+as\s+|such\s+as\s+|including\s+)?(?:the\s+)?$/i.test(text.slice(t.end, a.start)));
   const at = new Map(all.map((p) => { const a = areas.find((x) => lexicon.areas.find((l) => l.id === x.id)!.name === p.area)!; return [p, { a, t: topics.find((t) => t.id === p.halves?.topic.id) }]; }));
   const strong = (p: Pair) => { const { a, t } = at.get(p)!; return !!t && tied(a, t); };
   // A feeling tied to another place in the same sentence is not this place's.
-  const theirs = (p: Pair) => { const { t } = at.get(p)!; return !!t && others.some((o) => o.end <= t.start && free(o.end, t.start) && TIED.test(text.slice(o.end, t.start))); };
+  const theirs = (p: Pair) => { const { a, t } = at.get(p)!; return !!t && (others.some((o) => o.end <= t.start && free(o.end, t.start) && TIED.test(text.slice(o.end, t.start))) || (t.end <= a.start && taken(t, a))); };
   // "Visual attention", "math anxiety": the last word is the main one, so a word right in front of another feeling comes after it.
   const front = (p: Pair) => { const { t } = at.get(p)!; return !!t && topics.some((x) => x.id !== "faces" && x.start > t.end && /^\s+$/.test(text.slice(t.end, x.start))); };
   const order = new Map(all.map((p, i) => [p, (strong(p) ? 0 : theirs(p) ? 2000 : 1000) + (front(p) ? 500 : 0) + (at.get(p)!.a.unclear && !wide ? 5000 : 0) + i]));

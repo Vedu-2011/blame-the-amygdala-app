@@ -53,18 +53,20 @@ export const SAME: Words = {
 export const SHORT: Record<string, RegExp> = {
   visual_primary: /\bV1\b/g, somatosensory: /(?<!\b(?:Fig|Figs|Figure|Figures|Table|Tables|Text|Movie|Video|File|Data|Appendix|and|to)\.?\s)\bS1\b(?!\s+(?:nerve|root|vertebra|dis[ck]))/g,
   auditory: /\bA1\b(?=[^.]*(?:audit|sound|hear|tone))|(?<=(?:audit|sound|hear|tone)[^.]*)\bA1\b/g, motor: /\bM1\b(?!\s+(?:chips?|Macs?|Pro|Max|processors?|macrophages?|receptors?))(?=[^.]*(?:motor|mov))|(?<=(?:motor|mov)[^.]*)\bM1\b/g,
-  sma: /(?<!pre-?)\bSMA\b/gi, occipital_outer: /\bLOC\b(?=[^.]*(?:object|shape|visual|occipital))/g, fusiform: /\bFFA\b/g, accumbens: /\bNAcc?\b/g,
+  sma: /(?<!pre-?|\bwith\s)\bSMA\b/gi, occipital_outer: /\bLOC\b(?=[^.]*(?:object|shape|visual|occipital))/g, fusiform: /\bFFA\b/g, accumbens: /\bNAcc?\b/g,
   cingulate_mid: /\bMCC\b/g, acc_upper: /\bdACC\b/g, acc_front: /\b(?:pgACC|rACC)\b/g, acc_lower: /\bsgACC\b/g, dlpfc: /\bDL-?PFC\b/gi, tpj: /\brTPJ\b/g,
   temporal_sup: /\bp?STG\b/g, parietal_inf: /\bIPL\b/g, parietal_sup: /(?<!\bdB\s*)\bSPL\b/g, vta: /\bVTA\b/g, substantia_nigra: /\bSNc\b/g,
 };
 
-/** Short forms with a common second meaning: a muscle disease, a fatty acid, a bone in the back. They count only next to a word about the brain. */
-export const SHORT_NEEDS_BRAIN = /^(?:S1|SMA|FFA|SPL|IPL|VTA|NAcc?|MCC|p?STG|SNc|M1)$/i;
-export const BRAIN_WORD = /\b(?:brains?|neuro\w*|neural|neurons?|cort(?:ex|ices|ical)|gyrus|gyri|parietal|midbrain|f?MRI|dopamin\w*|activat\w*|(?:lit|lights?)\s+up)\b/i;
+/** Short forms with a common second meaning: a muscle disease, a fatty acid, a bone in the back. They count only next to a word about the brain, or another place in it. */
+export const SHORT_NEEDS_BRAIN = /^(?:S1|SMA|FFA|SPL|IPL|MCC|p?STG|SNc|M1)$/i;
+export const BRAIN_WORD = /\b(?:brains?|neuro\w*|neural|neurons?|cort(?:ex|ices|ical)|gyrus|gyri|parietal|midbrain|f?MRI|dopamin\w*|activat\w*|(?:lit|lights?)\s+up|(?:was|were|is|are)\s+(?:(?:more|less|most|also|very)\s+)?active|activity\s+in\s+(?:(?:both|the|left|right)\s+)*(?:S1|M1|SMA|FFA|SPL|IPL|MCC|p?STG)|stimulat(?:ing|ion\s+of|ed)\s+(?:(?:the|left|right)\s+)*(?:S1|M1|SMA|FFA|SPL|IPL|MCC|p?STG)|FFA\b[^.]*\bfaces?)\b/i;
+/** The bus company and the sports league. */
+export const NOT_BRAIN = /\b(?:bus(?:es)?|transit|riders?|basketball|football|baseball|soccer|tournament|teams?|championship|coach|league)\b/i;
 
 /** A counted name inside a longer one that is a different place: "cingulate motor area", "visual area V4". [the area, the name, what comes before, what comes after] */
 export const LONGER: [string, RegExp, RegExp | null, RegExp | null][] = [
-  ["motor", /^motor/i, /\b(?:cingulate|supplementary|pre-?supplementary|pre-?motor|secondary|second|higher|frontal|eye|speech)[\s-]+$/i, null],
+  ["motor", /^motor/i, /\b(?:cingulate|supplementary|pre-?supplementary|pre-?motor|secondary|second|higher|frontal|eye)[\s-]+$/i, null],
   ["visual_primary", /^visual/i, /\b(?:secondary|second|higher|higher-order|higher-level|associative|association|other|lateral|ventral|dorsal|motion|parietal|temporal)[\s-]+$/i, /^\s*[,(]?\s*(?:areas?\s+)?(?:h?V[2-8]|MT|MST)\b/],
   ["somatosensory", /^somatosensory/i, /\b(?:secondary|second|associative|association)\s+$/i, null],
   ["temporal_mid", /^middle temporal/i, null, /^\s*[,(]?\s*(?:areas?\b|visual\b|MT\b|V5\b)/],
@@ -176,8 +178,8 @@ export const SAY: Words = {
   self: ["sense of self", "self image", "ourselves", "self consciousness", "self identity", "think about yourself", "thinking about yourself"],
   imagination: ["daydreams", "mental image", "mental images", "imagines", "daydreaming", "daydream"],
   lying: ["deceiving", "deceit", "telling lies"],
-  numbers: ["maths", "number sense", "mathematically"],
-  navigation: ["grid cells", "place cells", "spatial map", "spatial maps", "sense of direction", "find their way", "find your way", "find our way", "finding their way", "find its way", "navigates", "navigated", "maze", "mazes", "map of our surroundings", "spatial navigation", "head direction", "spatial cognition", "spatial learning", "place field", "place fields", "landmark", "landmarks", "animals’ locations", "animals' locations", "animal’s location", "animal's location", "location of the animal", "position of the animal", "position of an animal"],
+  numbers: ["number processing", "maths", "number sense", "mathematically"],
+  navigation: ["finding your way", "finding our way", "find our way", "find your way", "find their way", "cognitive map", "cognitive maps", "grid cells", "place cells", "spatial map", "spatial maps", "sense of direction", "find their way", "find your way", "find our way", "finding their way", "find its way", "navigates", "navigated", "maze", "mazes", "map of our surroundings", "spatial navigation", "head direction", "spatial cognition", "spatial learning", "place field", "place fields", "landmark", "landmarks", "animals’ locations", "animals' locations", "animal’s location", "animal's location", "location of the animal", "position of the animal", "position of an animal"],
   surprise: ["prediction-error", "prediction errors", "surprises", "unexpected events", "unexpected event", "surprisingly loud"],
   meditation: ["meditate", "meditates", "meditator"],
 };
@@ -185,6 +187,15 @@ export const SAY: Words = {
 /** The same letters with another meaning. [the word, what comes before it, what comes after it]; one of the two sides has to match. */
 export const OTHER_SENSE: [RegExp, RegExp | null, RegExp | null][] = [
   [/^landmarks?$/i, /\b(?:19\d\d|20\d\d)\s+$/, /^\s+(?:[\w-]+\s+)?(?:stud|paper|trial|work|research|case|ruling|discover|finding|report|decision|event|moment|experiment|law|review)/i],
+  [/^surpris(?:ed|ing|ingly|e)$/i, /\b(?:(?:researchers?|scientists?|teams?|authors?|neuroscientists|experts|doctors|we|I|they|it)\s+(?:(?:was|were|is|are)\s+)(?:[\w-]+\s+)?|(?:researchers|scientists|team|authors|our|my|everyone)['’]?s?['’]?\s+)$/i, /^\s+(?:(?:new|early)\s+)?(?:findings?|results?|discover\w+|twist|role|number|amount|to\s+(?:find|learn|see|discover))\b|^[,:]/i],
+  [/^loved$/i, null, /^\s+ones?\b/i],
+  [/^hurt(?:s|ing)?$/i, null, /^\s+(?:the|your|our|their)\s+(?:[\w-]+\s+)?(?:brain|amygdala|hippocamp|insula|striatum|thalamus|hypothalamus|cerebellum|\w*\s?cortex)/i],
+  [/^sound(?:s|ed|ing)?$/i, null, /^\s+(?:the|an)\s+alarm/i],
+  [/^touch(?:es|ed|ing)?$/i, null, /^\s+(?:up)?on\b/i],
+  [/^errors?$/i, null, /^\s+in\s+(?:the|a|this|these)?\s*(?:genes?|DNA|code|copying|data)\b/i],
+  [/^reach(?:es|ed|ing)?$/i, null, /^\s+(?:the|a|an|its|their|this|that|every)\s+(?:[\w-]+\s+)?(?:brain|amygdala|hippocamp|insula|striatum|thalamus|hypothalamus|cerebellum|\w*\s?cortex|goal|conclusion|age|peak|level|end|point)/i],
+  // Names of places to work and of journals: "University of Reading", "the journal Pain".
+  [/^[A-Z]/, /\b(?:Universit(?:y|ies)|Institutes?|Cent(?:er|re)s?|Departments?|Laborator(?:y|ies)|School|Society|College|Foundation|Association|[Jj]ournals?|Division)\s+(?:(?:of|on|for|the|and|&)\s+|[A-Z][\w-]+,?\s+){0,6}$/, /^\s+(?:(?:and|&)\s+)?(?:[A-Z][\w-]+\s+){0,2}(?:Cent(?:er|re)|Institute|Laborator(?:y|ies)|Lab|Foundation|Society|University|Clinic)\b/],
   [/^Singer$/, /[A-Za-z.]\s+$/, null],
   [/^(?:talk|talks|talking|speaks?|spoke|listens?|listening)$/i, null, /^\s+(?:[\w-]+\s+){0,2}(?:to|with)\s+(?:the|its|their|each|one|other|another|many|reporters)\b/i],
   [/^eyes$/i, /\b(?:above|behind|between|near|below|beneath)\s+(?:the|your|our)\s+$/i, null],
@@ -204,7 +215,8 @@ export const OTHER_SENSE: [RegExp, RegExp | null, RegExp | null][] = [
   [/^(?:moving|walking|running)$/i, /\b(?:freely|awake|head-fixed)[\s-]+$/i, null],
   [/^talking$/i, null, /^\s+to\s+the\s+(?:same|other|rest)\b/i],
   [/^threats?$/i, /\b(?:under|serious|major)\s+$/i, null],
-  [/^learn\w*$/i, /\b(?:machine|deep|supervised|unsupervised|statistical|lessons?|we(?: have)?|scientists(?: have)?|researchers(?: have)?|I|you(?:['’]ll| will)?|want to|wanted to|hope to|let['’]s)[\s-]+$/i, /^\s+(?:more\b|about\b|that\b|algorithms?\b|a lot\b|how the\b)/i],
+  [/^learn\w*$/i, /\b(?:machine|deep|supervised|unsupervised|statistical|lessons?|scientists(?: have)?|researchers(?: have)?|you(?:['’]ll| will)|let['’]s)[\s-]+$/i, /^\s+(?:more\b|about\b|that\b|whether\b|if\b|algorithms?\b|a lot\b|how the\b)/i],
+  [/^learn(?:ed|t)$/i, /\b(?:we(?: have)?|I(?: have)?)\s+$/i, null],
   [/^inhibit(?!ion$)\w*$/i, null, /^(?!\s+(?:control|(?:their|our|your|an?|the|his|her)?\s*(?:behaviou?rs?|responses?|actions?|impulses?|urges?)))/i],
   [/^(?:words?)$/i, /\b(?:in other|other|key|bold)\s+$/i, /^\s+(?:printed|in bold|for\b|limit|count)/i],
   [/^attention$/i, /\b(?:received|attracted|gained|drawn|garnered|much|little|growing|increasing|considerable|special|particular)\s+$/i, null],
@@ -229,7 +241,7 @@ export const OTHER_SENSE: [RegExp, RegExp | null, RegExp | null][] = [
   [/^violin$/i, null, /^[\s-]+plots?/i],
   [/^risks$/i, null, /^\s+(?:of|for|associated|factors?)\b/i],
   [/^reading$/i, /\b(?:further|for|keep)\s+$/i, null],
-  [/^(?:choose|chose|choosing)$/i, /\b(?:we|I|researchers|scientists|authors)\s+$/i, null],
+  [/^(?:choose|chose|choosing)$/i, /(?<!\b(?:when|how|if|as|before|after|time)\s+)\b(?:we|I|researchers|scientists|authors)\s+$/i, null],
   [/^conditioning$/i, /\bair[\s-]+$/i, null],
   [/^word$/i, null, /^\s+(?:“|"|for\b|comes)/i],
   [/^(?:fullness|scent)$/i, null, /^\s+of time/i],
@@ -237,7 +249,7 @@ export const OTHER_SENSE: [RegExp, RegExp | null, RegExp | null][] = [
 /** Words that tie a place to what comes next: "responsible for", "plays a role in". */
 export const TIED = /\b(?:involved\s+in|responsible\s+for|in\s+charge\s+of|implicated\s+in|engaged\s+in|participates?\s+in|(?:important|essential|critical|crucial|necessary|key|vital|needed|required|specialized|specialised|known|used)\s+(?:for|in|to)|(?:associated|connected|concerned|deals?|dealing|helps?|correlated)\s+with|(?:linked|related|tied|dedicated|devoted|selective|sensitive|responds?|contributes?)\s+to|(?:roles?|part|region|area|cent(?:er|re))\s+(?:in|for)|process(?:es|ing)?|controls?|controlling|regulates?|regulating|governs?|handles?|handling|generates?|supports?|supporting|enables?|encodes?|mediates?|(?:helps?|allows?|lets?)\s+(?:us|you|people|them|to))\b(?:(?!\b(?:when|while|after|before|if|because|during|but|as)\b)[^.;:()–—]){0,45}$/i;
 /** "Between the visual cortex and the motor cortex", "signals to the visual cortex": the place is only where something is, or where something goes. */
-export const PASSING = /\b(?:(?:is|are|located|lies?|sits?|found|situated)\s+between|next\s+to|near|behind|beside|above|below|beneath|adjacent\s+to|surrounding|via|(?:transmits?|sends?|relays?|passes|projects?|projecting|connects?)\b[^.,;:]{0,40}\bto)\s+(?:the\s+)?(?:[\w-]+\s+){0,1}$/i;
+export const PASSING = /\b(?:(?:is|are|located|lies?|sits?|found|situated)\s+between|next\s+to|near|behind|beside|above|below|beneath|adjacent\s+to|surrounding|via|(?:inputs?|signals?|information|messages|projections?)\s+from|(?:transmits?|sends?|relays?|passes|projects?|projecting|connects?)\b[^.,;:]{0,40}\bto)\s+(?:the\s+)?(?:[\w-]+\s+){0,1}$/i;
 /** Two feelings that mostly go together. A sentence with both is not a choice between them. */
 export const KIN: string[][] = [["memory", "learning", "working_memory", "navigation"], ["reward", "addiction", "happiness"], ["fear_anxiety", "anxiety", "fear_threat"], ["vision", "faces"], ["hearing", "music"], ["empathy", "social", "theory_of_mind"]];
 /** What an area is named for or best known for. "The visual cortex" and "visual" say the same thing twice. */

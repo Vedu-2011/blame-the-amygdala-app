@@ -172,6 +172,22 @@ describe("sentences that used to get a wrong answer", () => {
     ["The anterior cingulate cortex, part of the cingulate cortex, processes pain.", "anterior cingulate cortex / pain"], ["The SMA, a brain region, handles movement.", "supplementary motor area / movement"],
     ["The part of the brain that handles sight lit up.", "primary visual cortex / vision"],
   ])("puts the right one first: %s", (t, first) => expect(found(t)[0]).toBe(first));
+  // A second reader, the same night.
+  it.each([
+    ["The frontal lobe controls speech, the cerebellum controls balance.", "cerebellum / movement"], ["The temporal lobe processes sound, the hippocampus stores memories.", "hippocampus / memory"],
+    ["The brain stem controls sleep, the cerebellum controls movement and the hypothalamus controls hunger.", "cerebellum / movement"], ["The area that controls sleep, called the hypothalamus, is small.", "hypothalamus / sleep"],
+    ["Just behind the motor cortex is the somatosensory cortex, which processes touch.", "touch cortex / touch"], ["The NAc receives input from the VTA and is important in addiction.", "nucleus accumbens / addiction"],
+    ["The FFA responds to faces more than to houses.", "fusiform gyrus / faces"], ["Activity in the SMA rose before people tapped a finger.", "supplementary motor area / movement"], ["Stimulating S1 made patients feel touch in a robotic hand.", "touch cortex / touch"],
+    ["The ACC was more active when people made errors.", "anterior cingulate cortex / surprise"], ["When we learn something new, connections grow in the hippocampus.", "hippocampus / learning"], ["The insula contains the primary taste cortex.", "insula / food"],
+    ["Neurons in the early visual cortex varied across trials.", "primary visual cortex / vision"], ["The hippocampus helps with finding your way.", "hippocampus / navigation"],
+  ])("puts the right one first: %s", (t, first) => expect(found(t)[0]).toBe(first));
+  it.each([
+    ["The insula sends signals to the motor cortex.", "insula"], ["The amygdala sits near the visual cortex.", "amygdala"], ["The olfactory cortex is close to the amygdala.", "amygdala"], ["The surprising finding was that the insula shrank.", "insula"],
+    ["Scientists were surprised to find that the cerebellum was active too.", "cerebellum"], ["Watching a loved one receive a shock activated the anterior insula.", "front insula"], ["Researchers from the University of Reading studied the hippocampus.", "hippocampus"],
+    ["The Center for Pain Research studied the insula.", "insula"], ["The insula study was published in the journal Pain.", "insula"], ["Too much screen time may hurt the hippocampus.", "hippocampus"], ["We learned that the insula is large.", "insula"],
+  ])("finds no feeling or ability in: %s", (t, area) => expect(found(t)).toEqual([`${area} / -`]));
+  it.each(["The VTA announced new bus routes on Monday.", "The ACC announced its decision on the basketball tournament.", "Children with SMA were less active than their friends."])("is not about the brain: %s", (t) => expect(found(t)).toEqual([]));
+  it("shows both sides when the sentence names both", () => expect(found("The left and right inferior frontal gyrus were active during reading.")).toEqual(["Broca's area / language", "right inferior frontal gyrus / language"]));
   it("drops what the sentence says it is not linked to", () => expect(found("The amygdala is linked to fear, not to memory.")).toEqual(["amygdala / fear_anxiety"]));
 });
 
