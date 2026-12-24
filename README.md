@@ -27,11 +27,16 @@ No language model, no API key, no account. What you paste stays in your browser.
 
 The study file lists some points more than once. I took out the exact repeats within each study and trained again: 44.0%, against 43.9%.
 
+The 42 named areas put together reach only 32.6% on those 1,244 studies, so the model's lead isn't just from using many areas at once. Only 15% of the points in them fall inside an area I count. I ran this check after the results: [`open-data/checks/all_areas.py`](open-data/checks/all_areas.py).
+
 The topic model was trained and tested only on studies that mention exactly one of its eight topics. Real studies are often messier.
 
 ### The lookup
 
 It shows the area and the feeling it read. If it isn't sure of one, it asks, and shows no number until both are settled.
+
+- A nickname like "reward center" always gets asked about the area. It asks for the feeling too, unless the sentence names just one and hints at no other.
+- Some names mean an exact spot away from where I count, like the fusiform face area. For those it says it has no count, and offers the wider area nearby.
 
 **It never showed a wrong number without asking, and it still missed its target.** On 100 new sentences: 36 right in 2 taps or fewer, 0 wrong without asking. The target, set first, was at least 60 right and at most 2 wrong. The 95% ranges are 27% to 46% right and 0% to 4% wrong.
 
