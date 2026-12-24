@@ -7,7 +7,7 @@ In the fourth test (`../lookup-v4/`) the lookup got 28 of 100 right and 8 wrong,
 This is not a second try at the same test. The four earlier ones stay as they were scored, two of them missed. "Right" means something else here: the visitor can reach the right counts, with their own taps. So these numbers must not be set beside the old 28 as if the lookup had learned to read better. The old way is also run on the same 100, and both are published.
 
 ## What is tested
-`src/lib/ask.ts` in the app at commit @COMMIT, bundled with esbuild, sha256 @SHA. Nothing in it is changed because of what this test finds, unless that is said next to the number.
+`src/lib/ask.ts` in the app at commit 9671b4a, bundled with esbuild, sha256 16ea436eef0e911a6bd7668429a9f37c74b41e923f3f3afb5efdacc8829dfd75. Nothing in it is changed because of what this test finds, unless that is said next to the number.
 
 ## How a sentence is scored
 `follow.mjs` follows a careful reader who knows what both labellers accepted. It uses the same lists, in the same order, that the page shows.
@@ -18,7 +18,9 @@ This is not a second try at the same test. The four earlier ones stay as they we
 ## The target
 **At most 2 wrong without asking, and at least 60 of the 100 right in 2 taps or fewer.** HIT needs both. Scored once and published either way.
 
-**The second half may be out of reach, and I know that before starting.** On the 400 old sentences, used as practice, both labellers share an area and a feeling for only 232 (58 in 100). For the rest there is no pair to reach, whatever the app does. Practice gave @PRACTICE. The target was set before I counted that, so it stays.
+**The second half may be out of reach, and I know that before starting.** On the 400 old sentences, used as practice, both labellers share an area and a feeling for only 232 (58 in 100). For the rest there is no pair to reach, whatever the app does. Practice gave 226 of 400 right in 2 taps or fewer (56 to 57 in 100), 6 more in 3 taps, and none wrong without asking. The target came with the task, before I counted that, so it stays.
+
+The word lists and the rules for when to ask were tuned on those 400, so practice is not a result.
 
 ## Also reported
 Right in any number of taps, how many have the right pair among the buttons shown, taps needed, how often it settles without asking, the share that could be answered at all, each source, each labeller alone, how often the labellers agree, and the old lookup on the same 100. Ranges are 95% Wilson.
