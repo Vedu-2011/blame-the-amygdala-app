@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Backwards } from "@/components/Backwards";
 import { Brain } from "@/components/Brain";
 import { Hero } from "@/components/Hero";
 import { Paste } from "@/components/Paste";
@@ -10,7 +11,7 @@ import pack from "../../public/data/studies.json";
 
 const num = (n: number) => n.toLocaleString("en-US");
 /** The first study in the guessing game, and one more whose title can be shown. */
-const first = pack.studies[0].points as P3[];
+const game = pack.studies[0], first = game.points as P3[];
 const shown = pack.studies.find((s) => s.title.startsWith("Contextual Fear Conditioning in Humans"))!;
 
 /** One dot per study, filled column by column, so the split lines up with the two blocks above it. */
@@ -101,11 +102,7 @@ export default function Home() {
       <section className="last">
         <div className="w">
           <Brain view="top" className="last-brain" spots={first} glow={0} label={`An average brain seen from above, with the ${first.length} points one real study reported`} />
-          <div className="last-words">
-            <h2>Now try it backwards</h2>
-            <p>One real study reported these {first.length} points. Can you tell what it was about? Guess first, then see what the trained model said.</p>
-            <Link className="btn big" href="/guess/">Guess a study from its spots</Link>
-          </div>
+          <Backwards points={first.length} topic={game.topic} title={game.title} link={game.link} picks={["pain", "fear", "memory", "language"]} />
         </div>
       </section>
     </>

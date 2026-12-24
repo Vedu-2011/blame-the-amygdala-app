@@ -15,6 +15,8 @@ const TRY: [string, string, string?][] = [
   ["An article", "A made-up news story, a few paragraphs long.", ARTICLE],
 ];
 
+/** The words a lookup would pick up, marked in the samples. */
+const KEY = /(amygdala|insula|afraid|disgusted|reward center|love)/;
 type Early = HTMLElement & { ready?: boolean; early?: string };
 /** On a slow line the box and buttons show before the page's code has loaded. A press in that gap is kept here, not lost. */
 const KEEP = `(function(s){s.addEventListener("submit",function(e){if(!s.ready){e.preventDefault();s.early=s.querySelector("textarea").value}});s.addEventListener("click",function(e){var b=!s.ready&&e.target.closest(".try");if(b)s.querySelector("textarea").value=s.early=b.dataset.text||b.querySelector("span").textContent})})(document.currentScript.parentElement)`;
@@ -58,7 +60,7 @@ export function Paste() {
       </form>
       <div className="tries" role="group" aria-labelledby="tries-h">
         <h3 id="tries-h">Or tap one of these</h3>
-        {TRY.map(([k, t, all = t]) => <button key={k} type="button" className="try" data-text={all === t ? undefined : all} onClick={() => { setText(all); run(all); }}><b>{k}</b> <span>{t}</span></button>)}
+        {TRY.map(([k, t, all = t]) => <button key={k} type="button" className="try" data-text={all === t ? undefined : all} onClick={() => { setText(all); run(all); }}><b>{k}</b> <span>{t.split(KEY).map((w, i) => (i % 2 ? <mark key={i}>{w}</mark> : w))}</span></button>)}
       </div>
       <div ref={answer} className={list || note ? "results card" : "results"}>
         {/* Only the short line is read aloud for an article, not every sentence in the list. */}

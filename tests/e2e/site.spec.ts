@@ -93,8 +93,12 @@ test("coming back to the front page shows the claim unfixed again", async ({ pag
   await button.click();
   await expect(page.locator(".honest-text")).toBeVisible();
   await page.evaluate(() => ((window as any).same = true));
-  await page.getByRole("link", { name: "Guess a study from its spots" }).click();
+  await page.getByRole("button", { name: "Memory", exact: true }).click();
+  await expect(page.locator(".last .verdicts")).toHaveText("You said memory. It was fear.");
+  await expect(page.locator(".last .verdicts")).toBeFocused();
+  await page.getByRole("link", { name: "Guess more, against the trained model" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "What was this study about?" })).toBeVisible();
+  await expect(page.locator(".game-words")).toContainText("these 6 points");
   await page.getByRole("link", { name: "Blame the Amygdala" }).first().click();
   await expect(button).toBeVisible();
   await page.waitForTimeout(500);

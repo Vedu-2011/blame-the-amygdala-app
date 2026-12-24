@@ -36,6 +36,7 @@ export function Hero() {
             <button ref={button} type="button" className="btn big" onClick={() => setLooked(true)}>Look up this claim</button>
             {/* On a slow line the button shows before the page's code has loaded. A tap in that gap is kept on the button, not lost. */}
             <script dangerouslySetInnerHTML={{ __html: "document.currentScript.previousElementSibling.addEventListener('click',function(){this.early=true})" }} />
+          <p className="small source">The claim: Martin Lindstrom, The New York Times, 2011. Shortened; the full passage is below.</p>
           </>
         ) : (
           <div className="honest">

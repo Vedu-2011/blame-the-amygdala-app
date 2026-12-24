@@ -21,6 +21,8 @@ export function Guess() {
   const [tally, setTally] = useState({ you: 0, model: 0, seen: 0 });
   const answer = useRef<HTMLHeadingElement>(null), ask = useRef<HTMLHeadingElement>(null);
 
+  // The front page plays the first study, so its link starts at the second.
+  useEffect(() => { if (location.hash === "#next") setN(1); }, []);
   useEffect(() => {
     const get = (f: string) => fetch(f).then((r) => (r.ok ? r.json() : Promise.reject(new Error(f))));
     Promise.all([get("/data/model.json"), get("/data/studies.json")]).then(([model, pack]) => setData({ model, pack })).catch(() => setBroken(true));
