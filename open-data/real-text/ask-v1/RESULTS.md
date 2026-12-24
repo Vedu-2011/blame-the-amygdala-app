@@ -37,7 +37,7 @@ I looked at this after the score, so it wasn't in the plan. Of the 62, 34 name n
 ## The app changed after this score
 Later on Dec 24 the lookup got two changes. A nickname that is plain about its feeling asks only for the area. A name for an exact spot I don't count, like the fusiform face area, says so instead of using the wider area.
 
-I ran that version on the same 100 with `recheck.mjs`: still 36 right in 2 taps or fewer and 0 wrong without asking, with no sentence changed. These sentences had been seen by then, so this shows nothing broke and is not a new score. It is in `recheck-dec24.json`. None of the 100 needed either change, so this test says nothing about how well they work. The unit tests in `tests/unit/ask.test.ts` cover them.
+I ran that version on the same 100 with `recheck.mjs`: still 36 right in 2 taps or fewer and 0 wrong without asking, with no sentence changed. These sentences had been seen by then, so this shows nothing broke and is not a new score. It is in `recheck-dec24.json`. Only one of the 100 names such a spot. It was asked about before and still is, now with the reason, and it had no right pair either way. So this test says little about how well the changes work. The unit tests in `tests/unit/ask.test.ts` cover them.
 
 ## What changed along the way
 - The paper index was slow, so the collector asked for smaller pieces, year by year. The pieces added up to the whole list, 3,895 papers. NIH pages with dead links were skipped. Neither changes which sentences come first.
