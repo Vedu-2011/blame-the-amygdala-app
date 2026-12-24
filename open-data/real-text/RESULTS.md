@@ -88,7 +88,7 @@ The `hint` rule disagrees with my own written labelling rules. The rules say "in
 
 ## The 10 worst mistakes
 
-I picked these after seeing the results, to cover different causes. The rule names are in `src/lib/reader/read.ts` in the app. The reader was not changed.
+I picked these after seeing the results, to cover different causes. The rule names are in `src/lib/reader/read.ts` at commit 4d91640. The reader was not changed for this test. `v2/` has what changed after it.
 
 | # | Pattern | What the sentence says | What went wrong |
 |---|---|---|---|

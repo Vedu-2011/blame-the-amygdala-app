@@ -51,15 +51,15 @@ The released file has 469,260 rows of points. The paper counts 418,772. Without 
 
 ## Real text
 
-Done after the main test, to see how the reader does on ordinary text. An AI made every label, and no person has checked them.
+Done after the main test, to see how the reader does on ordinary text. An AI labelled every flagged sentence and a random 150 in each round, and no person has checked the labels.
 
 | Folder | What it is | Flags | Wrong flags |
 |---|---|---|---|
 | `real-text/` | 1,199 sentences, the reader that got the sealed score | 38 | 25 |
-| `real-text/v2/` | 2,326 other sentences, that same reader | 62 | 52 |
+| `real-text/v2/` | 2,326 other sentences, the same rules | 62 | 52 |
 | `real-text/v2/` | the same 2,326, the reader in this repo now | 46 | 36 |
 
-I changed the rules after reading the first 1,199, so those can't score the new reader. `real-text/v2/CHANGES.md` lists each change. In each folder, `PLAN.md` was written before collecting and lists what changed later, and `RESULTS.md` has the limits.
+I changed the rules after reading the first 1,199, so those can't score the new reader. `real-text/v2/CHANGES.md` lists each change. In each folder, `PLAN.md` was written before collecting (again, you have my word for it) and lists what changed later, and `RESULTS.md` has the limits.
 
 To count it all again from the saved answers and labels:
 
@@ -76,6 +76,7 @@ python3 -I open-data/real-text/v2/analyse.py
 - **That the plan came first.** The dates are in the history of a private repo. There, sections 0 to 8 were committed on Dec 23, 2026 at 7:10 AM Pacific, before the counts, and haven't changed since. This public repo can't prove that, so you have my word for it.
 - **The sealed score.** The texts of those 40 sentences aren't in this folder, so you can read each row but not score it again. One of them, the iPhone line, is on the home page. The reader that was scored is an earlier version, commit `21f2052` in the public repo (the plan calls it `05049d9`, its name in the private one). Run `npm run reader` there and you get the fingerprint in `final_score.json`. Since then I changed some of the rules, so that the reader flags fewer fair sentences, and the code that writes the fairer sentence. The sealed score is for the version before that.
 - **The 80 older sentences in `real-text/v2/check80.json`.** Half of them are the sealed ones, so `check80.mjs` needs a file I don't share.
+- **Collecting the second round again.** `real-text/v2/collect.py` needs the first round's saved pages list, which isn't here.
 - **The labels.** An AI session wrote them, and a second one agreed on 76 of 80. No person has checked them.
 
 The plan wasn't blind either. A rough trial earlier that day had already shown which way the answer went. The plan says this too.

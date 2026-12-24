@@ -99,10 +99,10 @@ export default function Method() {
             </>
             : <p>Another 40 are sealed for one final score. It hasn’t been run yet.</p>}
           <p>After that test I changed some rules, because it flagged too many fair sentences in real text. So the {test.sealed ? `${test.sealed.right} of ${test.sealed.total}` : "sealed score"} belongs to the version before.</p>
-          <p><strong>On new real text, {real.now.wrong} of its {real.now.flags} flags were wrong.</strong> That is on {num(real.sentences)} new sentences from papers, Wikipedia and NIH pages. Before the change it was {real.before.wrong} wrong out of {real.before.flags}. Right flags stayed at {real.now.right}. An AI labelled those sentences, and no person has checked the labels.</p>
+          <p><strong>On new real text, {real.now.wrong} of its {real.now.flags} flags were wrong.</strong> That is on {num(real.sentences)} new sentences from papers, Wikipedia and NIH pages. Before the change it was {real.before.wrong} wrong out of {real.before.flags}. Right flags stayed at {real.now.right}. An AI labelled every flagged sentence and a random 150, and no person has checked the labels.</p>
           <p>On the {test.open.total} I built it with, it gets {test.open.right}. That isn’t a fair score, because I fixed the rules by looking at them. The first version got {test.open.first_try}.</p>
           {test.sealed && <p>There are two 39s here. One is {test.open.right} right out of the {test.open.total} it was built with. The other is the {test.sealed.total} sealed sentences, minus the home page claim.</p>}
-          <p>An AI labelled the sentences as too strong, fair or neither, and a second AI session agreed on {test.labels.same} of {test.labels.sentences}. No expert has checked those labels.</p>
+          <p>An AI labelled those first {test.labels.sentences} sentences as too strong, fair or neither, and a second AI session agreed on {test.labels.same} of {test.labels.sentences}. No expert has checked those labels.</p>
         </div>
       </section>
 

@@ -9,7 +9,7 @@ Paste a sentence that blames one brain area for a feeling. It says whether the s
 - **Home:** a famous 2011 claim gets fixed, then you fix your own.
 - **Guess the study:** a real study's points light up. You guess the topic, then a trained model guesses, in your browser.
 - **Chrome extension:** click it on a page. It marks brain claims and shows the honest sentence beside each.
-- **/method:** how it counts, how it reads a sentence, both test scores, and the limits.
+- **/method:** how it counts, how it reads a sentence, the test results, and the limits.
 
 No language model, no API key, no account. What you paste stays in your browser.
 
@@ -31,9 +31,9 @@ Forty sentences is a small test, and an AI wrote the labels. One of the 40 was t
 
 So there are two 39s: 39 right out of the 40 it was built with, and the 40 sealed sentences minus the home page claim.
 
-After that test I changed some rules, because the reader flagged too many fair sentences in real text. The 29 of 40 belongs to the version before the change.
+After that test I changed some rules, because the reader flagged too many fair sentences in real text. The 29 of 40 belongs to the version before the change. I later ran the new reader on the same 40, only to check that nothing got worse. It got 30, but that isn't a blind score.
 
-**On new real text, 36 of the 46 flags were wrong.** I ran both versions on 2,326 new sentences from papers, Wikipedia and NIH pages. Before the change it was 62 flags and 52 wrong. Right flags stayed at 10. An AI labelled those sentences too, and no person has checked the labels. The sentences, labels and scripts are in [`open-data/real-text/`](open-data/README.md#real-text).
+**On new real text, 36 of the 46 flags were wrong.** I ran both versions on 2,326 new sentences from papers, Wikipedia and NIH pages. Before the change it was 62 flags and 52 wrong. Right flags stayed at 10. An AI labelled every flagged sentence and a random 150, and no person has checked the labels. The sentences, labels and scripts are in [`open-data/real-text/`](open-data/README.md#real-text).
 
 ## Run it
 
@@ -72,7 +72,7 @@ The study data isn't mine. It comes from NeuroQuery and stays under its own BSD-
 - `public/data/model.json`: the model I trained on it
 - `open-data/raw/`, `open-data/data/` and `open-data/eval/browser_check.json`: the data files I used, and what I made from them
 
-The extension zip holds both license texts. The 40 sentences in `tests/unit/open40.json` are short quotes from public web pages, each with its link. They belong to their authors, not to me. The sentences in `open-data/real-text/` are quotes too, each with its link, author and license: CC BY for papers, CC BY-SA 4.0 for Wikipedia, public domain for NIH pages.
+The extension zip holds both license texts. The 40 sentences in `tests/unit/open40.json` are short quotes from public web pages, each with its link. They belong to their authors, not to me. The sentences in `open-data/real-text/` are quotes too, each with its link, author and license: CC BY for papers, CC BY-SA 4.0 for Wikipedia, and NIH pages, which are public domain unless a page says otherwise.
 
 The fonts, Epilogue and Literata, are under the SIL Open Font License. The papers and atlases behind the area centers are credited on /method.
 
