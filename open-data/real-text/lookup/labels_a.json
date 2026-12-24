@@ -1,0 +1,757 @@
+{
+ "328487031f": {
+  "areas": [
+   "accumbens",
+   "amygdala"
+  ],
+  "main": "emotion",
+  "also": [
+   "reward",
+   "pain",
+   "love",
+   "fear_anxiety",
+   "sadness"
+  ]
+ },
+ "0e4ee46956": {
+  "areas": [],
+  "main": "learning",
+  "also": [
+   "music"
+  ]
+ },
+ "1607be5e7c": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "memory",
+  "also": []
+ },
+ "5bfefcdbc4": {
+  "areas": [],
+  "main": "learning",
+  "also": []
+ },
+ "21a7df055b": {
+  "areas": [
+   "accumbens"
+  ],
+  "main": "self_control",
+  "also": [
+   "reward"
+  ]
+ },
+ "9bf308e39e": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "emotion",
+  "also": [
+   "social",
+   "reward"
+  ]
+ },
+ "2a33505d25": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer",
+   "auditory"
+  ],
+  "main": "vision",
+  "also": [
+   "hearing"
+  ]
+ },
+ "aceaa672bc": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "memory",
+  "also": []
+ },
+ "57ba6fddbf": {
+  "areas": [
+   "hypothalamus"
+  ],
+  "main": "sleep",
+  "also": []
+ },
+ "0d923c3355": {
+  "areas": [],
+  "main": "movement",
+  "also": [
+   "learning"
+  ]
+ },
+ "005c2fcf8d": {
+  "areas": [],
+  "main": "learning",
+  "also": [
+   "memory"
+  ]
+ },
+ "10aa0097f9": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "4c56f6aef8": {
+  "areas": [
+   "motor"
+  ],
+  "main": "movement",
+  "also": []
+ },
+ "5e13a0e669": {
+  "areas": [],
+  "main": "language",
+  "also": []
+ },
+ "c790fcbe17": {
+  "areas": [
+   "parahippocampal"
+  ],
+  "main": "navigation",
+  "also": []
+ },
+ "067ddd7148": {
+  "areas": [
+   "auditory",
+   "wernicke"
+  ],
+  "main": "hearing",
+  "also": [
+   "language"
+  ]
+ },
+ "109a2ae113": {
+  "areas": [],
+  "main": "decision",
+  "also": []
+ },
+ "47cbb95740": {
+  "areas": [],
+  "main": "vision",
+  "also": []
+ },
+ "1e208cfa39": {
+  "areas": [
+   "motor"
+  ],
+  "main": "memory",
+  "also": [
+   "learning",
+   "movement"
+  ]
+ },
+ "36d1654b0f": {
+  "areas": [
+   "visual_primary"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "0661468ea0": {
+  "areas": [
+   "cerebellum",
+   "hippocampus"
+  ],
+  "main": "memory",
+  "also": [
+   "working_memory"
+  ]
+ },
+ "2b46017723": {
+  "areas": [
+   "accumbens"
+  ],
+  "main": "social",
+  "also": [
+   "love"
+  ]
+ },
+ "9acbf496c5": {
+  "areas": [
+   "accumbens"
+  ],
+  "main": "addiction",
+  "also": [
+   "reward"
+  ]
+ },
+ "2b8bfa907c": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "fear_anxiety",
+  "also": [
+   "anxiety"
+  ]
+ },
+ "7a02a195c4": {
+  "areas": [
+   "hippocampus"
+  ],
+  "main": "navigation",
+  "also": [
+   "learning"
+  ]
+ },
+ "093b6d8fd9": {
+  "areas": [
+   "wernicke"
+  ],
+  "main": "language",
+  "also": [
+   "hearing"
+  ]
+ },
+ "c899d76987": {
+  "areas": [
+   "visual_primary"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "72f67193ff": {
+  "areas": [],
+  "main": "emotion",
+  "also": [
+   "learning"
+  ]
+ },
+ "1b84eeae16": {
+  "areas": [
+   "auditory"
+  ],
+  "main": "hearing",
+  "also": [
+   "language"
+  ]
+ },
+ "3f8b7fb115": {
+  "areas": [
+   "vmpfc"
+  ],
+  "main": "self",
+  "also": [
+   "reward"
+  ]
+ },
+ "a2fa75265f": {
+  "areas": [],
+  "main": null,
+  "also": []
+ },
+ "e145a6b99b": {
+  "areas": [
+   "occipital_outer"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "d0148f8fc2": {
+  "areas": [],
+  "main": "social",
+  "also": []
+ },
+ "449225a6b3": {
+  "areas": [
+   "cerebellum"
+  ],
+  "main": "movement",
+  "also": []
+ },
+ "0fd220a45a": {
+  "areas": [],
+  "main": "pain",
+  "also": []
+ },
+ "18303ba0c2": {
+  "areas": [
+   "somatosensory"
+  ],
+  "main": "empathy",
+  "also": [
+   "pain"
+  ]
+ },
+ "00ec40ba6a": {
+  "areas": [],
+  "main": "decision",
+  "also": []
+ },
+ "01637fadd3": {
+  "areas": [],
+  "main": "imagination",
+  "also": []
+ },
+ "158c468043": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "stress",
+  "also": []
+ },
+ "1ad4b84246": {
+  "areas": [
+   "motor",
+   "insula"
+  ],
+  "main": "meditation",
+  "also": [
+   "reward",
+   "movement"
+  ]
+ },
+ "0d0bf1d7b3": {
+  "areas": [],
+  "main": "sleep",
+  "also": [
+   "movement"
+  ]
+ },
+ "4c0ebe4d2c": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "anxiety",
+  "also": [
+   "fear_anxiety"
+  ]
+ },
+ "5980223413": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "6d835b4bd6": {
+  "areas": [],
+  "main": "hearing",
+  "also": []
+ },
+ "25648da042": {
+  "areas": [],
+  "main": "hearing",
+  "also": []
+ },
+ "7ab1012ec8": {
+  "areas": [
+   "auditory"
+  ],
+  "main": "hearing",
+  "also": []
+ },
+ "ecc6fd9e92": {
+  "areas": [],
+  "main": "decision",
+  "also": [
+   "reward"
+  ]
+ },
+ "1159efb352": {
+  "areas": [],
+  "main": "attention",
+  "also": [
+   "self_control"
+  ]
+ },
+ "e419764681": {
+  "areas": [],
+  "main": "hearing",
+  "also": []
+ },
+ "000ff4692e": {
+  "areas": [
+   "hypothalamus"
+  ],
+  "main": "sleep",
+  "also": []
+ },
+ "a3c8ae3833": {
+  "areas": [
+   "ofc",
+   "vmpfc",
+   "dmpfc",
+   "striatum",
+   "insula",
+   "dlpfc",
+   "acc"
+  ],
+  "main": "self",
+  "also": [
+   "reward",
+   "social",
+   "empathy",
+   "self_control"
+  ]
+ },
+ "0378e8266c": {
+  "areas": [],
+  "main": "attention",
+  "also": []
+ },
+ "799d0fd706": {
+  "areas": [
+   "auditory"
+  ],
+  "main": "hearing",
+  "also": []
+ },
+ "2fae1f3561": {
+  "areas": [
+   "motor"
+  ],
+  "main": "movement",
+  "also": [
+   "language"
+  ]
+ },
+ "2457c5ea01": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer"
+  ],
+  "main": "memory",
+  "also": [
+   "vision"
+  ]
+ },
+ "07053345f5": {
+  "areas": [
+   "striatum"
+  ],
+  "main": "learning",
+  "also": [
+   "movement"
+  ]
+ },
+ "0b5616df22": {
+  "areas": [],
+  "main": "self_control",
+  "also": [
+   "language",
+   "emotion_control"
+  ]
+ },
+ "96336e006f": {
+  "areas": [
+   "auditory",
+   "temporal_sup"
+  ],
+  "main": "hearing",
+  "also": [
+   "music"
+  ]
+ },
+ "424ad7f0b2": {
+  "areas": [
+   "insula_front"
+  ],
+  "main": "emotion",
+  "also": [
+   "moral"
+  ]
+ },
+ "55fd41f66c": {
+  "areas": [],
+  "main": "language",
+  "also": []
+ },
+ "3a6fd0ce6a": {
+  "areas": [
+   "parahippocampal"
+  ],
+  "main": "navigation",
+  "also": []
+ },
+ "037bc0e8d4": {
+  "areas": [
+   "hippocampus",
+   "parahippocampal"
+  ],
+  "main": "memory",
+  "also": []
+ },
+ "32c152a116": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "emotion_control",
+  "also": [
+   "stress"
+  ]
+ },
+ "f9cadfd427": {
+  "areas": [],
+  "main": "vision",
+  "also": []
+ },
+ "0415798689": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "fear_anxiety",
+  "also": []
+ },
+ "45d8bbe074": {
+  "areas": [],
+  "main": "memory",
+  "also": [
+   "movement",
+   "hearing",
+   "vision"
+  ]
+ },
+ "043e1158a3": {
+  "areas": [
+   "motor"
+  ],
+  "main": "movement",
+  "also": [
+   "imagination"
+  ]
+ },
+ "0d64d04b9d": {
+  "areas": [],
+  "main": "vision",
+  "also": []
+ },
+ "cd4c59bdad": {
+  "areas": [
+   "somatosensory"
+  ],
+  "main": "touch",
+  "also": []
+ },
+ "938e937eed": {
+  "areas": [],
+  "main": "vision",
+  "also": []
+ },
+ "224d3c4810": {
+  "areas": [],
+  "main": "movement",
+  "also": []
+ },
+ "4e13006a54": {
+  "areas": [
+   "striatum"
+  ],
+  "main": "smell",
+  "also": [
+   "learning"
+  ]
+ },
+ "00fadc20cb": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": null,
+  "also": []
+ },
+ "35162f8e41": {
+  "areas": [
+   "hypothalamus"
+  ],
+  "main": "food",
+  "also": []
+ },
+ "400818bac7": {
+  "areas": [],
+  "main": "working_memory",
+  "also": []
+ },
+ "50eac4823b": {
+  "areas": [],
+  "main": "imagination",
+  "also": []
+ },
+ "0c128ea482": {
+  "areas": [],
+  "main": "self",
+  "also": [
+   "theory_of_mind",
+   "social"
+  ]
+ },
+ "36fe116c5f": {
+  "areas": [
+   "auditory"
+  ],
+  "main": "hearing",
+  "also": []
+ },
+ "552571ac05": {
+  "areas": [
+   "auditory"
+  ],
+  "main": "hearing",
+  "also": []
+ },
+ "31f36dbfdb": {
+  "areas": [
+   "cerebellum"
+  ],
+  "main": "movement",
+  "also": []
+ },
+ "0603628093": {
+  "areas": [],
+  "main": "smell",
+  "also": []
+ },
+ "745f439410": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "af81d3e6a3": {
+  "areas": [],
+  "main": "movement",
+  "also": []
+ },
+ "cce3b11004": {
+  "areas": [],
+  "main": "movement",
+  "also": []
+ },
+ "14ee05a0a2": {
+  "areas": [
+   "broca",
+   "ifg_right"
+  ],
+  "main": "self_control",
+  "also": []
+ },
+ "16de3732b9": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer"
+  ],
+  "main": "faces",
+  "also": [
+   "vision"
+  ]
+ },
+ "6b15b6925c": {
+  "areas": [
+   "motor"
+  ],
+  "main": "self_control",
+  "also": [
+   "movement"
+  ]
+ },
+ "0997f6f171": {
+  "areas": [],
+  "main": "fear_anxiety",
+  "also": [
+   "decision"
+  ]
+ },
+ "183f883048": {
+  "areas": [],
+  "main": "working_memory",
+  "also": [
+   "movement"
+  ]
+ },
+ "095284bba0": {
+  "areas": [
+   "accumbens"
+  ],
+  "main": "reward",
+  "also": [
+   "happiness",
+   "social"
+  ]
+ },
+ "d0da37e661": {
+  "areas": [
+   "visual_primary"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "099d85abf7": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer"
+  ],
+  "main": "vision",
+  "also": [
+   "memory"
+  ]
+ },
+ "09d1af4158": {
+  "areas": [
+   "temporal_mid"
+  ],
+  "main": "language",
+  "also": []
+ },
+ "0487571a1b": {
+  "areas": [],
+  "main": "movement",
+  "also": []
+ },
+ "2bd67264a3": {
+  "areas": [
+   "thalamus"
+  ],
+  "main": "memory",
+  "also": []
+ },
+ "7f442e48ef": {
+  "areas": [],
+  "main": "fear_anxiety",
+  "also": []
+ },
+ "321a691b3e": {
+  "areas": [
+   "fusiform",
+   "occipital_outer"
+  ],
+  "main": "faces",
+  "also": [
+   "vision"
+  ]
+ },
+ "6f267a6e23": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "fear_anxiety",
+  "also": [
+   "anger"
+  ]
+ },
+ "518db01df1": {
+  "areas": [
+   "visual_primary",
+   "occipital_outer"
+  ],
+  "main": "vision",
+  "also": []
+ },
+ "07a7c374d6": {
+  "areas": [
+   "amygdala"
+  ],
+  "main": "anxiety",
+  "also": [
+   "fear_anxiety",
+   "numbers"
+  ]
+ }
+}

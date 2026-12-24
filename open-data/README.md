@@ -10,6 +10,7 @@ Everything behind the numbers in Blame the Amygdala, so you can read it and run 
 - `eval/final_score.json`: the 40 sealed sentences, row by row. Under `rows`: the label, what my reader said, and what the simple rule said.
 - `eval/open_score.json`: the same for the 40 sentences the reader was built with. That isn't a fair test.
 - The reader is no longer used. The site and the extension now only look a sentence up. These tests are why.
+- `real-text/lookup/RESULTS.md`: how often the lookup in the app now finds the right area and feeling. Often it can't answer.
 - `real-text/v2/RESULTS.md`: the newer reader against the older one on 2,326 new real sentences. Most flags there are wrong.
 
 In the plan and the results, "I" is Claude Code, the AI tool that wrote them.
@@ -72,6 +73,17 @@ python3 -I open-data/real-text/v2/analyse.py
 
 `npm test` also runs the reader in this repo on the 2,326 sentences and checks that it gives the saved answers.
 
+### The lookup test
+
+`real-text/lookup/` tests what the app does now: 100 new sentences, 28 right, 4 wrong, 68 with no full answer. `PLAN.md` was written before collecting, `LABEL-RULES.md` is what the AI labellers were given, and `answers.json` has every answer. To score it again, delete `results.json` and run:
+
+```
+npx esbuild src/lib/lookup.ts --bundle --format=esm --outfile=dist/lookup.mjs
+node open-data/real-text/lookup/score.mjs dist/lookup.mjs
+```
+
+The fingerprint in the new file will differ, because I changed one message after the test. The answers are the same. Commit `40e46c7`, named in the plan, is from the private repo.
+
 ## What you can't check from here
 
 - **That the plan came first.** The dates are in the history of a private repo. There, sections 0 to 8 were committed on Dec 23, 2026 at 7:10 AM Pacific, before the counts, and haven't changed since. This public repo can't prove that, so you have my word for it.
@@ -107,6 +119,6 @@ The 40 open sentences are in `tests/unit/open40.json`, each with its link.
 
 - **NeuroQuery**, BSD-3-Clause, copyright 2019 jeromedockes. License in `raw/NEUROQUERY-LICENSE.txt`. The five data files in `raw/` are exact copies from [neuroquery_data](https://github.com/neuroquery/neuroquery_data/tree/4580f86267fb7c14ac1f601e298cbed898d79f2d). Everything in `data/`, and `eval/browser_check.json`, is built from them.
 - **My code** is under the MIT License at the top of this repo. I built it with Claude Code, an AI coding tool.
-- **The sentences in `real-text/`** are not mine and not under the MIT License. `sentences.json` in each folder gives the link, author and license of every one. Papers from PubMed Central are [CC BY](https://creativecommons.org/licenses/by/4.0/), at the version each paper names. Wikipedia sentences are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). NIH pages are US government work, in the public domain unless a page says otherwise. I cut single sentences out of the pages, took out many of the reference marks, and tidied the spaces. The words are the authors'.
+- **The sentences in `real-text/`** are not mine and not under the MIT License. `sentences.json` in each folder gives the link, author and license of every one. Papers from PubMed Central and articles from Frontiers for Young Minds are [CC BY](https://creativecommons.org/licenses/by/4.0/), at the version each paper names. Wikipedia sentences are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). NIH pages are US government work, in the public domain unless a page says otherwise. I cut single sentences out of the pages, took out many of the reference marks, and tidied the spaces. The words are the authors'.
 
 The people behind this data haven't reviewed my work.

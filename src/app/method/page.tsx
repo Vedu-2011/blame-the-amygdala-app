@@ -4,11 +4,13 @@ import { counts, halves } from "@/lib/counts";
 import { TOPIC } from "@/lib/model";
 import results from "@/data/model-results.json";
 import readerResults from "@/data/reader-results.json";
+import lookupResults from "@/data/lookup-results.json";
 
 export const metadata: Metadata = { title: "Method", description: "Why one brain area can’t name a feeling, how the counts, the sentence lookup and the model work, and where they fail." };
 
 const test = readerResults as unknown as { sealed: { right: number; total: number; baseline: number; strong: number; caught: number; wrong_flags: number } };
 const real = readerResults.real_text;
+const looked = lookupResults.main, answers = lookupResults.right_of_answers, none = lookupResults.none_split;
 const pc = (x: number) => Math.round(100 * x);
 const one = (x: number) => (100 * x).toFixed(1);
 const num = (n: number) => n.toLocaleString("en-US");
@@ -81,15 +83,19 @@ export default function Method() {
       <section className="method pink" id="sentences">
         <h2>How it looks up a sentence</h2>
         <div className="prose">
-          <p>Plain word lists, no language model. They find the brain area in your sentence, and the feeling or ability it names. Then I show how many studies with a result there mention it, next to all studies.</p>
+          <p>Plain word lists, no language model. They look for the brain area in your sentence, and the feeling or ability it names. Then I show how many studies with a result there mention it, next to all studies.</p>
           <p>It doesn’t say whether your sentence is right. It shows the words it picked, so you can see when it picked the wrong ones. A nickname like “fear center” is a guess at the area, and it says so.</p>
           <p>The lookup runs on your device. What you paste is never sent or saved.</p>
+          <h3>How often it is right</h3>
+          <p><strong>It is usually right when it answers, but it often can’t answer.</strong> I ran it once on {lookupResults.sentences} new sentences that tie a place in the brain to a feeling or ability. The first answer had the right area and feeling for {looked.right.count} ({span(looked.right)}), was wrong for {looked.wrong.count} ({span(looked.wrong)}), and was missing or only half there for {looked.none.count} ({span(looked.none)}). Those are 95% ranges. Of the {answers.of} full answers, {answers.count} were right.</p>
+          <p>For {none["nothing to count"]} of the {looked.none.count}, the sentence had nothing I have counts for, like “the frontal lobe”. For the other {looked.none.count - none["nothing to count"]}, it missed a word it should have known.</p>
+          <p>The sentences came from children’s science articles, plain summaries of papers, and Wikipedia. None were news, ads or social posts. An AI chose them and wrote the labels, and no person has checked them.</p>
           <h3>What I took out</h3>
           <p><strong>I tried automatic flags. Most were wrong, so I took them out.</strong> An earlier version read each sentence and marked the ones it thought went too far.</p>
           <p>I ran it on {num(real.sentences)} new sentences from papers, Wikipedia and NIH pages. It flagged {real.now.flags}, and {real.now.wrong} of those flags were wrong. The version before that was wrong on {real.before.wrong} of {real.before.flags}. Both got the same {real.now.right} right.</p>
           <p>An earlier test looked better. On {test.sealed.total} sentences kept sealed until the first rules were finished, it got {test.sealed.right} right, against {test.sealed.baseline} for flagging any sentence with an area and a feeling. But it caught only {test.sealed.caught} of the {test.sealed.strong} that went too far, and wrongly flagged {test.sealed.wrong_flags}. One of the {test.sealed.total} was the iPhone claim on the home page, which I had already seen. I changed some rules after that test, so its score belongs to the first version.</p>
           <p>A later version flagged only when it was sure. On 4,487 new pages, mostly web posts, 39 of the 41 flags I checked were right. But all 41 were nicknames like “the brain’s fear center”. It never met a sentence like “the amygdala lit up, so they were afraid”, and by a rough estimate it catches about 1 in 20 of the sentences that go too far. Silence could look like an all-clear, so I left it out too.</p>
-          <p>An AI wrote the labels in all of these tests, and no person has checked them.</p>
+          <p>An AI wrote the labels in all of the flag tests too, and no person has checked them.</p>
         </div>
       </section>
 

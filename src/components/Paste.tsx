@@ -42,7 +42,7 @@ export function Paste() {
         <textarea ref={box} id="claim" rows={4} maxLength={20000} value={text} onChange={(e) => setText(e.target.value)} placeholder="The amygdala lit up, so…" aria-describedby="private" />
         <div className="row">
           <button className="btn" type="submit">Look it up</button>
-          <p id="private" className="small">It finds the area and the feeling, then counts studies. It doesn’t judge your sentence. What you paste never leaves your browser.</p>
+          <p id="private" className="small">It looks for the area and the feeling, then counts studies. It doesn’t judge your sentence. What you paste never leaves your browser.</p>
         </div>
       </form>
       <div className="tries" role="group" aria-label="Try one of these">

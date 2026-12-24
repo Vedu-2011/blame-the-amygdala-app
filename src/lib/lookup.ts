@@ -84,7 +84,7 @@ function gapIn(text: string): string {
   if (own) return NO_COUNTS;
   if (broad) return `“${broad.text}” is too big, or too loosely defined, for one count. A sentence that names a smaller part, like the amygdala, can be counted.`;
   if (other) return NO_COUNTS;
-  return "It doesn’t name a brain area, so there is nothing to count. Look for the name of the area in the story, then paste that sentence.";
+  return "I can’t find a brain area I know in it, so there is nothing to count. Look for the name of the area in the story, then paste that sentence.";
 }
 
 function pair(a: Hit, t: Hit | null, nickname: string | null): Pair {

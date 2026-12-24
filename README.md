@@ -21,11 +21,16 @@ No language model, no API key, no account. What you paste stays in your browser.
 |---|---|---|
 | Topic model, 1,459 unseen studies | 43.9% right | 19.7% for always saying "memory" |
 | Topic model, the 1,244 of them with a point near a named area | 43.7% right | 31.6% from the best single area |
+| Sentence lookup, 100 new sentences, scored once | 28 right, 4 wrong, 68 no full answer | nothing |
 | Automatic flags (taken out), first version, 40 sealed sentences, scored once | 29 right | 17 for flagging any sentence with an area and a feeling |
 
 The study file lists some points more than once. I took out the exact repeats within each study and trained again: 44.0%, against 43.9%.
 
 The topic model was trained and tested only on studies that mention exactly one of its eight topics. Real studies are often messier.
+
+### The lookup
+
+When it answers it is usually right, 28 of 32, but it often can't answer. The 95% ranges are 20% to 37% right, 2% to 10% wrong and 58% to 76% no full answer. The sentences tie a place in the brain to a feeling or ability, and come from children's articles, paper summaries and Wikipedia, not news. An AI chose and labelled them, and no person has checked them. Details: [`open-data/real-text/lookup/RESULTS.md`](open-data/real-text/lookup/RESULTS.md).
 
 ### The flags I took out
 

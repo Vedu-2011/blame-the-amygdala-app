@@ -50,7 +50,7 @@ describe("what it finds", () => {
     expect(fairText(p)).toMatch(/^If “reward center” means the nucleus accumbens: of published/);
   });
   it("gives a plain reason when there is nothing to count", () => {
-    expect(lookup("Brain scans show that people love their cars.")[0].gap).toContain("doesn’t name a brain area");
+    expect(lookup("Brain scans show that people love their cars.")[0].gap).toContain("can’t find a brain area I know");
     expect(lookup("The prefrontal cortex lit up when they lied.")[0].gap).toContain("too big");
     expect(lookup("The claustrum lit up when they woke.")[0].gap).toContain(`${counts.areas.length} areas`);
     expect(lookup("The entorhinal cortex lit up when they slept.")[0].gap).toContain(`${counts.areas.length} areas`);
