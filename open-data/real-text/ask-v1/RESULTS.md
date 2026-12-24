@@ -34,6 +34,11 @@ With one labeller alone it is 39 or 38 right in 2 taps or fewer, and 0 wrong. Th
 ## What it said when it had no answer
 I looked at this after the score, so it wasn't in the plan. Of the 62, 34 name no place the app knows, 13 name one too big for one count, 11 name one that isn't on the list, and 4 name one that is, but the labellers shared no feeling or area for it. The app says which of these it is, and shows no number.
 
+## The app changed after this score
+Later on Dec 24 the lookup got two changes. A nickname that is plain about its feeling asks only for the area. A name for an exact spot I don't count, like the fusiform face area, says so instead of using the wider area.
+
+I ran that version on the same 100 with `recheck.mjs`: still 36 right in 2 taps or fewer and 0 wrong without asking, with no sentence changed. These sentences had been seen by then, so this shows nothing broke and is not a new score. It is in `recheck-dec24.json`. None of the 100 needed either change, so this test says nothing about how well they work. The unit tests in `tests/unit/ask.test.ts` cover them.
+
 ## What changed along the way
 - The paper index was slow, so the collector asked for smaller pieces, year by year. The pieces added up to the whole list, 3,895 papers. NIH pages with dead links were skipped. Neither changes which sentences come first.
 - NIH was 3 sentences short after the first screen, so 13 more were read and screened by the same session, as the plan allows.

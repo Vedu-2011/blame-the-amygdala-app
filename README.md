@@ -44,6 +44,7 @@ It shows the area and the feeling it read. If it isn't sure of one, it asks, and
 - For the other 38, 36 took 2 taps or fewer and 2 took 3.
 - It settled both halves by itself on only 5 of the 100, so the 0 comes mostly from asking.
 - The old lookup got 22 right and 5 wrong on the same 100, and had no full answer for 73.
+- I changed the lookup a little after this test (nicknames and exact spots). I ran the new one on the same 100 and every result was the same. That only checks nothing broke. It isn't a new score.
 
 No person took this test. A script tapped the choices that two AI labellers both accepted, so it shows what the page makes possible, not what people will do. Details: [`open-data/real-text/ask-v1/RESULTS.md`](open-data/real-text/ask-v1/RESULTS.md).
 

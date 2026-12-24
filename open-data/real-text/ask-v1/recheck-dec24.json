@@ -1,0 +1,16 @@
+{
+ "ask_sha256": "18b2d601611ee2932964102f9f3e2a49f4a8b03cab1a44dbd320371ddd4d4ec6",
+ "scored_version": "16ea436eef0e911a6bd7668429a9f37c74b41e923f3f3afb5efdacc8829dfd75",
+ "sentences": 100,
+ "wrong_without_asking": 0,
+ "right_in_2_taps": 36,
+ "by_taps": {
+  "0": 5,
+  "1": 12,
+  "2": 19,
+  "3": 2,
+  "4": 0
+ },
+ "no_pair_both_accept": 62,
+ "changed": []
+}
