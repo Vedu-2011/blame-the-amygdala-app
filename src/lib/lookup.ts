@@ -18,7 +18,7 @@ export type Pair = {
 export type Lookup = { text: string; start: number; words: { start: number; end: number }[]; pairs: Pair[]; more: number; gap: string | null };
 
 /** Signs that a sentence is about a brain or a scan, for words that also mean other things. */
-const BRAIN = /\bbrain|neuro|MRI|\bscan|\b(?:lit|lights?|lighting)\b|\bactiv(?:e|ates?|ated|ating|ation|ations|ity)\b/i;
+export const BRAIN = /\bbrain|neuro|MRI|\bscan|\b(?:lit|lights?|lighting)\b|\bactiv(?:e|ates?|ated|ating|ation|ations|ity)\b/i;
 const NEXT_PART = /^(?:so\b|therefore|thus|in short|in other words|instead\b|(?:that|this|it|which) (?:means?|proves?|shows?|suggests?|tells us|is why)|that[’']s why|the (?:conclusion|result|verdict)\b)/i;
 const MOST = 4;
 const END = "One active area can’t show on its own what someone felt or thought.";

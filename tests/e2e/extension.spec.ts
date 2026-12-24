@@ -49,12 +49,23 @@ test("shows a note only for the sentence you select, changes nothing, sends noth
   await note.getByRole("button", { name: "Hide" }).click();
   await select(4);
   await expect(note).toHaveCount(1);
-  await expect(note).toContainText("my best guess");
+  // A nickname and a sound: it asks for both before it shows a number.
+  await expect(note).toContainText("is a nickname, not the name of an area");
+  expect(await note.innerText()).not.toContain("%");
+  await note.getByRole("button", { name: "Amygdala" }).click();
+  await expect(note).toContainText("Which feeling or ability?");
+  expect(await note.innerText()).not.toContain("%");
+  await note.getByRole("button", { name: "Fear, threat or anxiety" }).click();
+  await expect(note).toContainText("% mention fear, threat or anxiety");
   await note.getByRole("button", { name: "Copy" }).first().click();
   await expect(note.getByRole("button", { name: /Copied|Selected/ }).first()).toBeVisible();
   await page.waitForTimeout(500);
   await expect(note).toHaveCount(1);
   await select(3);
+  // It names the temporal lobe too, so it checks which place is meant, then shows what studies of that area mention.
+  await note.getByRole("button", { name: "Hippocampus" }).click();
+  await note.getByRole("button", { name: /None of these/ }).click();
+  await note.getByRole("button", { name: "It’s not here" }).click();
   await expect(note).toContainText("What studies of the hippocampus mention");
   expect(await page.locator(".sample").innerHTML()).toBe(before);
   expect(asked).toEqual([]);

@@ -22,7 +22,10 @@ export function Ask({ l, quote = true }: { l: Lookup; quote?: boolean }) {
   const pair = !ask && areaId ? pairFor(areaId, topicId ?? null) : null;
   const step = `${ask}/${areaId}/${topicId}`;
   // The button that was pressed is gone, so the keyboard goes to what came next.
-  useEffect(() => { if (moved.current) head.current?.focus({ preventScroll: true }); }, [step]);
+  useEffect(() => { if (moved.current) { head.current?.focus({ preventScroll: true }); head.current?.scrollIntoView({ block: "nearest" }); } }, [step]);
+  // Read aloud a moment after it changes: words that arrive together with their box are often skipped.
+  const now = ask ? `${QUESTION[ask]} I’m asking before I show a number.` : pair ? headingFor(pair) : "Nothing to count here", [said, say] = useState("");
+  useEffect(() => { const t = setTimeout(() => say(now), 150); return () => clearTimeout(t); }, [now]);
   const pick = (id: string | null) => { moved.current = true; (ask === "area" ? setArea : setTopic)(id); setChange(null); };
   const row = (kind: Kind, label: string, id: string | null | undefined) => (
     <div>
@@ -46,12 +49,12 @@ export function Ask({ l, quote = true }: { l: Lookup; quote?: boolean }) {
       {!ask && areaId === null && (
         <>
           <h3 ref={head} tabIndex={-1}>Nothing to count here</h3>
-          <p className="why">{l.gap && r.place ? l.gap : `I have counts for ${counts.areas.length} areas, and this isn’t about one of them that you know. Look for the name of the area in the story, then paste that sentence.`}</p>
+          <p className="why">{l.gap && r.place ? l.gap : `I have counts for ${counts.areas.length} areas, and you didn’t find it among them. Look for the name of the area in the story, then paste that sentence.`}</p>
         </>
       )}
       {pair && topicId === null && <p className="why">I don’t have counts for that feeling or ability. Here is what studies with a result in or near {the(pair.area)} do mention.</p>}
       {pair && <Counts p={pair} head={head} />}
-      <p className="sr" role="status">{ask ? `${QUESTION[ask]} I’m asking before I show a number.` : pair ? headingFor(pair) : "Nothing to count here"}</p>
+      <p className="sr" role="status">{said}</p>
     </article>
   );
 }
@@ -77,8 +80,8 @@ function Choose({ kind, order, why, now, pick, head }: { kind: Kind; order: stri
       )}
       {list.length ? <ul className={all ? "choices all" : "choices"} aria-labelledby={`${id}h`}>{list.map(button)}</ul> : <p className="why">I don’t have counts for “{q.trim()}”.</p>}
       <div className="row">
-        {!all && <button type="button" className="btn quiet" onClick={() => setAll(true)}>Show all {order.length}</button>}
-        <button type="button" className="btn quiet" onClick={() => pick(null)}>None of these</button>
+        {/* "It's not here" only after the whole list was on show, so it can't be said of something there are counts for. */}
+        {all ? <button type="button" className="btn quiet" onClick={() => pick(null)}>It’s not here</button> : <button type="button" className="btn quiet" onClick={() => setAll(true)}>None of these, show all {order.length}</button>}
       </div>
     </div>
   );

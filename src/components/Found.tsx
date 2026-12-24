@@ -9,7 +9,7 @@ import { Quote } from "./Result";
 export function Found({ list }: { list: Lookup[] }) {
   return (
     <>
-      <p className="why found-why">They’re in the order you pasted them. Tap one to see its counts. This list is what I can look up. It doesn’t say which sentences are wrong.</p>
+      <p className="why found-why">They’re in the order you pasted them. Tap one to look it up. This list is what I can look up. It doesn’t say which sentences are wrong.</p>
       <ol className="found">{list.map((l) => <Item key={l.start} l={l} />)}</ol>
     </>
   );

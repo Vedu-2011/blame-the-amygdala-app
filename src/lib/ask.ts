@@ -1,6 +1,6 @@
 import { area, counts, topic } from "./counts";
 import { areaHints, topicHints } from "./hints";
-import { broadIn, findIn, lookup, named, type Lookup } from "./lookup";
+import { BRAIN, broadIn, findIn, lookup, named, type Lookup } from "./lookup";
 import type { Hit } from "./reader/types";
 import { cap } from "./words";
 
@@ -13,6 +13,7 @@ export type Read = {
   areas: string[]; topics: string[]; near: number;
   /** How many counted areas and topics the sentence names. */
   named: { areas: number; topics: number };
+  animal: boolean;
   /** Words that name a place the counts don't cover, or are only a nickname for one. */
   place: { text: string; why: "big" | "other" | "nickname" | "side" } | null;
 };
@@ -29,7 +30,19 @@ const LOOSE_AREA = /^(?:visual cortex|insular|ventral striatum|sensory cortex|su
 const PART = /\b(?:ventral|dorsal|rostral|caudal|medial|lateral|anterior|posterior|upper|lower|front|back)\b[\w\s-]{0,24}$/i, SPLITS = new Set(["insula", "acc", "striatum", "cingulate_mid"]);
 const plain = (text: string, a: Hit) => !LOOSE_AREA.test(a.text) && !/^-\w/.test(text.slice(a.end)) && !(SPLITS.has(a.id) && PART.test(text.slice(Math.max(0, a.start - 40), a.start)));
 /** The sentence is also about other places, or about wiring between places. */
-const ELSEWHERE = /\bother (?:\w+ ){0,2}(?:areas?|regions?|parts?|structures?)\b|\b(?:connect(?:s|ed|ions?|ivity)?|project(?:s|ions?)?|pathways?|circuits?|networks?) (?:to|with|from|between)\b|\bsends? (?:\w+ ){0,3}to\b/i;
+const ELSEWHERE = /\bother (?:\w+ ){0,2}(?:areas?|regions?|parts?|structures?)\b|\b(?:connect(?:s|ed|ions?|ivity)?|project(?:s|ions?)?|pathways?|circuits?|networks?) (?:to|with|from|between)\b|\bsends? (?:\w+ ){0,3}to\b|\b(?:locus coeruleus|pons|medulla|midbrain|raphe|operculum|olfactory bulbs?|spinal cord|retina|brain\s?stem|forebrain|(?:brain|whole|entire)(?:’s|'s)? (?:\w+ )?(?:network|hub|center|centre)|(?:across|throughout) the brain)\b/i;
+/** The counts are from brain-scan studies, so a sentence about animals is never settled for the visitor. */
+const ANIMAL = /\b(?:mice|mouse|rats?|rodents?|monkeys?|macaques?|marmosets?|primates|apes?|chimpanzees?|dogs?|cats?|birds?|songbirds?|finch(?:es)?|fish|zebrafish|flies|fly|bees?|honeybees?|sheep|pigs?|seals?|seahorses?|sharks?|hamsters?|voles?|gerbils?|ferrets?|bats?|rabbits?|insects?|animals?|worms?|octopus(?:es)?|whales?|dolphins?)\b/i;
+/** The area is set aside, not the one the sentence is about. */
+const ASIDE = /\b(?:not|apart from|aside from|other than|rather than|instead of|unlike|without|lacks?|lacking|no|except(?: for)?|excluded?|excluding)\s+(?:\w+\s+){0,2}$/i;
+/** Harm to the area, so a feeling named next may be a symptom or something else. */
+const HARM = /\b(?:tumou?rs?|strokes?|bleed\w*|cysts?|lesions?|damaged?|injur\w+|removed|removal|shr[aiu]nk\w*|shrinks?|excluded|atrophy|epilep\w+)\b/i;
+/** Letters that also stand for leagues, colleges and trains. */
+const LETTERS = /^[A-Z]{2,5}s?$/;
+const shout = (t: string) => t === t.toUpperCase();
+/** A capital letter in the middle of a sentence: a person, a place, a title. */
+const title = (text: string, h: Hit) => !shout(text) && /^[A-Z][a-z]/.test(h.text) && /[\w,.’”)]\s+["“‘(]?$/.test(text.slice(0, h.start));
+const inName = (text: string, h: Hit) => title(text, h) || (!shout(text) && (/^\s+[A-Z][a-z]/.test(text.slice(h.end)) || /[^.!?\s]\s+[A-Z][a-z]+\s+$/.test(text.slice(0, h.start)) || (/^[A-Z][a-z]/.test(h.text) && /^, an? /.test(text.slice(h.end)))));
 /** Words that often mean something other than the topic they are listed under. */
 const LOOSE_WORD = /^(?:words?|faces?|facial|mistakes?|errors?|focused|sentences?|sounds?|sound|reading|choices?|treats?|hurts?|touch(?:ed)?|economic|social(?:ly)?|surprising|recall|forgetting|inhibit(?:ion|ory)|motor|feelings?|sex|sexual(?:ly)?|depressed|reaching|stress|cortisol|violent|violence|learned|learns?|song|songs|talking|speaking|moving|visual(?:ly)?|viewing|imagined?|reinforcement|attention|depression|dreams?|reject(?:ed|ion)|trust|decide[ds]?|heard|ate|risky|affective|attachment|route|routes|mad at|lies?|lying|smokers|gambl\w+)$/i;
 
@@ -54,10 +67,11 @@ export function read(text: string): Read {
   const nearT = once([...topics.map((x) => x.id), ...hintT]);
   const nearA = once([...areas.map((x) => x.id), ...hintA]);
   const clean = areas.length === 1 && !nickname;
-  const sureArea = clean && !ELSEWHERE.test(text) && plain(text, a!) && !big && !other && !side;
-  const sureTopic = clean && topics.length === 1 && !LOOSE_WORD.test(t!.text) && between(text, a!, t!);
+  const animal = ANIMAL.test(text);
+  const sureArea = clean && !animal && !ELSEWHERE.test(text) && !ASIDE.test(text.slice(0, a!.start)) && !inName(text, a!) && !(LETTERS.test(a!.text) && !shout(text) && !BRAIN.test(text.replace(a!.text, " "))) && plain(text, a!) && !big && !other && !side;
+  const sureTopic = clean && !animal && topics.length === 1 && !HARM.test(text) && !inName(text, t!) && !LOOSE_WORD.test(t!.text) && between(text, a!, t!);
   return {
-    text, area: a, topic: t, sureArea, sureTopic, place,
+    text, area: a, topic: t, sureArea, sureTopic, place, animal,
     areas: once([...nearA, ...(nearT[0] ? homes(nearT[0]) : []), ...AREAS]),
     topics: feelings(text, a?.id ?? null),
     near: nearA.length,
@@ -73,7 +87,7 @@ export function feelings(text: string, areaId: string | null): string[] {
 /** The area and the feeling are close enough to be about each other. */
 function between(text: string, a: Hit, t: Hit): boolean {
   const gap = text.slice(Math.min(a.end, t.end), Math.max(a.start, t.start));
-  return gap.trim().split(/\s+/).length <= 12 && !/[;:()]|\b(?:but|while|whereas|although|unlike|not|without|instead|than)\b/i.test(gap);
+  return gap.trim().split(/\s+/).length <= 12 && !/[;:()]|, and\b|\b(?:but|while|whereas|although|unlike|not|without|instead|than)\b/i.test(gap);
 }
 
 /** The one sentence a visitor is asked about: the first that names a counted area, or else the first. */
@@ -94,10 +108,11 @@ export function whyArea(r: Read): string {
   if (r.place?.why === "nickname") return `“${cap(r.place.text)}” is a nickname, not the name of an area.`;
   if (r.place?.why === "side") return "I count the left and right sides of that area apart, and this doesn’t say which one.";
   if (r.place?.why === "big") return `“${cap(r.place.text)}” is too big for one count. If you know which part it means, pick that.`;
-  if (r.place) return "I don’t have counts for the area it names. If it’s part of one of these, pick that.";
+  if (r.place) return "I don’t see an area I have counts for. If the place it means is part of one of these, pick that.";
   if (r.named.areas > 1) return `It names ${r.named.areas} areas I have counts for. Pick one. You can change it after.`;
+  if (r.area && r.animal) return "It mentions an animal. My counts come from published brain-scan studies. If you still want them, pick the area.";
   if (r.area) return `I found “${r.area.text}”, but I’m not sure that’s the one place this is about.`;
-  return "It doesn’t name an area I have counts for. If you know which one it means, pick it.";
+  return "I don’t see an area I have counts for. If you know which one it means, pick it.";
 }
 export function whyTopic(r: Read): string {
   if (r.named.topics > 1) return "It mentions more than one. Pick the one you care about. You can change it after.";

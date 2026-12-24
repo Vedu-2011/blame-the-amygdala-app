@@ -19,6 +19,16 @@ describe("when it asks", () => {
     ["The amygdala projects to the hypothalamus.", ["ask", "ask"]],
     ["The amygdala, like other brain areas, answers to fear.", ["ask", "fear_anxiety"]],
     ["The ventral striatum answers to money.", ["ask", "money"]],
+    // Animals, names, letters that stand for something else, and an area that is set aside.
+    ["In mice, the amygdala drives fear of cats.", ["ask", "ask"]],
+    ["Dr. Amygdala, a DJ from Berlin, plays music all night.", ["ask", "music"]],
+    ["Professor Joy Lee studies the hippocampus.", ["hippocampus", "ask"]],
+    ["The Pain Society funded the study of the insula.", ["insula", "ask"]],
+    ["The ACC basketball tournament ended in pain for Duke.", ["ask", "pain"]],
+    ["The ACC was active when they felt pain.", ["acc", "pain"]],
+    ["The locus coeruleus, not the insula, sets off anxiety.", ["ask", "anxiety"]],
+    ["Apart from the amygdala, the whole network handles fear.", ["ask", "fear_anxiety"]],
+    ["A cyst in the cerebellum gave the boy anxiety about school.", ["cerebellum", "ask"]],
   ];
   for (const [t, want] of CASES) it(t, () => expect(settled(t)).toEqual(want));
 });
@@ -51,7 +61,7 @@ describe("what it says", () => {
     expect(whyArea(read("The brain’s reward center lit up."))).toBe("“Reward center” is a nickname, not the name of an area.");
     expect(whyArea(read("The prefrontal cortex lit up when they lied."))).toContain("too big for one count");
     expect(whyArea(read("The insula and the amygdala lit up."))).toContain("It names 2 areas");
-    expect(whyArea(read("Brain scans show that people love their cars."))).toContain("doesn’t name an area");
+    expect(whyArea(read("Brain scans show that people love their cars."))).toContain("don’t see an area");
     expect(whyTopic(read("The insula flared up."))).toContain("won’t guess");
   });
   it("has counts for every pair a visitor can pick", () => {

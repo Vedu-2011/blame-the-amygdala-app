@@ -8,6 +8,8 @@ const watch = (page: Page) => { const bad: string[] = []; page.on("pageerror", (
 const noSideways = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 const clean = async (page: Page) => expect((await new AxeBuilder({ page: page as never }).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" ")}`)).toEqual([]);
 
+const choice = (page: Page, name: string) => page.locator(".results .choice", { hasText: new RegExp(`^${name}`) }).first();
+
 test("one tap fixes the famous claim, with both halves, and it copies", async ({ page, context, baseURL }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: baseURL });
   const bad = watch(page), start = Date.now();
@@ -64,6 +66,7 @@ test("words typed after an early press are kept", async ({ page }) => {
   await page.getByRole("button", { name: "Look it up" }).click();
   await box.fill(`${first} And more`);
   send();
+  await choice(page, "Love or attachment").click();
   await expect(page.locator(".results .honest-text").first()).toContainText("love or attachment");
   await expect(box).toHaveValue(`${first} And more`);
 });
@@ -77,6 +80,7 @@ for (const how of ["Look it up", "an example"]) test(`${how}, pressed before the
   else { await page.locator("#claim").fill(mine); await page.getByRole("button", { name: "Look it up" }).click(); }
   await expect(page.locator(".results .result")).toHaveCount(0);
   send();
+  if (how !== "an example") await choice(page, "Love or attachment").click();
   await expect(page.locator(".results .honest-text").first()).toContainText(how === "an example" ? "fear, threat or anxiety" : "love or attachment");
   await expect(page.locator("#claim")).toHaveValue(how === "an example" ? /voters/ : mine);
   expect(new URL(page.url()).search).toBe("");
@@ -113,24 +117,73 @@ test("a pasted sentence is looked up and nothing leaves the browser", async ({ p
   await expect(page.getByText("Paste a sentence first.")).toBeVisible();
 });
 
-test("it counts for every area named, says when there is nothing to count, and never judges", async ({ page, context, baseURL }) => {
+test("when a sentence isn't plain it asks first, shows no number until both are picked, and never judges", async ({ page, context, baseURL }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: baseURL });
   await page.goto("/", { waitUntil: "networkidle" });
-  const out = page.locator(".results");
+  const out = page.locator(".results"), ask = out.locator(".ask");
   await page.getByRole("button", { name: /Two areas/ }).click();
-  await expect(out.locator(".result")).toHaveCount(2);
-  await expect(out.locator(".quote")).toHaveCount(1);
-  await out.getByRole("button", { name: "Copy the sentence" }).first().click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await out.locator(".honest-text").first().innerText());
-  await noSideways(page);
+  await expect(ask.getByRole("heading")).toHaveText("Which part of the brain?");
+  await expect(out.locator(".choice")).toHaveCount(6);
+  expect((await out.locator(".choice").allInnerTexts()).slice(0, 2)).toEqual(["Insula", "Amygdala"]);
+  await expect(out.locator(".honest-text")).toHaveCount(0);
+  expect(await out.innerText()).not.toContain("%");
+  await noSideways(page); await clean(page);
+  await choice(page, "Insula").click();
+  await expect(ask.getByRole("heading")).toHaveText("Which feeling or ability?");
+  await expect(ask.getByRole("heading")).toBeFocused();
+  expect(await out.innerText()).not.toContain("%");
+  await choice(page, "Disgust").click();
+  await expect(out.locator(".honest-text")).toContainText("% mention disgust");
+  await expect(out.locator(".result h3")).toBeFocused();
+  await out.getByRole("button", { name: "Copy the sentence" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await out.locator(".honest-text").innerText());
+  // Changing one half keeps the other.
+  await out.getByRole("button", { name: "Change the part of the brain" }).click();
+  await expect(out.locator(".honest-text")).toHaveCount(0);
+  await choice(page, "Amygdala").click();
+  await expect(out.locator(".read")).toContainText("Amygdala");
+  await expect(out.locator(".honest-text")).toContainText("amygdala");
+  await expect(out.locator(".honest-text")).toContainText("% mention disgust");
+  await noSideways(page); await clean(page);
+
   await page.getByRole("button", { name: /A nickname/ }).click();
-  await expect(out).toContainText("my best guess");
+  await expect(ask).toContainText("is a nickname, not the name of an area");
+  await expect(out.locator(".honest-text")).toHaveCount(0);
   await page.getByRole("button", { name: /No area named/ }).click();
+  await expect(ask).toContainText("I don’t see an area");
+  await out.getByRole("button", { name: /None of these/ }).click();
+  await out.getByRole("button", { name: "It’s not here" }).click();
   await expect(out).toContainText("Nothing to count here");
   await page.getByLabel(/Paste a sentence/).fill("When volunteers looked at fearful faces, their amygdala became more active.");
   await page.getByRole("button", { name: "Look it up" }).click();
+  await choice(page, "Fear, threat or anxiety").click();
   await expect(out).toContainText("% mention fear, threat or anxiety");
+  await out.getByRole("button", { name: "Change the feeling or ability" }).click();
+  await out.getByRole("button", { name: /None of these/ }).click();
+  await out.getByRole("button", { name: "It’s not here" }).click();
+  await expect(out).toContainText("I don’t have counts for that feeling or ability.");
+  await expect(out.locator(".result h3")).toHaveText("What studies of the amygdala mention");
   expect(await page.locator("body").innerText()).not.toMatch(/too strong|too far|fair as written/i);
+});
+
+test("the whole list can be searched with the keyboard, and says so when there is nothing", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.getByLabel(/Paste a sentence/).fill("The prefrontal cortex lit up when they lied.");
+  await page.getByRole("button", { name: "Look it up" }).click();
+  const out = page.locator(".results"), all = counts.areas.length;
+  await expect(out.locator(".ask")).toContainText("too big for one count");
+  await out.getByRole("button", { name: `None of these, show all ${all}` }).click();
+  const box = out.getByLabel(`Search the ${all} areas I have counts for`);
+  await expect(box).toBeFocused();
+  await expect(out.locator(".choice")).toHaveCount(all);
+  await noSideways(page); await clean(page);
+  await box.fill("zzz");
+  await expect(out.locator(".ask")).toContainText("I don’t have counts for “zzz”.");
+  await box.fill("hippo");
+  await page.keyboard.press("Tab");
+  await expect(choice(page, "Hippocampus")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(out.locator(".ask").getByRole("heading")).toHaveText("Which feeling or ability?");
 });
 
 test("a pasted article lists the sentences it can look up, in order, and a tap opens the counts", async ({ page }) => {
