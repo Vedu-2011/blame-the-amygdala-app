@@ -19,7 +19,7 @@ function Item({ l }: { l: Lookup }) {
   return (
     <li>
       <button type="button" className="pick" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen(!open)}>
-        <b>{cap(l.pairs[0].areaWord.replace(/^brain[’']s\s+/i, ""))}</b> <Quote l={l} />
+        <b>{cap(l.pairs[0].nickname ?? l.pairs[0].areaWord)}</b> <Quote l={l} />
       </button>
       {open && <div id={id} className="results"><Result l={l} quote={false} /></div>}
     </li>

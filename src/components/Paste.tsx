@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { lookup, type Lookup } from "@/lib/lookup";
+import { LIMIT, ready } from "@/lib/article";
 import { ARTICLE } from "@/lib/sample";
 import { Found } from "./Found";
 import { Result } from "./Result";
@@ -14,9 +15,6 @@ const TRY: [string, string, string?][] = [
   ["An article", "A made-up news story, a few paragraphs long.", ARTICLE],
 ];
 
-const LIMIT = 20000;
-/** Text copied from a PDF breaks lines in the middle of a sentence. */
-const unwrap = (t: string) => t.replace(/([^\s.!?:])[ \t]*\r?\n(?=[ \t]*[a-z])/g, "$1 ");
 type Early = HTMLElement & { ready?: boolean; early?: string };
 /** On a slow line the box and buttons show before the page's code has loaded. A press in that gap is kept here, not lost. */
 const KEEP = `(function(s){s.addEventListener("submit",function(e){if(!s.ready){e.preventDefault();s.early=s.querySelector("textarea").value}});s.addEventListener("click",function(e){var b=!s.ready&&e.target.closest(".try");if(b)s.querySelector("textarea").value=s.early=b.dataset.text||b.querySelector("span").textContent})})(document.currentScript.parentElement)`;
@@ -29,8 +27,8 @@ export function Paste() {
   const answer = useRef<HTMLDivElement>(null), all = useRef<Early>(null), box = useRef<HTMLTextAreaElement>(null);
   const run = (t: string, stay = false) => {
     if (!t.trim()) { setList(null); setNote("Paste a sentence first."); return; }
-    const read = lookup(unwrap(t).slice(0, LIMIT)), about = read.filter((l) => l.pairs.length);
-    const cut = t.length > LIMIT ? ` I read the first ${LIMIT.toLocaleString("en-US")} characters.` : "";
+    const { text: whole, cut: long } = ready(t), read = lookup(whole), about = read.filter((l) => l.pairs.length);
+    const cut = long ? ` I read the first ${LIMIT.toLocaleString("en-US")} characters.` : "";
     setTurn((n) => n + 1);
     setNote(read.length < 2 ? cut.trim() : about.length > 1 ? `I can look up ${about.length} of ${read.length} sentences.${cut}`
       : `I read ${read.length} sentences. ${about.length ? "One names a brain area I can count." : "None of them names a brain area I can count."}${cut}`);
