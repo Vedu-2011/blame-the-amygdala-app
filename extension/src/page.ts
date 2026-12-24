@@ -37,7 +37,7 @@ function run() {
   bar.setAttribute("role", "status");
   bar.append(say, stop); root.append(bar);
 
-  let note: HTMLElement | null = null, range: Range | null = null, last = "", timer = 0, held = false, mine = false;
+  let note: HTMLElement | null = null, range: Range | null = null, last = "", timer = 0, held = false;
 
   function block(p: Pair) {
     const text = el("p"), row = el("div", "row"), copy = el("button", "", "Copy");
@@ -64,10 +64,13 @@ function run() {
 
   function look() {
     const s = getSelection();
+    // Text selected inside the note itself is not looked up.
+    const inside = (root as ShadowRoot & { getSelection?(): Selection | null }).getSelection?.();
+    if (inside && !inside.isCollapsed && root.contains(inside.anchorNode)) return;
     // An empty selection leaves the note open, so a click on Copy doesn't close it.
-    if (mine || !s || s.isCollapsed || !s.rangeCount) return;
+    if (!s || s.isCollapsed || !s.rangeCount) { if (!note) last = ""; return; }
     const text = s.toString().replace(/\s+/g, " ").trim();
-    if (!text || (text === last && note)) return;
+    if (!text || text === last) return;
     last = text; hide();
     const all = lookup(text), pairs = all.flatMap((l) => l.pairs);
     range = s.getRangeAt(0).cloneRange();
@@ -78,7 +81,7 @@ function run() {
     else note.append(el("h2", "", "Nothing to count here"), el("p", "", all.length > 1 ? "None of these sentences names a brain area I can count." : all[0]?.gap ?? ""), el("div", "row"));
     if (pairs.length > MOST || all.some((l) => l.more)) note.append(el("p", "why", "There is more in this selection. Select a shorter piece to see it."));
     const close = el("button", "quiet", "Hide");
-    close.addEventListener("click", () => { hide(); last = ""; });
+    close.addEventListener("click", () => hide());
     [...note.querySelectorAll(".row")].pop()!.append(close);
     root.append(note);
     say.textContent = "Select another sentence";
@@ -86,10 +89,8 @@ function run() {
   }
 
   const soon = () => { clearTimeout(timer); if (!held) timer = window.setTimeout(look, 300); };
-  // Text selected inside the note itself is not looked up.
-  const from = (e: Event) => { mine = e.composedPath().includes(host); };
-  const down = (e: Event) => { held = true; from(e); }, up = () => { held = false; soon(); };
-  const on: [EventTarget, string, (e: Event) => void][] = [[document, "selectionchange", soon], [window, "pointerdown", down], [window, "keydown", from], [window, "pointerup", up], [window, "pointercancel", up], [window, "resize", place]];
+  const down = () => { held = true; }, up = () => { held = false; soon(); };
+  const on: [EventTarget, string, () => void][] = [[document, "selectionchange", soon], [window, "pointerdown", down], [window, "pointerup", up], [window, "pointercancel", up], [window, "resize", place]];
   for (const [t, k, f] of on) t.addEventListener(k, f, true);
   const clear = () => {
     clearTimeout(timer); host.remove();

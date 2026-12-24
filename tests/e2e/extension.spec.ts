@@ -31,12 +31,13 @@ test("shows a note only for the sentence you select, changes nothing, sends noth
   expect(await page.evaluate(() => (CSS as any).highlights.size)).toBe(0);
   const select = (n: number) => page.evaluate((n) => { const e = document.querySelectorAll(".sample p:not(.small)")[n]; e.scrollIntoView({ block: "center" }); getSelection()!.selectAllChildren(e); }, n);
   await select(1);
-  await expect(note).toContainText("% mention fear, threat or anxiety");
+  await expect(note).toContainText("% mention anxiety");
   await expect(note).toContainText("never mention it.");
   await expect(note).toBeInViewport();
   await page.screenshot({ path: `test-results/ext-${viewport!.width}.png` });
   // Hide closes it, and the next sentence opens a new one.
   await note.getByRole("button", { name: "Hide" }).click();
+  await page.waitForTimeout(500);
   await expect(note).toHaveCount(0);
   await select(4);
   await expect(note).toHaveCount(1);

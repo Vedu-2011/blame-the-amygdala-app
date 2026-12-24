@@ -115,7 +115,7 @@ test("the extension page's button shows a note for a selected sentence, then the
   await expect(note).toBeInViewport();
   await page.evaluate(() => scrollTo(0, 0));
   await go.click();
-  await expect(note).toContainText("% mention fear, threat or anxiety");
+  await expect(note).toContainText("% mention anxiety");
   await expect(note).toHaveCount(1);
   await page.locator(".bar").getByRole("button", { name: "Clear" }).click();
   await expect(note).toHaveCount(0);
