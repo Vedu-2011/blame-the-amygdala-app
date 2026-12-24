@@ -55,6 +55,19 @@ test("a remembered tap does not pull someone out of the box they are typing in",
   await expect(box).toBeFocused();
 });
 
+test("words typed after an early press are kept", async ({ page }) => {
+  let send = () => {}; const held = new Promise<void>((r) => (send = r));
+  await page.route("**/*.js", async (r) => { await held; await r.continue(); });
+  await page.goto("/", { waitUntil: "commit" });
+  const box = page.locator("#claim"), first = "The insula lit up when they heard the phone, so they were in love.";
+  await box.fill(first);
+  await page.getByRole("button", { name: "Look it up" }).click();
+  await box.fill(`${first} And more`);
+  send();
+  await expect(page.locator(".results .honest-text").first()).toContainText("love or attachment");
+  await expect(box).toHaveValue(`${first} And more`);
+});
+
 for (const how of ["Look it up", "an example"]) test(`${how}, pressed before the page's code has loaded, still gets its answer`, async ({ page }) => {
   let send = () => {}; const held = new Promise<void>((r) => (send = r));
   await page.route("**/*.js", async (r) => { await held; await r.continue(); });

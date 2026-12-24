@@ -13,26 +13,28 @@ const TRY = [
 const SHOW = 8;
 type Early = HTMLElement & { ready?: boolean; early?: string };
 /** On a slow line the box and buttons show before the page's code has loaded. A press in that gap is kept here, not lost. */
-const KEEP = `(function(s){s.addEventListener("submit",function(e){if(!s.ready){e.preventDefault();s.early=s.querySelector("textarea").value}});s.addEventListener("click",function(e){var b=!s.ready&&e.target.closest(".try");if(b)s.early=b.querySelector("span").textContent})})(document.currentScript.parentElement)`;
+const KEEP = `(function(s){s.addEventListener("submit",function(e){if(!s.ready){e.preventDefault();s.early=s.querySelector("textarea").value}});s.addEventListener("click",function(e){var b=!s.ready&&e.target.closest(".try");if(b)s.querySelector("textarea").value=s.early=b.querySelector("span").textContent})})(document.currentScript.parentElement)`;
 
 export function Paste() {
   const [text, setText] = useState("");
   const [list, setList] = useState<Lookup[] | null>(null);
   const [note, setNote] = useState("");
   const answer = useRef<HTMLDivElement>(null), all = useRef<Early>(null), box = useRef<HTMLTextAreaElement>(null);
-  const run = (t: string) => {
+  const run = (t: string, stay = false) => {
     if (!t.trim()) { setList(null); setNote("Paste a sentence first."); return; }
     const read = lookup(t), about = read.filter((l) => l.pairs.length);
     setNote(read.length > 1 ? `I read ${read.length} sentences. ${about.length ? `${about.length} ${about.length === 1 ? "names" : "name"} a brain area I can count.${about.length > SHOW ? ` These are the first ${SHOW}.` : ""}` : "None of them names a brain area I can count."}` : "");
     setList(about.length ? about.slice(0, SHOW) : read.slice(0, 1));
+    if (stay) return;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     requestAnimationFrame(() => answer.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }));
   };
   useEffect(() => {
-    const s = all.current!, typed = s.early ?? box.current!.value;
+    const s = all.current!, typed = box.current!.value;
     s.ready = true;
     if (typed) setText(typed);
-    if (s.early !== undefined) run(s.early);
+    // Still typing after the press: answer what was pressed, but keep the newer words and don't move the page.
+    if (s.early !== undefined) run(s.early, typed !== s.early);
   }, []);
   return (
     <section ref={all} id="yours" className="yours" aria-labelledby="yours-h">

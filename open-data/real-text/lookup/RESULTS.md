@@ -20,10 +20,10 @@ Scored once, Dec 23, 2026, on the lookup in app commit 40e46c7. The plan is in `
 
 ## Why there was no answer
 - 35 of the 68: both labellers also found nothing the app could count, such as "the frontal lobe" or "a part of the brain".
-- 23: it missed an area it has counts for.
+- 23: it found no area, but at least one labeller matched the place to one of the app's areas. In 21 of the 23 both did. For some of these the app says it has no counts, or that the place is too big, such as "occipital lobe" or "reward system".
 - 10: it found the area and missed the feeling.
 
-So 33 of the 100 were real misses. In 12 of the 68 it did find an area, and the page then shows what that area's studies mention most.
+So the labellers could answer 33 that the lookup couldn't. In 12 of the 68 it did find an area, and the page then shows what that area's studies mention most.
 
 ## What it missed
 Nothing in the lookup's word lists was changed after this test. Any fix needs a new test on new sentences.
@@ -38,6 +38,8 @@ One message was changed because of this test. With no area found, the page said 
 - **AI made the labels, and no person has checked them.** Two separate sessions agreed on the areas in 97 and the main topic in 98 of 100. They are the same kind of model, and the same kind that wrote the lookup, so they can share a mistake.
 - AI also chose which sentences count as tying a brain place to a feeling or ability. 120 of the 327 read did. The score is about that kind of sentence only.
 - None of it is news, ads or social posts, which is what the app is for.
+- "Right" accepts a second topic the labellers allowed, as the plan says. 7 of the 28 matched that one, not the main one. For "imagining movements activates the primary motor cortex", the lookup said imagination and the labels' main topic was movement.
+- Nicknames are barely tested. Only 1 of the 32 answers used one, "pain center", and it was wrong.
 - 100 sentences is small, so the ranges are wide.
 - It tests the area and the feeling only. It doesn't test the counts, or whether the fair sentence helps a reader.
 - It is a test of the first answer. The page can show up to four.
