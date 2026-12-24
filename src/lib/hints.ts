@@ -24,7 +24,7 @@ const AREA: Hint[] = [
   [/\btemporo-?parietal/i, ["tpj", "supramarginal", "angular"]],
   [/\btemporal (?:lobe|cort|area|region)/i, ["temporal_sup", "temporal_mid", "temporal_pole", "fusiform"]],
   [/\bsuperior temporal|\bSTS\b|\bSTG\b/i, ["temporal_sup", "wernicke"]],
-  [/\bparietal|\bIPS\b/i, ["parietal_inf", "parietal_sup", "precuneus", "supramarginal"]],
+  [/\b(?:intra)?parietal|\bIPS\b/i, ["parietal_inf", "parietal_sup", "precuneus", "supramarginal"]],
   [/\breward (?:system|circuit|network|cent|path|area|region)|\bpleasure (?:cent|circuit|system)|\bmesolimbic/i, ["accumbens", "vta", "striatum"]],
   [/\bdopamin/i, ["vta", "substantia_nigra", "striatum", "accumbens"]],
   [/\bventral striat|\baccumbens/i, ["accumbens", "striatum"]],
@@ -93,4 +93,6 @@ function near(text: string, hints: Hint[], split: boolean): string[] {
   return [...new Set(split ? [...hits.map((h) => h.ids[0]), ...hits.flatMap((h) => h.ids.slice(1))] : hits.flatMap((h) => h.ids))];
 }
 export const areaHints = (text: string) => near(text, AREA, true);
+/** Only the main topic of each hint. */
+export const mainTopics = (text: string) => [...new Set(TOPIC.flatMap(([re, ids]) => (re.test(text) ? [ids[0]] : [])))];
 export const topicHints = (text: string) => near(text, TOPIC, true);

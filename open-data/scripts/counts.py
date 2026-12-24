@@ -18,7 +18,7 @@ def main():
                 rows.append((a['id'],t['id'],r,n,nl,t['studies'],k,round(k/nl,4),lo,hi,round(t['studies']/n,4),round((k/nl)/(t['studies']/n),3)))
     json.dump(dict(about='Counts of published brain-scan studies. "Mentions" means a listed word is in the title or abstract, not that the study was about it.',
         source='NeuroQuery data, BSD-3-Clause, commit 4580f86267fb7c14ac1f601e298cbed898d79f2d',studies=n,distances=list(DIST),main_distance=8,
-        topics=topics,areas=areas,too_broad=A['too_broad']),open(R/'data/counts.json','w'),ensure_ascii=False,separators=(',',':'))
+        topics=topics,areas=areas,too_broad=A['too_broad'],no_count=A['no_count']),open(R/'data/counts.json','w'),ensure_ascii=False,separators=(',',':'))
     d=pd.DataFrame(rows,columns='area topic distance_mm studies lit_up mention both share_of_lit_up share_low share_high share_of_all times_as_common'.split());d.to_csv(R/'data/counts.csv',index=False)
     print(len(d),'rows');print(d[(d.area=='amygdala')&d.topic.isin(['fear_threat','fear_anxiety','emotion'])].to_string())
     print(d[d.area.isin(['insula','insula_front'])&(d.topic=='love')].to_string())

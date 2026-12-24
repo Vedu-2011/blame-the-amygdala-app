@@ -97,7 +97,7 @@ It found two small overlaps between training and test. One paper and its reprint
 - A study that mentions no fear word may still have used fearful pictures and called them something else, such as "negative" or "emotional". {A['amygdala']['both']['8'][T.index('emotion')]} of the {am['lit']:,} amygdala studies mention an emotion word.
 - Only titles and abstracts were counted, and only words in the NeuroQuery word list.
 - Points were pulled out of papers by software, so some are wrong. Some studies report where activity went down.
-- Each area is one or a few center spots, taken from an atlas. Some big areas are poorly covered: the motor cortex spot sits near its front edge, and the fusiform spot is not the exact spot known as the fusiform face area. I didn't move them after seeing results.
+- Each area is one or a few center spots, taken from an atlas. Some big areas are poorly covered: the motor cortex spot sits near its front edge, and the fusiform spot is not the exact spot known as the fusiform face area. I didn't move them after seeing results.\n- Some names mean an exact spot that is away from my centers, such as the fusiform face area, the primary motor cortex and the intraparietal sulcus. The app used to answer them with the wider area's count. Since Dec 24, 2026 it says it has no count for them (`no_count` in `config/areas.json`). No count changed.
 - There are 2,070 area and topic pairs. With that many, some look different by luck. The amygdala and fear pair was chosen in advance.
 - Studies that report more points light up more areas.
 - The data is NeuroQuery's {N:,} studies. It is an archived release, so it holds no recent papers.

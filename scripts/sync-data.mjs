@@ -17,7 +17,7 @@ writeFileSync("src/data/counts.json", JSON.stringify({
   topics: c.topics.map((t) => ({ id: t.id, label: t.label, words: t.words, mention: t.studies })),
   both: Object.fromEntries(c.areas.map((a) => [a.id, byTopic(a.both[main])])),
   bothBy: Object.fromEntries(c.areas.map((a) => [a.id, a.both])),
-  tooBroad: c.too_broad,
+  tooBroad: c.too_broad, noCount: c.no_count,
 }) + "\n");
 console.log(`counts: ${c.areas.length} areas, ${c.topics.length} topics, ${c.studies} studies, ${main} mm`);
 

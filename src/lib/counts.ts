@@ -10,6 +10,8 @@ export type Counts = {
   both: Record<string, Record<string, number>>;
   /** The same counts at every distance, topics in list order. */
   distances: number[]; bothBy: Record<string, Record<string, number[]>>; tooBroad: string[];
+  /** Names of an exact spot that sits away from the center that is counted. */
+  noCount: string[];
 };
 export const counts = raw as unknown as Counts;
 
@@ -17,6 +19,7 @@ export const counts = raw as unknown as Counts;
 const HIDE = new Set(["fear_threat", "social"]);
 export const lexicon: Lexicon = {
   tooBroad: counts.tooBroad.filter((w) => !/cent(?:er|re)s?$/.test(w)),
+  noCount: counts.noCount,
   areas: counts.areas.map((a) => ({ id: a.id, name: a.label, words: a.names })),
   topics: counts.topics
     .filter((t) => !HIDE.has(t.id))

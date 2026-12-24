@@ -1,6 +1,6 @@
 import { area, counts, topic } from "./counts";
-import { areaHints, topicHints } from "./hints";
-import { BRAIN, broadIn, findIn, lookup, named, type Lookup } from "./lookup";
+import { areaHints, mainTopics, topicHints } from "./hints";
+import { BRAIN, broadIn, findIn, lookup, named, NO_SPOT, type Lookup } from "./lookup";
 import type { Hit } from "./reader/types";
 import { cap } from "./words";
 
@@ -15,7 +15,7 @@ export type Read = {
   named: { areas: number; topics: number };
   animal: boolean;
   /** Words that name a place the counts don't cover, or are only a nickname for one. */
-  place: { text: string; why: "big" | "other" | "nickname" | "side" } | null;
+  place: { text: string; why: "spot" | "big" | "other" | "nickname" | "side" } | null;
 };
 
 export const QUICK = 6;
@@ -59,17 +59,17 @@ function homes(topicId: string): string[] {
 }
 
 export function read(text: string): Read {
-  const { areas, topics, nickname } = findIn(text), a = areas[0] ?? null, t = topics[0] ?? null;
+  const { areas, topics, nickname, spot } = findIn(text), a = areas[0] ?? null, t = topics[0] ?? null;
   const rest = areas.reduce((s, h) => s.slice(0, h.start) + " , ".padEnd(h.end - h.start, " ") + s.slice(h.end), text);
   const side = /\binferior frontal (?:gyrus|cortex)\b/i.exec(rest)?.[0], big = broadIn(rest)?.text, other = named(rest);
-  const place: Read["place"] = nickname ? { text: nickname, why: "nickname" } : a ? null : side ? { text: side, why: "side" } : big && (!other || other.toLowerCase().replace(/^(?:the|a|an|this|human|whole|entire|and|in|of)\s+/g, "").length <= big.length + 1) ? { text: big, why: "big" } : other ? { text: other, why: "other" } : null;
+  const place: Read["place"] = nickname ? { text: nickname, why: "nickname" } : spot ? { text: spot, why: "spot" } : a ? null : side ? { text: side, why: "side" } : big && (!other || other.toLowerCase().replace(/^(?:the|a|an|this|human|whole|entire|and|in|of)\s+/g, "").length <= big.length + 1) ? { text: big, why: "big" } : other ? { text: other, why: "other" } : null;
   const hintA = areaHints(text), hintT = topicHints(text);
   const nearT = once([...topics.map((x) => x.id), ...hintT]);
   const nearA = once([...areas.map((x) => x.id), ...hintA]);
-  const clean = areas.length === 1 && !nickname;
+  const clean = areas.length === 1 && !nickname && !spot;
   const animal = ANIMAL.test(text);
   const sureArea = clean && !animal && !ELSEWHERE.test(text) && !ASIDE.test(text.slice(0, a!.start)) && !inName(text, a!) && !(LETTERS.test(a!.text) && !shout(text) && !BRAIN.test(text.replace(a!.text, " "))) && plain(text, a!) && !big && !other && !side;
-  const sureTopic = clean && !animal && topics.length === 1 && !HARM.test(text) && !inName(text, t!) && !LOOSE_WORD.test(t!.text) && between(text, a!, t!);
+  const sureTopic = (clean || (!!nickname && saidWith(text, a!, t))) && !animal && topics.length === 1 && !HARM.test(text) && !inName(text, t!) && !LOOSE_WORD.test(t!.text) && between(text, a!, t!);
   return {
     text, area: a, topic: t, sureArea, sureTopic, place, animal,
     areas: once([...nearA, ...(nearT[0] ? homes(nearT[0]) : []), ...AREAS]),
@@ -77,6 +77,15 @@ export function read(text: string): Read {
     near: nearA.length,
     named: { areas: areas.length, topics: topics.length },
   };
+}
+
+/** Seeing or feeling something says nothing about which feeling it is. */
+const SEEING = /\b(?:saw|sees?|seen|seeing|look(?:s|ed|ing)? at)\b/gi, FELT = /\b(?:feels?|felt|feeling)\b/gi;
+/** A nickname holds a feeling ("fear center"). That is the one the sentence is about only if nothing else in it hints at another. */
+function saidWith(text: string, nick: Hit, t: Hit | null): boolean {
+  if (!t) return false;
+  const rest = `${text.slice(0, nick.start)} , ${text.slice(nick.end)}`, again = findIn(rest).topics.some((x) => x.id === t.id && !LOOSE_WORD.test(x.text));
+  return mainTopics(rest.replace(SEEING, " ").replace(FELT, again ? " " : "$&")).every((id) => again && id === t.id);
 }
 
 /** Every topic, nearest first: what the sentence says, then what stands out near the area. Asked again when the visitor picks another area. */
@@ -106,6 +115,7 @@ export function search(kind: "area" | "topic", query: string, order: string[]): 
 /** Why it is asking, in one or two plain sentences. */
 export function whyArea(r: Read): string {
   if (r.place?.why === "nickname") return `“${cap(r.place.text)}” is a nickname, not the name of an area.`;
+  if (r.place?.why === "spot") return `“${cap(r.place.text)}”: ${NO_SPOT} If a wider area near it will do, pick that.`;
   if (r.place?.why === "side") return "I count the left and right sides of that area apart, and this doesn’t say which one.";
   if (r.place?.why === "big") return `“${cap(r.place.text)}” is too big for one count. If you know which part it means, pick that.`;
   if (r.place) return "I don’t see an area I have counts for. If the place it means is part of one of these, pick that.";

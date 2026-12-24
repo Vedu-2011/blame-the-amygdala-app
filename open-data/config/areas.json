@@ -430,7 +430,6 @@
    "source": "AAL3 Precentral",
    "names": [
     "motor cortex",
-    "primary motor cortex",
     "precentral gyrus"
    ]
   },
@@ -451,7 +450,8 @@
    ],
    "source": "AAL3 Supp_Motor_Area",
    "names": [
-    "supplementary motor area"
+    "supplementary motor area",
+    "supplementary motor cortex"
    ]
   },
   {
@@ -538,7 +538,6 @@
    "names": [
     "fusiform gyrus",
     "fusiform",
-    "fusiform face area",
     "fusiform cortex"
    ]
   },
@@ -706,8 +705,7 @@
    "source": "AAL3 Parietal_Inf",
    "names": [
     "inferior parietal lobule",
-    "inferior parietal cortex",
-    "intraparietal sulcus"
+    "inferior parietal cortex"
    ]
   },
   {
@@ -1098,5 +1096,16 @@
   "lizard brain",
   "cingulate cortex",
   "medial prefrontal cortex"
+ ],
+ "no_count": [
+  "fusiform face area",
+  "fusiform face areas",
+  "fusiform face region",
+  "fusiform face patch",
+  "fusiform body area",
+  "primary motor cortex",
+  "intraparietal sulcus",
+  "secondary somatosensory cortex",
+  "secondary auditory cortex"
  ]
 }

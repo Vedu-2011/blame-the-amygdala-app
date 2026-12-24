@@ -27,6 +27,8 @@ const COPY = "fear_threat";
 const rank = new Map(lexicon.topics.map((t) => [t.id, t.rank ?? 0]));
 
 const NO_COUNTS = `I don’t have counts for the brain area it names. I have them for ${counts.areas.length} areas, listed on the method page.`;
+/** The counts are from one center for each area. A name for another exact spot gets no number. */
+export const NO_SPOT = "I have no count for that exact spot.";
 /** Everyday words that mean something else before these: "lies deep in", "stress that". */
 const NOT_A_FEELING: [RegExp, RegExp][] = [
   [/^(?:lies?|lying)$/i, /^\s+(?:just\s+)?(?:deep|beneath|under|below|above|in|inside|near|behind|within|between|next|at|on|close|along)\b/i],
@@ -40,8 +42,11 @@ export function mostMentioned(area: string, n: number): Halves[] {
   return counts.topics.filter((t) => t.id !== COPY).sort((a, b) => counts.both[area][b.id] - counts.both[area][a.id]).slice(0, n).map((t) => halves(area, t.id)!);
 }
 
-export function findIn(text: string): { areas: Hit[]; topics: Hit[]; nickname: string | null } {
+export function findIn(text: string): { areas: Hit[]; topics: Hit[]; nickname: string | null; spot: string | null } {
+  const spots = spotsIn(text);
   let areas = findAll(text, lexicon.areas)
+    // The "motor cortex" inside "primary motor cortex" is not a name of its own.
+    .filter((a) => !spots.some((s) => a.start < s.end && s.start < a.end))
     // "acc. to the report" and "an insular town" are not brain areas.
     .filter((a) => !/^(?:acc|pcc|ofc|vta|tpj)$/i.test(a.text) || a.text === a.text.toUpperCase())
     .filter((a) => a.text.toLowerCase() !== "insular" || BRAIN.test(text));
@@ -63,21 +68,24 @@ export function findIn(text: string): { areas: Hit[]; topics: Hit[]; nickname: s
     const a = lexicon.areas.find((x) => (NICK_AREA[word] ?? []).some((n) => x.words.includes(n)));
     // "The claustrum, the brain's love center" names its own area, so guessing another one would be wrong.
     const outside = `${text.slice(0, at.start)} , ${text.slice(at.end)}`;
-    if (!areas.length && a && !named(outside) && !broadIn(outside)) {
+    if (!areas.length && !spots.length && a && !named(outside) && !broadIn(outside)) {
       nickname = nick[0].replace(/^brain(?:['’]s)?\s+/i, "").replace(/^(?:own|so-called)\s+/i, "").replace(/["“”'‘’]/g, "").toLowerCase();
       areas = [{ id: a.id, ...at, text: nick[0] }];
     }
   }
   areas = once(areas);
   // A named feeling comes before a loose word ("emotion") or a thing people were shown ("faces").
-  return { areas, topics: once(topics).sort((a, b) => rank.get(b.id)! - rank.get(a.id)!), nickname };
+  return { areas, topics: once(topics).sort((a, b) => rank.get(b.id)! - rank.get(a.id)!), nickname, spot: spots[0]?.text ?? null };
 }
 
+const spotsIn = (text: string) => findAll(text, [{ id: "spot", words: lexicon.noCount ?? [] }]);
 export const broadIn = (text: string) => findAll(text, [{ id: "broad", words: lexicon.tooBroad ?? [] }])[0];
 export const named = (text: string) => text.match(new RegExp(OTHER_AREA.source, "i"))?.[0];
 
 function gapIn(text: string): string {
   if (/\binferior frontal (?:gyrus|cortex)\b/i.test(text)) return "I count the left and right inferior frontal gyrus apart, and this doesn’t say which one. Add “left” or “right” to look it up.";
+  const spot = spotsIn(text)[0];
+  if (spot) return `“${cap(spot.text)}”: ${NO_SPOT} A sentence that names a wider area, like the fusiform gyrus or the motor cortex, can be counted.`;
   const broad = broadIn(text), other = named(text);
   // "Entorhinal cortex" is a place of its own, not the whole cortex.
   const own = other && !/\s/.test(broad?.text ?? "") && other.split(/\s+/).slice(0, -1).some((w) => !/^(?:the|an?|this|that|their|his|her|your|our|its|whole|entire|human|brain|of|in|and|cerebral|outer)$/i.test(w));

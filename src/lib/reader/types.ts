@@ -17,6 +17,8 @@ export type Reading = {
 export type Lexicon = {
   /** Names too big to give one count: "prefrontal cortex". */
   tooBroad?: string[];
+  /** Names of an exact spot with no count of its own. */
+  noCount?: string[];
   /** id -> words that name the area, lower case. */
   areas: { id: string; name: string; words: string[] }[];
   /** rank 2: a named feeling. 1: a loose word. 0: something people see, hear or do. */

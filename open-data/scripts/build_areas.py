@@ -42,12 +42,12 @@ R=[
 ('ifg_right','right inferior frontal gyrus',[lr('Frontal_Inf_Oper')[1],lr('Frontal_Inf_Tri')[1]],A+' right Frontal_Inf_Oper and right Frontal_Inf_Tri (two centers)',['right inferior frontal gyrus','right inferior frontal cortex']),
 ('wernicke',"Wernicke's area",half('Temporal_Sup','back','L'),A+' left Temporal_Sup, back half',["wernicke's area","wernicke’s area",'wernicke area']),
 ('auditory','hearing cortex',lr('Heschl'),A+' Heschl',['auditory cortex',"heschl's gyrus"]),
-('motor','motor cortex',lr('Precentral'),A+' Precentral',['motor cortex','primary motor cortex','precentral gyrus']),
-('sma','supplementary motor area',lr('Supp_Motor_Area'),A+' Supp_Motor_Area',['supplementary motor area']),
+('motor','motor cortex',lr('Precentral'),A+' Precentral',['motor cortex','precentral gyrus']),
+('sma','supplementary motor area',lr('Supp_Motor_Area'),A+' Supp_Motor_Area',['supplementary motor area','supplementary motor cortex']),
 ('somatosensory','touch cortex',lr('Postcentral'),A+' Postcentral',['somatosensory cortex','postcentral gyrus','sensory cortex']),
 ('visual_primary','primary visual cortex',lr('Calcarine'),A+' Calcarine',['visual cortex','primary visual cortex','calcarine']),
 ('occipital_outer','outer visual cortex',lr('Occipital_Mid'),A+' Occipital_Mid',['lateral occipital cortex','middle occipital gyrus']),
-('fusiform','fusiform gyrus',lr('Fusiform'),A+' Fusiform',['fusiform gyrus','fusiform','fusiform face area','fusiform cortex']),
+('fusiform','fusiform gyrus',lr('Fusiform'),A+' Fusiform',['fusiform gyrus','fusiform','fusiform cortex']),
 ('temporal_pole','temporal pole',lr('Temporal_Pole_Sup','Temporal_Pole_Mid'),A+' Temporal_Pole_Sup+Temporal_Pole_Mid',['temporal pole','temporal poles']),
 ('temporal_mid','middle temporal gyrus',lr('Temporal_Mid'),A+' Temporal_Mid',['middle temporal gyrus']),
 ('temporal_sup','superior temporal gyrus',lr('Temporal_Sup'),A+' Temporal_Sup',['superior temporal gyrus','superior temporal cortex']),
@@ -55,7 +55,7 @@ R=[
 ('supramarginal','supramarginal gyrus',lr('SupraMarginal'),A+' SupraMarginal',['supramarginal gyrus']),
 ('tpj','temporoparietal junction',[[-52,-58,25],[54,-52,23]],'Dufour et al. 2013, PLoS ONE 8(9):e75468, https://doi.org/10.1371/journal.pone.0075468 (centers of the left and right TPJ search regions for a false-belief task)',['temporoparietal junction','temporo-parietal junction','temporal parietal junction','tpj']),
 ('parietal_sup','superior parietal lobule',lr('Parietal_Sup'),A+' Parietal_Sup',['superior parietal lobule','superior parietal cortex']),
-('parietal_inf','inferior parietal lobule',lr('Parietal_Inf'),A+' Parietal_Inf',['inferior parietal lobule','inferior parietal cortex','intraparietal sulcus']),
+('parietal_inf','inferior parietal lobule',lr('Parietal_Inf'),A+' Parietal_Inf',['inferior parietal lobule','inferior parietal cortex']),
 ('caudate','caudate',lr('Caudate'),A+' Caudate',['caudate','caudate nucleus']),
 ('putamen','putamen',lr('Putamen'),A+' Putamen',['putamen']),
 ('pallidum','pallidum',lr('Pallidum'),A+' Pallidum',['pallidum','globus pallidus','ventral pallidum']),
@@ -66,11 +66,13 @@ R=[
 ('substantia_nigra','substantia nigra',lr('SN_pc','SN_pr'),A+' SN_pc+SN_pr',['substantia nigra']),
 ('cerebellum','cerebellum',[c for n in('Cerebellum_4_5','Cerebellum_6','Cerebellum_Crus1','Cerebellum_8') for c in lr(n)],A+' Cerebellum_4_5, 6, Crus1 and 8 (eight centers; the cerebellum is large)',['cerebellum','cerebellar']),
 ]
+# Names of an exact spot that sits away from the center I count. There is no count for these, so none of them is a name for an area above.
+NO_COUNT=['fusiform face area', 'fusiform face areas', 'fusiform face region', 'fusiform face patch', 'fusiform body area', 'primary motor cortex', 'intraparietal sulcus', 'secondary somatosensory cortex', 'secondary auditory cortex']
 O=[dict(id=i,label=l,centers=c,source=s,names=n) for i,l,c,s,n in R]; by={o['id']:o for o in O}
 for i,l,parts,n in [('insula','insula',['insula_front','insula_back'],['insula','insular cortex','insulae','insular']),
  ('acc','anterior cingulate cortex',['acc_upper','acc_front','acc_lower'],['anterior cingulate cortex','anterior cingulate','acc']),
  ('striatum','striatum',['caudate','putamen','accumbens'],['striatum','dorsal striatum','striatal'])]:
     O.append(dict(id=i,label=l,centers=sum((by[x]['centers'] for x in parts),[]),source='All centers of: '+', '.join(parts),names=n,joined_from=parts))
 json.dump(dict(atlas='AAL3v1 (Rolls, Huang, Lin, Feng & Joliot 2020, NeuroImage 206:116189)',areas=O,
- too_broad=['prefrontal cortex','frontal cortex','frontal lobe','frontal lobes','temporal lobe','parietal lobe','parietal cortex','occipital lobe','limbic system','cortex','neocortex','brainstem','brain stem','midbrain','basal ganglia','reward center','reward centre','reward centers','reward centres','reward system','pleasure center','pleasure centre','pleasure centers','pleasure centres','fear center','fear centre','default mode network','left brain','right brain','left hemisphere','right hemisphere','reptilian brain','lizard brain','cingulate cortex','medial prefrontal cortex']),open('config/areas.json','w'),indent=1,ensure_ascii=False)
+ too_broad=['prefrontal cortex','frontal cortex','frontal lobe','frontal lobes','temporal lobe','parietal lobe','parietal cortex','occipital lobe','limbic system','cortex','neocortex','brainstem','brain stem','midbrain','basal ganglia','reward center','reward centre','reward centers','reward centres','reward system','pleasure center','pleasure centre','pleasure centers','pleasure centres','fear center','fear centre','default mode network','left brain','right brain','left hemisphere','right hemisphere','reptilian brain','lizard brain','cingulate cortex','medial prefrontal cortex'],no_count=NO_COUNT),open('config/areas.json','w'),indent=1,ensure_ascii=False)
 for o in O: print(o['id'],o['centers'])
