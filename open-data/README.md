@@ -10,7 +10,8 @@ Everything behind the numbers in Blame the Amygdala, so you can read it and run 
 - `eval/final_score.json`: the 40 sealed sentences, row by row. Under `rows`: the label, what my reader said, and what the simple rule said.
 - `eval/open_score.json`: the same for the 40 sentences the reader was built with. That isn't a fair test.
 - The reader is no longer used. The site and the extension now only look a sentence up. These tests are why.
-- `real-text/lookup-v2/RESULTS.md`: how often the lookup in the app now finds the right area and feeling. It missed its target.
+- `real-text/lookup-v3/RESULTS.md`: how often the lookup in the app now finds the right area and feeling, next to the two tests before it. It missed its target by 2.
+- `real-text/lookup-v2/RESULTS.md`: the second test, after I added more names. It missed its target, with 10 wrong.
 - `real-text/lookup/RESULTS.md`: the first test of the lookup, before I added more names.
 - `real-text/v2/RESULTS.md`: the newer reader against the older one on 2,326 new real sentences. Most flags there are wrong.
 
@@ -76,16 +77,18 @@ python3 -I open-data/real-text/v2/analyse.py
 
 ### The lookup tests
 
-`real-text/lookup-v2/` tests what the app does now: 100 new sentences, 44 right, 10 wrong, 46 with no full answer. The target was at least 50 right and at most 5 wrong, so it missed. `PLAN.md` was written before collecting, `LABEL-RULES.md` is what the AI labellers were given, and `answers.json` has every answer. To score it again, delete `results.json` and run:
+`real-text/lookup-v3/` tests what the app does now: 100 new sentences, 38 right, 4 wrong, 8 where it can't tell and shows more than one, 50 with no full answer. The target was at least 40 right and at most 4 wrong, so it missed. `PLAN.md` was written before collecting, `LABEL-RULES.md` is what the AI labellers were given, and `answers.json` has every answer. To score it again, delete `results.json` and run:
 
 ```
 npx esbuild src/lib/lookup.ts --bundle --format=esm --outfile=dist/lookup.mjs
-node open-data/real-text/lookup-v2/score.mjs dist/lookup.mjs
+node open-data/real-text/lookup-v3/score.mjs dist/lookup.mjs
 ```
+
+`real-text/lookup-v2/` is the second test, on 100 other sentences: 44 right, 10 wrong, 46 with no full answer. That was a lookup with more names, and it missed its target of at least 50 right and at most 5 wrong. I used those sentences to fix the wrong answers.
 
 `real-text/lookup/` is the first test, on 100 other sentences: 28 right, 4 wrong, 68 with no full answer. I used those sentences to add more names, so they can't score the lookup any more. Running it now gives a higher number, and that number is practice.
 
-Commits `40e46c7` and `6255a34`, named in the plans, are from the private repo.
+Commits `40e46c7`, `7072e9c`, `6255a34` and `338fea7`, named in the plans, are from the private repo.
 
 ## What you can't check from here
 

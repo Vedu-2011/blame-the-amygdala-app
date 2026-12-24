@@ -21,7 +21,7 @@ No language model, no API key, no account. What you paste stays in your browser.
 |---|---|---|
 | Topic model, 1,459 unseen studies | 43.9% right | 19.7% for always saying "memory" |
 | Topic model, the 1,244 of them with a point near a named area | 43.7% right | 31.6% from the best single area |
-| Sentence lookup, 100 new sentences, scored once | 44 right, 10 wrong, 46 no full answer | 34 right, 4 wrong, 62 no full answer for the lookup before I added more names |
+| Sentence lookup, 100 new sentences, scored once | 38 right, 4 wrong, 8 where it can't tell and shows more than one, 50 no full answer | 34 right, 4 wrong, 62 no full answer for the first lookup |
 | Automatic flags (taken out), first version, 40 sealed sentences, scored once | 29 right | 17 for flagging any sentence with an area and a feeling |
 
 The study file lists some points more than once. I took out the exact repeats within each study and trained again: 44.0%, against 43.9%.
@@ -30,9 +30,17 @@ The topic model was trained and tested only on studies that mention exactly one 
 
 ### The lookup
 
-It missed the target I set before collecting the sentences: at least 50 right and at most 5 wrong. The 95% ranges are 35% to 54% right, 6% to 17% wrong and 37% to 56% no full answer. An earlier test, on 100 other sentences, got 28 right, 4 wrong and 68 with no full answer. Then I added more names for areas and feelings, which gave 10 more right answers on the new sentences and 6 more wrong ones.
+I tested it three times, each on 100 different sentences:
 
-The sentences tie a place in the brain to a feeling or ability, and come from children's articles, paper summaries and Wikipedia, not news. An AI chose and labelled them, and no person has checked them. Details: [`open-data/real-text/lookup-v2/RESULTS.md`](open-data/real-text/lookup-v2/RESULTS.md).
+| Test | Right | Wrong | Shows more than one | No full answer | Target |
+|---|---|---|---|---|---|
+| 1, the first lookup | 28 | 4 | - | 68 | none set |
+| 2, with many more names | 44 | 10 | - | 46 | 50 right, 5 wrong at most: missed |
+| 3, the one in the app now | 38 | 4 | 8 | 50 | 40 right, 4 wrong at most: missed |
+
+After test 2 I made it say when it can't tell which feeling goes with the area. If it always picked the first one instead, test 3 would be 43 right and 7 wrong. On the sentences of test 3 the first lookup gets 34 right and 4 wrong, so the gain is small and could be luck. The 95% ranges for test 3 are 29% to 48% right, 2% to 10% wrong and 40% to 60% no full answer.
+
+The sentences tie a place in the brain to a feeling or ability, and come from children's articles, paper summaries and Wikipedia, not news. An AI chose and labelled them, and no person has checked them. Details: [`open-data/real-text/lookup-v3/RESULTS.md`](open-data/real-text/lookup-v3/RESULTS.md).
 
 ### The flags I took out
 
