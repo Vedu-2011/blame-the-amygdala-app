@@ -41,6 +41,8 @@ After that test I changed some rules, because the reader flagged too many fair s
 
 **On new real text, 36 of the 46 flags were wrong.** I ran both versions on 2,326 new sentences from papers, Wikipedia and NIH pages. Before the change it was 62 flags and 52 wrong. Right flags stayed at 10. An AI labelled every flagged sentence and a random 150, and no person has checked the labels. The sentences, labels and scripts are in [`open-data/real-text/`](open-data/README.md#real-text).
 
+**A later version was right on 39 of 41 checked flags, and I still left it out.** It ran on 4,487 new pages, mostly web posts. All 41 flags were nicknames like "the brain's fear center", it never met "it lit up, so they were afraid", and by a rough estimate it catches about 1 in 20 of the sentences that go too far. AI made those labels too. Its code and files aren't in this version.
+
 ## Run it
 
 You need Node 22.12 or newer (but not 23).

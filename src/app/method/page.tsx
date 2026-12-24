@@ -88,7 +88,8 @@ export default function Method() {
           <p><strong>I tried automatic flags. Most were wrong, so I took them out.</strong> An earlier version read each sentence and marked the ones it thought went too far.</p>
           <p>I ran it on {num(real.sentences)} new sentences from papers, Wikipedia and NIH pages. It flagged {real.now.flags}, and {real.now.wrong} of those flags were wrong. The version before that was wrong on {real.before.wrong} of {real.before.flags}. Both got the same {real.now.right} right.</p>
           <p>An earlier test looked better. On {test.sealed.total} sentences kept sealed until the first rules were finished, it got {test.sealed.right} right, against {test.sealed.baseline} for flagging any sentence with an area and a feeling. But it caught only {test.sealed.caught} of the {test.sealed.strong} that went too far, and wrongly flagged {test.sealed.wrong_flags}. One of the {test.sealed.total} was the iPhone claim on the home page, which I had already seen. I changed some rules after that test, so its score belongs to the first version.</p>
-          <p>An AI wrote the labels in both tests, and no person has checked them.</p>
+          <p>A later version flagged only when it was sure. On 4,487 new pages, mostly web posts, 39 of the 41 flags I checked were right. But all 41 were nicknames like “the brain’s fear center”. It never met a sentence like “the amygdala lit up, so they were afraid”, and by a rough estimate it catches about 1 in 20 of the sentences that go too far. Silence could look like an all-clear, so I left it out too.</p>
+          <p>An AI wrote the labels in all of these tests, and no person has checked them.</p>
         </div>
       </section>
 
