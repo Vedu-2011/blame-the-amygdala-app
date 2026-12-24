@@ -51,7 +51,7 @@ The released file has 469,260 rows of points. The paper counts 418,772. Without 
 ## What you can't check from here
 
 - **That the plan came first.** The dates are in the history of a private repo. There, sections 0 to 8 were committed on Dec 23, 2026 at 7:10 AM Pacific, before the counts, and haven't changed since. This public repo can't prove that, so you have my word for it.
-- **The sealed score.** The texts of those 40 sentences aren't in this folder, so you can read each row but not score it again. One of them, the iPhone line, is on the home page. The reader that was scored is an earlier version, commit `21f2052` in the public repo (the plan calls it `05049d9`, its name in the private one). Run `npm run reader` there and you get the fingerprint in `final_score.json`. Since then the rules for reading a sentence haven't changed, only the code that writes the fairer sentence.
+- **The sealed score.** The texts of those 40 sentences aren't in this folder, so you can read each row but not score it again. One of them, the iPhone line, is on the home page. The reader that was scored is an earlier version, commit `21f2052` in the public repo (the plan calls it `05049d9`, its name in the private one). Run `npm run reader` there and you get the fingerprint in `final_score.json`. Since then I changed some of the rules, so that the reader flags fewer fair sentences, and the code that writes the fairer sentence. The sealed score is for the version before that.
 - **The labels.** An AI session wrote them, and a second one agreed on 76 of 80. No person has checked them.
 
 The plan wasn't blind either. A rough trial earlier that day had already shown which way the answer went. The plan says this too.

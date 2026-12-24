@@ -92,11 +92,12 @@ export default function Method() {
           <p>I tested it on real sentences from public web pages.</p>
           {test.sealed
             ? <>
-              <p><strong>On {test.sealed.total} sentences kept sealed until the rules were finished, it got {test.sealed.right} right.</strong> A simple check, which flags any sentence naming both an area and a feeling, got {test.sealed.baseline}.</p>
+              <p><strong>On {test.sealed.total} sentences kept sealed until the first rules were finished, it got {test.sealed.right} right.</strong> A simple check, which flags any sentence naming both an area and a feeling, got {test.sealed.baseline}.</p>
               <p>It caught {test.sealed.caught} of the {test.sealed.strong} sentences that were too strong, and wrongly flagged {test.sealed.wrong_flags} others. The simple check caught {test.sealed.baseline_caught}, but wrongly flagged {test.sealed.baseline_wrong_flags}. It can never answer “fair as written”, so it can’t get those right.</p>
               <p>{test.sealed.total} sentences is a small test: the 95% range is {pc(test.sealed.low)}% to {pc(test.sealed.high)}%. One of them was the iPhone claim on the home page, which I had already seen. Without it the scores are {test.sealed.without_home_quote.right} and {test.sealed.without_home_quote.baseline} of {test.sealed.without_home_quote.total}.</p>
             </>
             : <p>Another 40 are sealed for one final score. It hasn’t been run yet.</p>}
+          <p>After that test I changed some rules, because it flagged too many fair sentences in real text. So the sealed score is for the version before. On 2,326 new sentences from papers, Wikipedia and NIH pages, wrong flags fell from 52 to 36, and right flags stayed at 10. <strong>Most of its flags on that kind of text are still wrong.</strong> An AI labelled those too.</p>
           <p>On the {test.open.total} I built it with, it gets {test.open.right}. That isn’t a fair score, because I fixed the rules by looking at them. The first version got {test.open.first_try}.</p>
           {test.sealed && <p>There are two 39s here. One is {test.open.right} right out of the {test.open.total} it was built with. The other is the {test.sealed.total} sealed sentences, minus the home page claim.</p>}
           <p>An AI labelled the sentences as too strong, fair or neither, and a second AI session agreed on {test.labels.same} of {test.labels.sentences}. No expert has checked those labels.</p>
