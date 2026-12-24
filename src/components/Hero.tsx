@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { bothHalves } from "@/lib/words";
-import { counts, halves } from "@/lib/counts";
+import { halves } from "@/lib/counts";
 import { Brain } from "./Brain";
 import { Copy } from "./Copy";
 
@@ -31,7 +31,7 @@ export function Hero() {
         </h1>
         {!fixed ? (
           <>
-            <p className="what">For anyone who reads brain news: look up a claim and see what {counts.studies.toLocaleString("en-US")} brain-scan studies really mention.</p>
+            <p className="what">For anyone who reads brain news: look up a claim about a brain area, and see how often scan studies with a result there mention that feeling.</p>
             <button ref={button} type="button" className="btn big" onClick={() => setFixed(true)}>Fix this claim</button>
             {/* On a slow line the button shows before the page's code has loaded. A tap in that gap is kept on the button, not lost. */}
             <script dangerouslySetInnerHTML={{ __html: "document.currentScript.previousElementSibling.addEventListener('click',function(){this.early=true})" }} />

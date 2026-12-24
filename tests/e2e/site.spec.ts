@@ -255,4 +255,20 @@ test("only the pencil line moves, and the brain holds still", async ({ page }) =
   });
   expect(moving).toEqual(["line-out"]);
   expect(await brain()).not.toBe(before);
+  await page.getByRole("button", { name: /A feeling/ }).click();
+  await expect(page.locator(".result h3")).toHaveCSS("animation-name", "none");
+  await page.goto("/guess/", { waitUntil: "networkidle" });
+  const study = await brain();
+  await page.mouse.move(300, 20); await page.waitForTimeout(400);
+  expect(await brain()).toBe(study);
 });
+
+for (const [width, height] of [[375, 667], [390, 664], [820, 1180], [1366, 625], [1440, 700]])
+  test(`the button and the brain are on the first screen at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/", { waitUntil: "networkidle" });
+    const button = await page.getByRole("button", { name: "Fix this claim" }).boundingBox(), brain = await page.locator("canvas").boundingBox();
+    expect(button!.y + button!.height).toBeLessThanOrEqual(height);
+    expect(height - brain!.y).toBeGreaterThan(75);
+    await noSideways(page);
+  });
