@@ -19,7 +19,7 @@ No language model, no API key, no account. What you paste stays in your browser.
 |---|---|---|
 | Topic model, 1,459 unseen studies | 43.9% right | 19.7% for always saying "memory" |
 | Topic model, the 1,244 of them with a point near a named area | 43.7% right | 31.6% from the best single area |
-| Sentence reader, 40 sealed sentences, scored once | 29 right | 17 for flagging any sentence with an area and a feeling |
+| Sentence reader before its last rule change, 40 sealed sentences, scored once | 29 right | 17 for flagging any sentence with an area and a feeling |
 
 The study file lists some points more than once. I took out the exact repeats within each study and trained again: 44.0%, against 43.9%.
 
@@ -28,6 +28,8 @@ The topic model was trained and tested only on studies that mention exactly one 
 The simple check caught 9 of the 13 sentences that were too strong, and the reader caught 8. But the simple check wrongly flagged 19 others, against 3, and it can never answer "fair".
 
 Forty sentences is a small test, and an AI wrote the labels. One of the 40 was the home page claim, which the reader had already seen. Without it: 28 and 16 of 39. On the 40 sentences the rules were built with, the reader gets 39, which isn't a fair score.
+
+After that test I changed some rules, because the reader flagged too many fair sentences in real text. So the sealed score belongs to the version before the change. I compared the two versions on 2,326 new sentences from papers, Wikipedia and NIH pages. Wrong flags fell from 52 to 36, and right flags stayed at 10. Most of its flags on that kind of text are still wrong. An AI wrote those labels too, and no person has checked them.
 
 So there are two 39s: 39 right out of the 40 it was built with, and the 40 sealed sentences minus the home page claim.
 
