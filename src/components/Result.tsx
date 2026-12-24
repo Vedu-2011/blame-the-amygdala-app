@@ -42,11 +42,11 @@ function Bars({ top, area, mine }: { top: Halves[]; area: string; mine?: string 
         {top.map((x) => (
           <div key={x.topic.id}>
             <dt>{x.topic.label}</dt>
-            <dd><span className={x.topic.id === mine ? "bar hot" : "bar"} aria-hidden><i style={{ transform: `scaleX(${Number(x.mention) / 100})` }} /></span><b>{x.mention}%</b> <span>all studies {x.all}%</span></dd>
+            <dd><span className={x.topic.id === mine ? "bar hot" : "bar"} aria-hidden><i style={{ transform: `scaleX(${Number(x.mention) / 100})` }} /><s style={{ left: `${x.all}%` }} /></span><b>{x.mention}%</b> <span>all studies {x.all}%</span></dd>
           </div>
         ))}
       </dl>
-      <p className="why">One study can mention several.</p>
+      <p className="why">The blue mark is the share of all studies. One study can mention several topics.</p>
     </>
   );
 }
