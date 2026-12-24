@@ -16,7 +16,7 @@ for (const [w, h] of [[375, 812], [1440, 900]].filter(([w]) => !onlyW || w === +
     const t0 = Date.now(), wait = (n) => p.waitForTimeout(n);
     await p.goto(url, { waitUntil: "commit" });
     if (what === "one tap") {
-      await p.getByRole("button", { name: "Fix this claim" }).click();
+      await p.getByRole("button", { name: "Look up this claim" }).click();
       await p.locator(".honest-text strong").first().waitFor();
     } else {
       const box = p.locator("#claim"), go = p.getByRole("button", { name: "Look it up" });

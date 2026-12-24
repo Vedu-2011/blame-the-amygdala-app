@@ -118,7 +118,7 @@ test("a pasted sentence is looked up and nothing leaves the browser", async ({ p
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, ""]);
   await page.getByLabel(/Paste a sentence/).fill("");
   await page.getByRole("button", { name: "Look it up" }).click();
-  await expect(page.getByText("Paste a sentence first.")).toBeVisible();
+  await expect(page.getByText("Paste a sentence first.")).toBeInViewport();
 });
 
 test("when a sentence isn't plain it asks first, shows no number until both are picked, and never judges", async ({ page, context, baseURL }) => {

@@ -66,7 +66,7 @@ export function Brain({ spots = NONE, glow = 11, tag, view = "side", first = fal
       {/* Plain img: the page is a static export, so there is no image server. */}
       <img src={v.src} srcSet={v.small && `${v.small} 637w, ${v.src} 1274w`} sizes="(max-width: 760px) 88vw, 640px" width={v.px[0]} height={v.px[1]} alt="" fetchPriority={first ? "high" : undefined} loading={first ? undefined : "lazy"} draggable={false} />
       <canvas ref={ref} />
-      {near && <span className="tag" aria-hidden style={{ left: `${near.x * 100}%`, top: `${near.y * 100}%` }}>{tag}</span>}
+      {near && <span className="tag" aria-hidden style={{ left: `${near.x * 100}%`, top: `${near.y * 100}%`, transform: `translate(${-near.x * 100}%, 26px)` }}>{tag}</span>}
     </div>
   );
 }

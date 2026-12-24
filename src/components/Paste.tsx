@@ -25,10 +25,12 @@ export function Paste() {
   const [text, setText] = useState("");
   const [list, setList] = useState<Lookup[] | null>(null);
   const [note, setNote] = useState("");
+  const [empty, setEmpty] = useState(false);
   const [turn, setTurn] = useState(0);
   const answer = useRef<HTMLDivElement>(null), all = useRef<Early>(null), box = useRef<HTMLTextAreaElement>(null);
   const run = (t: string, stay = false) => {
-    if (!t.trim()) { setList(null); setNote("Paste a sentence first."); return; }
+    if (!t.trim()) { setList(null); setNote(""); setEmpty(true); return; }
+    setEmpty(false);
     const { text: whole, cut: long } = ready(t), read = lookup(whole), about = read.filter((l) => l.pairs.length);
     const cut = long ? ` I read the first ${LIMIT.toLocaleString("en-US")} characters.` : "";
     setTurn((n) => n + 1);
@@ -56,7 +58,7 @@ export function Paste() {
       <form onSubmit={(e) => { e.preventDefault(); run(text); }}>
         <label htmlFor="claim">Paste a sentence, or a whole article, about the brain</label>
         <textarea ref={box} id="claim" rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder="The amygdala lit up, so…" aria-describedby="private" />
-        <button className="btn big" type="submit">Look it up</button>
+        <div className="row"><button className="btn big" type="submit">Look it up</button><p aria-live="polite">{empty && "Paste a sentence first."}</p></div>
       </form>
       <div className="tries" role="group" aria-labelledby="tries-h">
         <h3 id="tries-h">Or tap one of these</h3>

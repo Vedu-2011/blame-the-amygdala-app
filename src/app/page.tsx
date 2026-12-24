@@ -6,13 +6,13 @@ import { Paste } from "@/components/Paste";
 import { Reveal } from "@/components/Reveal";
 import { counts, halves } from "@/lib/counts";
 import type { P3 } from "@/lib/model";
+import { EXAMPLE } from "@/lib/example";
 import { place } from "@/lib/view";
 import pack from "../../public/data/studies.json";
 
 const num = (n: number) => n.toLocaleString("en-US");
-/** The first study in the guessing game, and one more whose title can be shown. */
+/** The first study in the guessing game. */
 const game = pack.studies[0], first = game.points as P3[];
-const shown = pack.studies.find((s) => s.title.startsWith("Contextual Fear Conditioning in Humans"))!;
 
 /** One dot per study (ten studies on a phone), filled column by column, so the split lines up with the two blocks above it. */
 function Strip({ total, never, rows, each = 1, className }: { total: number; never: number; rows: number; each?: number; className: string }) {
@@ -28,7 +28,7 @@ function Strip({ total, never, rows, each = 1, className }: { total: number; nev
 export default function Home() {
   const fear = halves("amygdala", "fear_anxiety")!, never = fear.area.lit - fear.both;
   const insula = halves("insula", "love")!.area.centers as P3[];
-  const center = fear.area.centers[1] as P3, c = place("top", center);
+  const center = fear.area.centers[1] as P3, c = place("top", center), hit = place("top", EXAMPLE.point);
   return (
     <>
       <Hero />
@@ -68,34 +68,32 @@ export default function Home() {
       <section className="how">
         <div className="w">
           <h2>How I counted</h2>
+          <p className="follow">Follow one real study, <a href={`https://pubmed.ncbi.nlm.nih.gov/${EXAMPLE.id}/`}>number {EXAMPLE.id} on PubMed</a>, through the count.</p>
           <ol className="steps3">
             <li>
               <div className="draw spot" aria-hidden>
-                <div className="zoom" style={{ left: `${50 - 340 * c.x}%`, top: `${50 - 340 * (980 / 800) * c.y * (4 / 3)}%` }}><img src="/brain/top.webp" width={800} height={980} alt="" loading="lazy" /></div>
-                <i className="ring" /><b>8 mm</b>
+                <div className="scope"><div className="zoom" style={{ left: `${50 - 340 * c.x}%`, top: `${50 - (340 * c.y * 980) / 800}%` }}><img src="/brain/top.webp" width={800} height={980} alt="" loading="lazy" /></div>
+                <i className="ring" /><i className="hit" style={{ left: `${50 + 340 * (hit.x - c.x)}%`, top: `${50 + (340 * (hit.y - c.y) * 980) / 800}%` }} /></div><b>8 mm</b>
               </div>
               <h3>Find the spot</h3>
-              <p>A study counts for an area if it reported a point within {counts.mm} mm of the area’s center.</p>
+              <p>It reported a point {EXAMPLE.mm} mm from the amygdala’s center. Anything within {counts.mm} mm counts.</p>
             </li>
             <li>
-              <div className="draw title" aria-hidden><p>{shown.title.split(/(Fear)/).map((t, i) => (t === "Fear" ? <mark key={i}>{t}</mark> : t))}</p></div>
+              <div className="draw title" aria-hidden><p>{EXAMPLE.title.split(EXAMPLE.word)[0]}<mark>{EXAMPLE.word}</mark>{EXAMPLE.title.split(EXAMPLE.word)[1]}</p></div>
               <h3>Find the word</h3>
-              <p>It mentions a feeling if one of that feeling’s words is in its title or abstract.</p>
+              <p>Its title says fear. A study counts if one of a feeling’s words is in the title or abstract.</p>
             </li>
             <li>
-              <div className="draw two-bars" aria-hidden>
-                <p><b>{fear.mention}%</b> of amygdala studies</p><span><i style={{ width: `${fear.mention}%` }} /></span>
-                <p><b>{fear.all}%</b> of all studies</p><span><i style={{ width: `${fear.all}%` }} /></span>
-              </div>
-              <h3>Show both halves</h3>
-              <p>The share that mention it and the share that never do, next to all {num(counts.studies)} studies.</p>
+              <div className="draw tally" aria-hidden><p><b>1 of {num(fear.both)}</b> that mention it</p><span><i style={{ width: `${fear.mention}%` }} /></span><p>out of {num(fear.area.lit)}</p></div>
+              <h3>Add it up</h3>
+              <p>{num(fear.both)} of {num(fear.area.lit)} is {fear.mention}%. For all {num(counts.studies)} studies it’s {fear.all}%.</p>
             </li>
           </ol>
           <div className="limit-box">
             <h3>What this can’t tell you</h3>
-            <p><b>What brains do</b> These are shares of studies, and researchers choose what to study.</p>
-            <p><b>What a study left out</b> It can use scary pictures and never write “fear”.</p>
-            <p><b>Anything about you</b> Nothing here is health advice. <Link href="/method/">See the full method</Link>.</p>
+            <p><b>It can’t say what brains do.</b> These are shares of studies, and researchers choose what to study.</p>
+            <p><b>It can’t see what a study left out.</b> A study can use scary pictures and never write “fear”.</p>
+            <p><b>It can’t say anything about you.</b> Nothing here is health advice. <Link href="/method/">See the full method</Link>.</p>
           </div>
         </div>
       </section>
