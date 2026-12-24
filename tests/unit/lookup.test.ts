@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { counts, halves } from "@/lib/counts";
 import { fairText, foundLine, headingFor, lookup, mostMentioned } from "@/lib/lookup";
+import { HOLDS, INSIDE, NEAR, SAME, SAY, SHORT } from "@/lib/names";
 import { compareLine } from "@/lib/words";
 import open40 from "./open40.json";
 import first20 from "./first20.json";
@@ -34,6 +35,22 @@ describe("what it finds", () => {
     ["Some drugs act on the hippocampus to treat dementia.", ["hippocampus / -"]],
     ["Researchers stress that the insula does many jobs.", ["insula / -"]],
     ["Sound evidence ties the insula to nothing.", ["insula / -"]],
+    // More names for the same place.
+    ["V1 answers to the angle of an edge.", ["primary visual cortex / vision"]],
+    ["The visual and auditory cortices lit up.", ["primary visual cortex / vision", "hearing cortex / hearing"]],
+    ["The suprachiasmatic nucleus starts sleep each night.", ["hypothalamus / sleep"]],
+    ["The areas of the brain responsible for sight lit up.", ["primary visual cortex / vision"]],
+    ["Table S1 lists the insula.", ["insula / -"]],
+    // Many places, or a place with no count, is never guessed at.
+    ["Brain areas involved in memory got stronger.", []],
+    ["The locus coeruleus, part of the brain that controls movement, was quiet.", []],
+    // The same letters with another meaning.
+    ["Machine learning found the hippocampus.", ["hippocampus / -"]],
+    ["The insula got much attention.", ["insula / -"]],
+    ["Violin plots show the hippocampus.", ["hippocampus / -"]],
+    ["Long-term depression changes the cerebellum.", ["cerebellum / -"]],
+    ["Drugs inhibit cells in the insula.", ["insula / -"]],
+    ["Friends light up the nucleus accumbens.", ["nucleus accumbens / social"]],
     // Not about a brain at all.
     ["The language center offers after-school activities.", []],
     ["The insular community feared outsiders.", []],
@@ -53,13 +70,37 @@ describe("what it finds", () => {
     expect(lookup("Brain scans show that people love their cars.")[0].gap).toContain("can’t find a brain area I know");
     expect(lookup("The prefrontal cortex lit up when they lied.")[0].gap).toContain("too big");
     expect(lookup("The claustrum lit up when they woke.")[0].gap).toContain(`${counts.areas.length} areas`);
-    expect(lookup("The entorhinal cortex lit up when they slept.")[0].gap).toContain(`${counts.areas.length} areas`);
     expect(lookup("The cortex lit up when they slept.")[0].gap).toContain("too big");
-    expect(lookup("The inferior frontal gyrus lit up when they spoke.")[0].gap).toContain("“left” or “right”");
+  });
+  it("offers the nearest places that are counted, and still says there is no count for that one", () => {
+    const [big] = lookup("The prefrontal cortex lit up when they lied."), [beside] = lookup("The premotor cortex is busy when people move.");
+    expect(big.pairs).toEqual([]);
+    expect(big.near).toBe(true);
+    const shares = ["dlpfc", "dmpfc", "vmpfc", "ofc"].map((a) => halves(a, "lying")!).sort((a, b) => a.both / a.area.lit - b.both / b.area.lit).map((h) => h.mention);
+    expect(big.gap).toContain(`${shares[0]}% to ${shares[3]}% mention lying, against ${halves("dlpfc", "lying")!.all}% of all studies`);
+    expect(beside.gap).toContain("I have no count for “premotor cortex”");
+  });
+  it("says when the counted place is only part of the named one, or the other way round", () => {
+    const line = (t: string) => foundLine(pairs(t)[0]);
+    expect(line("The entorhinal cortex helps with navigation.")).toContain("It is inside the parahippocampal gyrus");
+    expect(line("The occipital lobe lets us see faces.")).toContain("is bigger than any place I count");
+    expect(line("The inferior frontal gyrus lit up when they spoke.")).toContain("the left one or the right one");
+    expect(line("The part of the brain that controls movement was quiet.")).toContain("my best guess");
+    expect(fairText(pairs("The reward system lit up when they won money.")[0])).toMatch(/^If “reward system” means the nucleus accumbens: of/);
   });
   it("copes with empty and very long text", () => {
     expect(lookup("").flatMap((l) => l.pairs)).toEqual([]);
     expect(lookup("The insula lit up, so they loved it. ".repeat(900)).length).toBeGreaterThan(100);
+  });
+});
+
+describe("the extra names", () => {
+  it("each belongs to a real area or topic, and to only one", () => {
+    const areas = new Set(counts.areas.map((a) => a.id)), topics = new Set(counts.topics.map((t) => t.id));
+    for (const id of [...Object.keys(SAME), ...Object.keys(INSIDE), ...Object.keys(SHORT), ...HOLDS.flatMap((h) => h.parts), ...NEAR.flatMap((n) => n.parts)]) expect(areas, id).toContain(id);
+    for (const id of Object.keys(SAY)) expect(topics, id).toContain(id);
+    const all = [...Object.values(SAME), ...Object.values(INSIDE), ...HOLDS.map((h) => h.words), ...counts.areas.map((a) => a.names)].flat().map((w) => w.toLowerCase());
+    expect(all.filter((w, i) => all.indexOf(w) !== i)).toEqual([]);
   });
 });
 

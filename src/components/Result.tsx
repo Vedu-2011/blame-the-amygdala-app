@@ -13,7 +13,7 @@ function Quote({ l }: { l: Lookup }) {
 export function Result({ l }: { l: Lookup }) {
   if (l.gap) return (
     <article className="result">
-      <h3>Nothing to count here</h3>
+      <h3>{l.near ? "No count for that exact place" : "Nothing to count here"}</h3>
       <Quote l={l} />
       <p className="why">{l.gap}</p>
     </article>

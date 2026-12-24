@@ -1,4 +1,5 @@
-import { counts, halves, lexicon, type Halves } from "./counts";
+import { counts, halves, lexicon as base, type Halves } from "./counts";
+import { CIRCUIT, HOLDS, INSIDE, JOB, JOB_AREA, MORE_PLACES, NEAR, OTHER_SENSE, SAME, SAY, SEE, SHARED, SHARED_AREA, SHORT } from "./names";
 import { findAll, NICK_AREA, NICKNAME, OTHER_AREA } from "./reader/find";
 import type { Hit } from "./reader/types";
 import { sentences } from "./sentences";
@@ -9,13 +10,35 @@ export type Pair = {
   area: string; areaWord: string; topicWord: string | null;
   /** The nickname this area is a guess for, like "fear center". */
   nickname: string | null;
+  /** The sentence names a smaller place inside this area, or a bigger one this area is a part of. */
+  place: "inside" | "part" | "side" | null;
+  /** The ability comes from the area’s own name, like "visual" in "visual cortex". */
+  own: boolean;
   halves: Halves | null;
   /** What studies with a result there mention most, plus the sentence's own topic. */
   top: Halves[];
   /** The sentence to copy. The last part is the half people leave out. */
   fair: { lead: string; rest: string; end: string };
 };
-export type Lookup = { text: string; start: number; words: { start: number; end: number }[]; pairs: Pair[]; more: number; gap: string | null };
+export type Lookup = { text: string; start: number; words: { start: number; end: number }[]; pairs: Pair[]; more: number; gap: string | null;
+  /** The gap text offers the nearest places that are counted. */
+  near: boolean };
+
+type Place = Hit & { place: Pair["place"] };
+
+/** The counted names, plus the extra ones in names.ts. Those only help to recognise a sentence. */
+const social = counts.topics.find((t) => t.id === "social")!;
+const lexicon = {
+  tooBroad: base.tooBroad,
+  areas: base.areas,
+  topics: [...base.topics, { id: social.id, name: social.label, rank: 0, words: social.words.filter((w) => !base.topics.some((t) => t.words.includes(w))) }]
+    .map((t) => ({ ...t, words: [...new Set([...t.words, ...(SAY[t.id] ?? [])])] })),
+};
+const PLACES = [
+  ...base.areas.map((a) => ({ id: a.id, words: [...a.words, ...(SAME[a.id] ?? [])] })),
+  ...Object.entries(INSIDE).map(([id, words]) => ({ id: `inside:${id}`, words })),
+  ...HOLDS.map((h, i) => ({ id: `part:${i}`, words: h.words })),
+];
 
 /** Signs that a sentence is about a brain or a scan, for words that also mean other things. */
 const BRAIN = /\bbrain|neuro|MRI|\bscan|\b(?:lit|lights?|lighting)\b|\bactiv(?:e|ates?|ated|ating|ation|ations|ity)\b/i;
@@ -40,20 +63,39 @@ export function mostMentioned(area: string, n: number): Halves[] {
   return counts.topics.filter((t) => t.id !== COPY).sort((a, b) => counts.both[area][b.id] - counts.both[area][a.id]).slice(0, n).map((t) => halves(area, t.id)!);
 }
 
-function find(text: string): { areas: Hit[]; topics: Hit[]; nickname: string | null } {
-  let areas = findAll(text, lexicon.areas)
+/** Every counted place a sentence names, by any of its names. */
+function places(text: string): Place[] {
+  const hits = findAll(text, PLACES);
+  const add = (id: string, m: RegExpMatchArray, word = m[0]) => {
+    const start = m.index!, end = start + word.length;
+    if (!hits.some((h) => start < h.end && h.start < end)) hits.push({ id, start, end, text: word });
+  };
+  for (const [id, re] of Object.entries(SHORT)) for (const m of text.matchAll(re)) add(id, m);
+  for (const m of text.matchAll(SHARED)) add(SHARED_AREA[m[1].toLowerCase()], m);
+  return hits.sort((a, b) => a.start - b.start).flatMap((h): Place[] => {
+    const [kind, rest] = h.id.split(":");
+    if (kind === "inside") return [{ ...h, id: rest, place: "inside" }];
+    if (kind === "part") return HOLDS[Number(rest)].parts.map((id) => ({ ...h, id, place: HOLDS[Number(rest)].sides ? "side" : "part" }));
+    return [{ ...h, place: null }];
+  });
+}
+
+function find(text: string): { areas: Place[]; topics: Hit[]; nickname: string | null } {
+  let areas = places(text)
     // "acc. to the report" and "an insular town" are not brain areas.
     .filter((a) => !/^(?:acc|pcc|ofc|vta|tpj)$/i.test(a.text) || a.text === a.text.toUpperCase())
     .filter((a) => a.text.toLowerCase() !== "insular" || BRAIN.test(text));
-  let topics = findAll(text, lexicon.topics).filter((t) => !areas.some((a) => t.start < a.end && a.start < t.end))
+  const seen = [...text.matchAll(SEE)].map((m) => ({ id: "vision", start: m.index, end: m.index + m[0].length, text: m[0] }));
+  let topics = [...findAll(text, lexicon.topics), ...seen].filter((t) => !areas.some((a) => t.start < a.end && a.start < t.end))
     .filter((t) => !NOT_A_FEELING.some(([word, after]) => word.test(t.text) && after.test(text.slice(t.end))))
+    .filter((t) => !OTHER_SENSE.some(([word, before, after]) => word.test(t.text) && (before?.test(text.slice(Math.max(0, t.start - 40), t.start)) || after?.test(text.slice(t.end)))))
     .filter((t) => !(/^treats?$/i.test(t.text) && /\b(?:to|can|could|may|might|will|would|that|which|drugs?|doctors?|they|we)\s+$/i.test(text.slice(0, t.start))))
     .filter((t) => !(/^sound$/i.test(t.text) && /^\s+(?:evidence|science|advice|judge?ment|reason\w*|sleep|argument|method\w*)\b/i.test(text.slice(t.end))))
     // "Oxidative stress" is chemistry inside cells and the "nervous system" is wiring. Neither is a feeling.
     .filter((t) => !(t.text.toLowerCase() === "nervous" && /^[\s-]+systems?\b/i.test(text.slice(t.end))))
     .filter((t) => !/\boxidative[\s-]{1,3}$/i.test(text.slice(Math.max(0, t.start - 14), t.start)));
   let nickname: string | null = null;
-  const nick = text.match(new RegExp(NICKNAME.source, "i"));
+  const nick = text.match(new RegExp(NICKNAME.source, "i")) ?? text.match(CIRCUIT);
   // A hospital's "pain center" is not a brain area, so a nickname needs the brain or a scan nearby.
   if (nick && (areas.length || BRAIN.test(text))) {
     const word = nick[1].toLowerCase(), at = { start: nick.index!, end: nick.index! + nick[0].length };
@@ -65,19 +107,40 @@ function find(text: string): { areas: Hit[]; topics: Hit[]; nickname: string | n
     const outside = `${text.slice(0, at.start)} , ${text.slice(at.end)}`;
     if (!areas.length && a && !named(outside) && !broadIn(outside)) {
       nickname = nick[0].replace(/^brain(?:['’]s)?\s+/i, "").replace(/^(?:own|so-called)\s+/i, "").replace(/["“”'‘’]/g, "").toLowerCase();
-      areas = [{ id: a.id, ...at, text: nick[0] }];
+      areas = [{ id: a.id, ...at, text: nick[0], place: null }];
     }
   }
-  areas = once(areas);
+  // "The part of the brain that controls movement" names a place by its job.
+  const job = areas.length || !/\bbrain/i.test(text) || named(text) || broadIn(text) ? null : text.match(JOB);
+  if (job) {
+    // "Areas involved in memory" are many places. "Areas for sight" are one.
+    const word = [job[1].trim(), job[2]].find((w) => JOB_AREA.some(([re, , many]) => re.test(w) && (many || !/^(?:areas|regions)/i.test(job[0]))));
+    if (word) {
+      const start = job.index!, short = text.slice(start, job.index! + job[0].length).replace(word === job[2] ? /$/ : /\s+[\w-]+$/, "");
+      nickname = short.toLowerCase();
+      areas = [{ id: JOB_AREA.find(([re]) => re.test(word))![1], start, end: start + short.length, text: short, place: null }];
+    }
+  }
+  areas = areas.filter((h, i) => areas.findIndex((x) => x.id === h.id) === i);
   // A named feeling comes before a loose word ("emotion") or a thing people were shown ("faces").
   return { areas, topics: once(topics).sort((a, b) => rank.get(b.id)! - rank.get(a.id)!), nickname };
 }
 
 const broadIn = (text: string) => findAll(text, [{ id: "broad", words: lexicon.tooBroad ?? [] }])[0];
-const named = (text: string) => text.match(new RegExp(OTHER_AREA.source, "i"))?.[0];
+const named = (text: string) => (text.match(new RegExp(OTHER_AREA.source, "i")) ?? text.match(MORE_PLACES))?.[0];
+
+/** The counted places nearest to one that has no count, with what their studies mention. */
+function nearest(text: string, topics: Hit[]): string | null {
+  const hit = findAll(text, NEAR.map((n, i) => ({ id: String(i), words: n.words })))[0];
+  if (!hit) return null;
+  const n = NEAR[Number(hit.id)], names = list(n.parts.map((id) => the(lexicon.areas.find((a) => a.id === id)!.name)));
+  const h = topics.length ? n.parts.map((id) => halves(id, topics[0].id)!).sort((a, b) => a.both / a.area.lit - b.both / b.area.lit) : [];
+  const low = h[0]?.mention, high = h[h.length - 1]?.mention;
+  return `${n.beside ? `I have no count for “${hit.text}”. The nearest places I count are ${names}.` : `“${cap(hit.text)}” is too big, or too loosely defined, for one count. I do count ${n.parts.length} parts of it: ${names}.`}${
+    h.length ? ` In studies with a result in or near one of those, ${low === high ? `${low}%` : `${low}% to ${high}%`} mention ${h[0].topic.label}, against ${h[0].all}% of all studies.` : ""}`;
+}
 
 function gapIn(text: string): string {
-  if (/\binferior frontal (?:gyrus|cortex)\b/i.test(text)) return "I count the left and right inferior frontal gyrus apart, and this doesn’t say which one. Add “left” or “right” to look it up.";
   const broad = broadIn(text), other = named(text);
   // "Entorhinal cortex" is a place of its own, not the whole cortex.
   const own = other && !/\s/.test(broad?.text ?? "") && other.split(/\s+/).slice(0, -1).some((w) => !/^(?:the|an?|this|that|their|his|her|your|our|its|whole|entire|human|brain|of|in|and|cerebral|outer)$/i.test(w));
@@ -87,7 +150,16 @@ function gapIn(text: string): string {
   return "I can’t find a brain area I know in it, so there is nothing to count. Look for the name of the area in the story, then paste that sentence.";
 }
 
-function pair(a: Hit, t: Hit | null, nickname: string | null): Pair {
+/** "Neurons in the visual cortex" names an ability itself, for a sentence that names no other. */
+function own(a: Place): Hit | null {
+  const short = ({ V1: "visual", A1: "auditory", M1: "motor", S1: "somatosensory" } as Record<string, string>)[a.text];
+  if (short) return { ...findAll(short, lexicon.topics)[0], start: a.start, end: a.end, text: a.text };
+  const word = a.text.match(/^(?:primary )?(visual|auditory|motor|somatosensory)\b/i);
+  const t = word && findAll(word[1], lexicon.topics)[0];
+  return t ? { ...t, start: a.start + word[0].length - word[1].length, end: a.start + word[0].length } : null;
+}
+
+function pair(a: Place, t: Hit | null, nickname: string | null): Pair {
   const h = t && halves(a.id, t.id), label = lexicon.areas.find((x) => x.id === a.id)!.name;
   const top = mostMentioned(a.id, 5), of = `f published brain-scan studies with a result in or near ${the(label)}`;
   const guess = nickname ? `If “${nickname}” means ${the(label)}: o` : "O";
@@ -95,23 +167,35 @@ function pair(a: Hit, t: Hit | null, nickname: string | null): Pair {
   const fair = h
     ? { lead: `${guess}${of}, ${h.mention}% mention ${h.topic.label} in the title or abstract, against ${h.all}% of all studies.`, rest: `The other ${h.never}% never mention it.`, end: END }
     : { lead: `${guess}${of}, no single topic is in all of them.`, rest: `The ones mentioned most are ${list(top.slice(0, 3).map((x) => `${x.topic.label} (${x.mention}%)`))}.`, end: END };
-  return { area: label, areaWord: a.text, topicWord: t?.text ?? null, nickname, halves: h, top, fair };
+  return { area: label, areaWord: a.text, topicWord: t?.text ?? null, nickname, place: a.place, own: !!t && t.start >= a.start && t.end <= a.end && !nickname, halves: h, top, fair };
 }
 
 export const fairText = (p: Pair) => `${p.fair.lead} ${p.fair.rest} ${p.fair.end}`;
+const PLACE_SAYS = {
+  side: (p: Pair) => `“${cap(p.areaWord)}” can be the left one or the right one, and I count those apart. ${/^Broca/.test(p.area) ? "The left one is Broca’s area" : "This is the right one"}, so I looked that up`,
+  inside: (p: Pair) => `“${cap(p.areaWord)}” has no count of its own. It is inside ${the(p.area)}, so I looked that up`,
+  part: (p: Pair) => `“${cap(p.areaWord)}” is bigger than any place I count. One part of it is ${the(p.area)}, so I looked that up`,
+};
 /** What was found in the sentence, so a wrong match is easy to see. */
-export const foundLine = (p: Pair) =>
-  `${p.nickname ? `“${cap(p.nickname)}” is a nickname, and ${the(p.area)} is my best guess at the area. ` : ""}${
-    p.halves ? (p.nickname ? `So I looked up ${the(p.area)} with ${p.halves.topic.label}.` : `I found “${p.areaWord}” and “${p.topicWord}”, so I looked up ${the(p.area)} with ${p.halves.topic.label}.`)
-      : `I found “${p.areaWord}”, but no feeling or ability I have counts for.`}`;
+export function foundLine(p: Pair): string {
+  const topic = p.halves?.topic.label;
+  if (p.place) return `${PLACE_SAYS[p.place](p)}${topic ? `, with ${topic} for “${p.topicWord}”.` : ". I found no feeling or ability I have counts for."}`;
+  if (p.nickname) return `“${cap(p.nickname)}” ${/^(?:parts?|areas?|regions?)\b/.test(p.nickname) ? "is not a name" : "is a nickname"}, and ${the(p.area)} is my best guess at the area. ${topic ? `So I looked up ${the(p.area)} with ${topic}.` : "I found no feeling or ability I have counts for."}`;
+  if (p.own) return `I found “${p.areaWord}” and no other feeling or ability, so I looked up ${the(p.area)} with ${topic}.`;
+  return topic ? `I found “${p.areaWord}” and “${p.topicWord}”, so I looked up ${the(p.area)} with ${topic}.` : `I found “${p.areaWord}”, but no feeling or ability I have counts for.`;
+}
 export const headingFor = (p: Pair) => (p.halves ? `${p.halves.mention}% mention ${p.halves.topic.label}` : `What studies of ${the(p.area)} mention`);
 
 function one(text: string, start: number): Lookup {
   const { areas, topics, nickname } = find(text);
-  if (!areas.length) return { text, start, words: [], pairs: [], more: 0, gap: gapIn(text) };
-  const all = (topics.length ? topics : [null]).flatMap((t) => areas.map((a) => pair(a, t, nickname)));
+  if (!areas.length) {
+    const near = nearest(text, topics);
+    return { text, start, words: [], pairs: [], more: 0, gap: near ?? gapIn(text), near: !!near };
+  }
+  const all = topics.length ? topics.flatMap((t) => areas.map((a) => pair(a, t, nickname)))
+    : areas.map((a) => pair(a, own(a), nickname)).sort((a, b) => Number(b.own) - Number(a.own));
   const words = [...areas, ...topics].map(({ start, end }) => ({ start, end })).sort((a, b) => a.start - b.start).filter((w, i, l) => !i || w.start >= l[i - 1].end);
-  return { text, start, words, pairs: all.slice(0, MOST), more: Math.max(0, all.length - MOST), gap: null };
+  return { text, start, words, pairs: all.slice(0, MOST), more: Math.max(0, all.length - MOST), gap: null, near: false };
 }
 
 /** Looks up every sentence. "The insula lit up. So they loved it." is one claim, so it is read as one. */
