@@ -1,4 +1,4 @@
-import { fairText, foundLine, headingFor, type Lookup, type Pair } from "@/lib/lookup";
+import { fairText, headingFor, type Lookup, type Pair } from "@/lib/lookup";
 import { compareLine, the } from "@/lib/words";
 import type { Halves } from "@/lib/counts";
 import { Copy } from "./Copy";
@@ -10,39 +10,22 @@ export function Quote({ l }: { l: Lookup }) {
   return <span className="quote">{parts}{l.text.slice(at)}</span>;
 }
 
-export function Result({ l, quote = true }: { l: Lookup; quote?: boolean }) {
-  if (l.gap) return (
-    <article className="result">
-      <h3>Nothing to count here</h3>
-      <Quote l={l} />
-      <p className="why">{l.gap}</p>
-    </article>
-  );
-  return (
-    <>
-      {l.pairs.map((p, i) => <One key={`${p.area}-${p.topicWord}`} l={l} p={p} first={i === 0} quote={quote} list={l.pairs.findIndex((x) => x.area === p.area) === i} />)}
-      {l.more > 0 && <p className="why">This sentence names {l.more} more {l.more === 1 ? "pair" : "pairs"} of area and topic. Paste a shorter piece to look {l.more === 1 ? "it" : "them"} up.</p>}
-    </>
-  );
-}
-
-function One({ l, p, first, quote, list }: { l: Lookup; p: Pair; first: boolean; quote: boolean; list: boolean }) {
+/** The counts for one area, with a topic when there is one. */
+export function Counts({ p, head }: { p: Pair; head?: React.Ref<HTMLHeadingElement> }) {
   const h = p.halves;
   return (
-    <article className="result">
-      <h3>{headingFor(p)}</h3>
-      {first && quote && <Quote l={l} />}
-      <p className="why">{foundLine(p)}</p>
+    <>
+      <h3 ref={head} tabIndex={-1}>{headingFor(p)}</h3>
       <p className="honest-text">{p.fair.lead} <strong>{p.fair.rest}</strong> {p.fair.end}</p>
       <Copy text={fairText(p)} />
-      {list && <Bars top={p.top} area={p.area} mine={h?.topic.id} />}
+      <Bars top={p.top} area={p.area} mine={h?.topic.id} />
       {h && (
         <p className="why">
           {compareLine(h)}{" "}
           {h.both.toLocaleString("en-US")} of {h.area.lit.toLocaleString("en-US")} studies, counting a reported point within 8 mm. At 6 to 12 mm the share that never mention it runs from {h.range[0]}% to {h.range[1]}%.
         </p>
       )}
-    </article>
+    </>
   );
 }
 

@@ -1,7 +1,9 @@
-import { fairText, foundLine, headingFor, lookup, type Pair } from "../../src/lib/lookup";
-import { compareLine } from "../../src/lib/words";
+import { feelings, onlyOne, QUICK, read, search, whyArea, whyTopic } from "../../src/lib/ask";
+import { area, topic } from "../../src/lib/counts";
+import { fairText, headingFor, lookup, pairFor, type Lookup, type Pair } from "../../src/lib/lookup";
+import { cap, compareLine } from "../../src/lib/words";
 
-/** Click the icon, select a sentence, and a note shows what studies of that brain area mention. It marks nothing by itself. Click again to clear. */
+/** Click the icon, select a sentence, and a note shows what studies of that brain area mention. If the sentence isn't plain, it asks first. It marks nothing by itself. Click again to clear. */
 const ID = "blame-the-amygdala";
 type W = Window & { __bta?: { clear(): void } };
 const w = window as W;
@@ -18,9 +20,14 @@ button:focus-visible,.note:focus-visible{outline:3px solid #ffd640;outline-offse
 .note p{margin:0 0 8px}.note strong{background:linear-gradient(transparent 60%,#ffd640 60%)}
 .note .why{font-size:13.5px;color:#6b2a38}
 .note .row{display:flex;gap:8px;flex-wrap:wrap}
-.note .row+h2{margin-top:18px}`;
+.note .read{font:500 14px/1.3 system-ui,sans-serif;margin:0 0 10px}.note .read button{background:none;color:#0f2396;text-decoration:underline;padding:10px 8px}
+.note .list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.note .list.all{max-height:180px;overflow:auto;padding:4px;margin:0 -4px 10px}
+.note .list button{background:#fff5f1;color:#2a0713;font-weight:600;text-align:left}
+.note label{display:block;font:600 13.5px/1.3 system-ui,sans-serif}
+.note input{display:block;width:100%;margin:6px 0 10px;border:0;border-radius:8px;background:#fff5f1;color:#2a0713;font:400 16px/1.3 system-ui,sans-serif;padding:10px 12px}
+.note input:focus-visible{outline:3px solid #1530c9;outline-offset:1px}`;
 
-const MOST = 4, LONGEST = 20000;
+const LONGEST = 20000;
 const el = (tag: string, cls = "", text = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
 function run() {
@@ -47,7 +54,57 @@ function run() {
       catch { const s = getSelection(), r = document.createRange(); r.selectNodeContents(text); s?.removeAllRanges(); s?.addRange(r); copy.textContent = "Selected, now copy"; }
     });
     row.append(copy);
-    return [el("h2", "", headingFor(p)), text, el("p", "why", [foundLine(p), p.halves && compareLine(p.halves)].filter(Boolean).join(" ")), row];
+    return [el("h2", "", headingFor(p)), text, el("p", "why", p.halves ? compareLine(p.halves) : ""), row];
+  }
+
+  /** What was read, then a question for each half that isn't plain, and only then the counts. */
+  function fill(body: HTMLElement, l: Lookup) {
+    const r = read(l.text);
+    // undefined = not settled yet, null = none of them fits.
+    const got: { area?: string | null; topic?: string | null } = { area: r.sureArea ? r.area!.id : undefined, topic: r.sureTopic ? r.topic!.id : undefined };
+    let change: "area" | "topic" | null = null;
+    const show = (moved: boolean) => {
+      const ask = change ?? (got.area === undefined ? "area" : got.area && got.topic === undefined ? "topic" : null);
+      const line = (kind: "area" | "topic", label: string) => {
+        const id = got[kind], p = el("div", "read", `${label}: `);
+        p.append(el("b", "", id ? cap(kind === "area" ? area(id)!.label : topic(id)!.label) : id === null ? "None I can count" : "Not sure yet"));
+        if (id !== undefined && change !== kind) {
+          const b = el("button", "", "Change");
+          b.setAttribute("aria-label", `Change the ${kind === "area" ? "part of the brain" : "feeling or ability"}`);
+          b.addEventListener("click", () => { change = kind; show(true); });
+          p.append(b);
+        }
+        return p;
+      };
+      body.replaceChildren(line("area", "Part of the brain"), ...(got.area === null || ask === "area" ? [] : [line("topic", "Feeling or ability")]));
+      if (ask) body.append(...question(ask, ask === "area" ? r.areas : feelings(r.text, got.area ?? null), change ? "" : ask === "area" ? whyArea(r) : whyTopic(r), (id) => { got[ask] = id; change = null; show(true); }));
+      else if (got.area) {
+        if (got.topic === null) body.append(el("p", "why", "I don’t have counts for that feeling or ability. Here is what studies of this area do mention."));
+        body.append(...block(pairFor(got.area, got.topic ?? null)));
+      } else body.append(el("h2", "", "Nothing to count here"), el("p", "", (r.place && l.gap) || "This isn’t about an area I have counts for."));
+      place();
+      if (moved) { const h = body.querySelector("h2")!; h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    };
+    show(false);
+  }
+
+  function question(kind: "area" | "topic", order: string[], why: string, pick: (id: string | null) => void) {
+    const list = el("div", "list"), row = el("div", "row"), all = el("button", "quiet", `Show all ${order.length}`), none = el("button", "quiet", "None of these");
+    const fill = (ids: string[]) => list.replaceChildren(...ids.map((id) => {
+      const b = el("button", "", cap(kind === "area" ? area(id)!.label : topic(id)!.label));
+      b.addEventListener("click", () => pick(id));
+      return b;
+    }), ...(ids.length ? [] : ["I don’t have counts for that."]));
+    fill(order.slice(0, QUICK));
+    all.addEventListener("click", () => {
+      const label = el("label", "", `Search the ${order.length} I have counts for`), box = el("input") as HTMLInputElement;
+      box.type = "search"; label.append(box);
+      box.addEventListener("input", () => fill(search(kind, box.value, order)));
+      list.classList.add("all"); list.before(label); all.remove(); fill(order); place(); box.focus({ preventScroll: true });
+    });
+    none.addEventListener("click", () => pick(null));
+    row.append(all, none);
+    return [el("h2", "", kind === "area" ? "Which part of the brain?" : "Which feeling or ability?"), ...(why ? [el("p", "why", why)] : []), list, row];
   }
 
   /** Beside the paragraph when there is room, so it covers none of it. Else under the selection, or above it when there is no room below. */
@@ -80,19 +137,21 @@ function run() {
     const text = s.toString().replace(/[^\S\n]+/g, " ").trim();
     if (!text || text === last) return;
     last = text; hide();
-    const all = lookup(text), pairs = all.flatMap((l) => l.pairs);
+    const all = lookup(text), one = onlyOne(all);
+    if (!one) return;
     range = s.getRangeAt(0).cloneRange();
     note = el("section", "note");
     note.setAttribute("aria-label", "What the studies mention");
     note.tabIndex = 0;
-    if (pairs.length) for (const p of pairs.slice(0, MOST)) note.append(...block(p));
-    else note.append(el("h2", "", "Nothing to count here"), el("p", "", all.length > 1 ? "None of these sentences names a brain area I can count." : all[0]?.gap ?? ""), el("div", "row"));
-    if (pairs.length > MOST || all.some((l) => l.more)) note.append(el("p", "why", "There is more in this selection. Select a shorter piece to see it."));
+    const body = el("div");
+    note.append(body);
+    fill(body, one);
+    if (all.filter((l) => l.pairs.length).length > 1) note.append(el("p", "why", `This is about one sentence: “${one.text.length > 90 ? `${one.text.slice(0, 90).trimEnd()}…` : one.text}” Select another one to look it up.`));
     if (text.length > LONGEST) note.append(el("p", "why", "This selection is very long, so I read only the first part."));
     const close = el("button", "quiet", "Hide");
     // The selection goes too: dragging over text that is still selected would move it, not select it again.
     close.addEventListener("click", () => { hide(); getSelection()?.removeAllRanges(); });
-    [...note.querySelectorAll(".row")].pop()!.append(close);
+    const end = el("div", "row"); end.style.marginTop = "8px"; end.append(close); note.append(end);
     root.append(note);
     say.textContent = "Select another sentence";
     place();

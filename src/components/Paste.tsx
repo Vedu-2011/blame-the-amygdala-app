@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { lookup, type Lookup } from "@/lib/lookup";
 import { LIMIT, ready } from "@/lib/article";
 import { ARTICLE } from "@/lib/sample";
+import { Ask } from "./Ask";
 import { Found } from "./Found";
-import { Result } from "./Result";
 
 /** What the button says, the sentence, and what gets pasted when that is more than the sentence shown. */
 const TRY: [string, string, string?][] = [
@@ -52,7 +52,7 @@ export function Paste() {
         <textarea ref={box} id="claim" rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder="The amygdala lit up, so…" aria-describedby="private" />
         <div className="row">
           <button className="btn" type="submit">Look it up</button>
-          <p id="private" className="small">It looks for the area and the feeling, then counts studies. It doesn’t judge your sentence. What you paste never leaves your browser.</p>
+          <p id="private" className="small">It looks for the area and the feeling, asks if it isn’t sure, then counts studies. It doesn’t judge your sentence. What you paste never leaves your browser.</p>
         </div>
       </form>
       <div className="tries" role="group" aria-label="Try one of these">
@@ -60,9 +60,9 @@ export function Paste() {
       </div>
       <div ref={answer} className="results">
         {/* Only the short line is read aloud for an article, not every sentence in the list. */}
-        <div className="answers" aria-live="polite">
-          {note && (many ? <h3 className="found-h">{note}</h3> : <p className="small">{note}</p>)}
-          {!many && list?.map((l) => <Result key={`${turn}-${l.start}`} l={l} />)}
+        <div className="answers">
+          <div aria-live="polite">{note && (many ? <h3 className="found-h">{note}</h3> : <p className="small">{note}</p>)}</div>
+          {!many && list?.map((l) => <Ask key={`${turn}-${l.start}`} l={l} />)}
         </div>
         {many && <Found key={turn} list={list!} />}
       </div>

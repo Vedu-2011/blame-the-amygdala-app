@@ -40,7 +40,7 @@ export function mostMentioned(area: string, n: number): Halves[] {
   return counts.topics.filter((t) => t.id !== COPY).sort((a, b) => counts.both[area][b.id] - counts.both[area][a.id]).slice(0, n).map((t) => halves(area, t.id)!);
 }
 
-function find(text: string): { areas: Hit[]; topics: Hit[]; nickname: string | null } {
+export function findIn(text: string): { areas: Hit[]; topics: Hit[]; nickname: string | null } {
   let areas = findAll(text, lexicon.areas)
     // "acc. to the report" and "an insular town" are not brain areas.
     .filter((a) => !/^(?:acc|pcc|ofc|vta|tpj)$/i.test(a.text) || a.text === a.text.toUpperCase())
@@ -73,8 +73,8 @@ function find(text: string): { areas: Hit[]; topics: Hit[]; nickname: string | n
   return { areas, topics: once(topics).sort((a, b) => rank.get(b.id)! - rank.get(a.id)!), nickname };
 }
 
-const broadIn = (text: string) => findAll(text, [{ id: "broad", words: lexicon.tooBroad ?? [] }])[0];
-const named = (text: string) => text.match(new RegExp(OTHER_AREA.source, "i"))?.[0];
+export const broadIn = (text: string) => findAll(text, [{ id: "broad", words: lexicon.tooBroad ?? [] }])[0];
+export const named = (text: string) => text.match(new RegExp(OTHER_AREA.source, "i"))?.[0];
 
 function gapIn(text: string): string {
   if (/\binferior frontal (?:gyrus|cortex)\b/i.test(text)) return "I count the left and right inferior frontal gyrus apart, and this doesn’t say which one. Add “left” or “right” to look it up.";
@@ -98,6 +98,12 @@ function pair(a: Hit, t: Hit | null, nickname: string | null): Pair {
   return { area: label, areaWord: a.text, topicWord: t?.text ?? null, nickname, halves: h, top, fair };
 }
 
+/** The counts for an area and a topic the visitor settled on. */
+export const pairFor = (areaId: string, topicId: string | null): Pair => {
+  const at = { start: 0, end: 0 };
+  return pair({ id: areaId, ...at, text: "" }, topicId ? { id: topicId, ...at, text: "" } : null, null);
+};
+
 export const fairText = (p: Pair) => `${p.fair.lead} ${p.fair.rest} ${p.fair.end}`;
 /** What was found in the sentence, so a wrong match is easy to see. */
 export const foundLine = (p: Pair) =>
@@ -107,7 +113,7 @@ export const foundLine = (p: Pair) =>
 export const headingFor = (p: Pair) => (p.halves ? `${p.halves.mention}% mention ${p.halves.topic.label}` : `What studies of ${the(p.area)} mention`);
 
 function one(text: string, start: number): Lookup {
-  const { areas, topics, nickname } = find(text);
+  const { areas, topics, nickname } = findIn(text);
   if (!areas.length) return { text, start, words: [], pairs: [], more: 0, gap: gapIn(text) };
   const all = (topics.length ? topics : [null]).flatMap((t) => areas.map((a) => pair(a, t, nickname)));
   const words = [...areas, ...topics].map(({ start, end }) => ({ start, end })).sort((a, b) => a.start - b.start).filter((w, i, l) => !i || w.start >= l[i - 1].end);
