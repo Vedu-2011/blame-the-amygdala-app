@@ -34,8 +34,8 @@ export function Hero() {
           <>
             <p className="what">For anyone who reads brain news: look up a claim about a brain area, and see how often scan studies with a result there mention that feeling.</p>
             <button ref={button} type="button" className="btn big" onClick={() => setLooked(true)}>Look up this claim</button>
-            {/* On a slow line the button shows before the page's code has loaded. A tap in that gap is kept on the button, not lost. */}
-            <script dangerouslySetInnerHTML={{ __html: "document.currentScript.previousElementSibling.addEventListener('click',function(){this.early=true})" }} />
+            {/* On a slow line the button shows before the page's code has loaded. A tap in that gap, on it or on the brain, is kept on the button, not lost. */}
+            <script dangerouslySetInnerHTML={{ __html: "(function(b){b.closest('.hero').addEventListener('click',function(e){if(e.target.closest('.hero-brain')||b.contains(e.target))b.early=true})})(document.currentScript.previousElementSibling)" }} />
           <p className="small source">The claim: Martin Lindstrom, The New York Times, 2011. Shortened; the full passage is below.</p>
           </>
         ) : (

@@ -44,6 +44,18 @@ test("a tap that lands before the page's code has loaded still fixes the claim",
   expect(bad).toEqual([]);
 });
 
+test("a tap on the brain before the page's code has loaded still looks the claim up", async ({ page }) => {
+  const bad = watch(page);
+  let send = () => {}; const held = new Promise<void>((r) => (send = r));
+  await page.route("**/*.js", async (r) => { await held; await r.continue(); });
+  await page.goto("/", { waitUntil: "commit" });
+  await page.locator(".hero-brain").click();
+  await expect(page.locator(".honest-text")).toHaveCount(0);
+  send();
+  await expect(page.locator(".honest-text")).toBeFocused();
+  expect(bad).toEqual([]);
+});
+
 test("a tap on the brain picture looks the claim up too", async ({ page }) => {
   await page.goto("/");
   const canvas = page.locator(".hero-brain canvas"), before = await canvas.evaluate((c) => (c as HTMLCanvasElement).toDataURL());
@@ -119,6 +131,8 @@ test("coming back to the front page shows the claim unfixed again", async ({ pag
 
 test("a pasted sentence is looked up and nothing leaves the browser", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
+  // The page's own pictures load as they come near the screen, so load them all before listening.
+  await page.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = "eager"; return i.decode(); })));
   const sent: string[] = []; page.on("request", (r) => sent.push(r.url()));
   await page.getByLabel(/Paste a sentence/).fill("The amygdala lit up, so the voters were afraid of the candidate.");
   await page.getByRole("button", { name: "Look it up" }).click();
