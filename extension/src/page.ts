@@ -51,7 +51,7 @@ function run() {
   let side: "up" | "down" | null = null, note: HTMLElement | null = null, range: Range | null = null, last = "", timer = 0, held = false;
 
   function block(p: Pair) {
-    const text = el("p"), row = el("div", "row"), copy = el("button", "", "Copy");
+    const text = el("p"), row = el("div", "row"), copy = el("button", "copy", "Copy");
     text.append(`${p.fair.lead} `, el("strong", "", p.fair.rest), ` ${p.fair.end}`);
     copy.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(fairText(p)); copy.textContent = "Copied"; }
@@ -80,6 +80,7 @@ function run() {
         }
         return p;
       };
+      note?.querySelector(".end .copy")?.remove();
       body.replaceChildren(line("area", "Part of the brain"), ...(got.area === null || ask === "area" ? [] : [line("topic", "Feeling or ability")]));
       if (ask) body.append(...question(ask, ask === "area" ? r.areas : feelings(r.text, got.area ?? null), change ? "" : ask === "area" ? whyArea(r) : whyTopic(r), ask === "area" ? got.area : got.topic, (id) => { got[ask] = id; change = null; show(true); }));
       else if (got.area) {
@@ -104,13 +105,22 @@ function run() {
     fill(order.slice(0, QUICK));
     all.addEventListener("click", () => {
       const label = el("label", "", `Search the ${order.length} I have counts for`), box = el("input") as HTMLInputElement;
-      box.type = "search"; label.append(box);
+      box.type = "search"; box.autocomplete = "off"; box.spellcheck = false; box.setAttribute("writingsuggestions", "false"); label.append(box);
       box.addEventListener("input", () => fill(search(kind, box.value, order)));
       list.classList.add("all"); list.before(label); all.replaceWith(none); fill(order); place(); box.focus({ preventScroll: true });
     });
     none.addEventListener("click", () => pick(null));
     row.append(all);
     return [el("h2", "", kind === "area" ? "Which part of the brain?" : "Which feeling or ability?"), ...(why ? [el("p", "why", why)] : []), list, row];
+  }
+
+  /** When the note is too short for its text, the text scrolls under the Hide row. Copy moves into that row, so it is never covered. */
+  function keepCopy() {
+    const copy = note!.querySelector<HTMLElement>(".row:not(.end) .copy");
+    if (!copy || note!.scrollHeight <= note!.clientHeight + 1) return;
+    const focused = (note!.getRootNode() as ShadowRoot).activeElement === copy;
+    note!.querySelector(".end")?.prepend(copy);
+    if (focused) copy.focus({ preventScroll: true }); // moving a button drops the keyboard's place
   }
 
   /** Beside the paragraph when there is room, so it covers none of it. Else under the selection, or above it when there is no room below. */
@@ -125,6 +135,7 @@ function run() {
     if (box && box.right >= r.right - 1 && vw - box.right >= width + 28) {
       note.style.left = `${scrollX + box.right + 16}px`;
       note.style.top = `${scrollY + Math.max(12, Math.min(r.top, innerHeight - 76 - tall))}px`;
+      keepCopy();
       return;
     }
     // The side with more room, and never taller than that room, so Hide stays on the screen.
@@ -133,7 +144,8 @@ function run() {
     side ??= below < tall && above > below ? "up" : "down";
     const up = side === "up", high = Math.min(tall, Math.max(180, up ? above : below));
     note.style.maxHeight = `${high}px`;
-    note.style.top = `${scrollY + (up ? r.top - high - 8 : r.bottom + 8)}px`;
+    keepCopy();
+    note.style.top = `${scrollY + (up ? r.top - note.offsetHeight - 8 : r.bottom + 8)}px`;
   }
 
   function hide() { note?.remove(); note = null; range = null; side = null; }
@@ -176,17 +188,20 @@ function run() {
     if (!held) timer = window.setTimeout(look, 300);
   };
   const down = () => { held = true; }, up = () => { held = false; soon(); };
-  const on: [EventTarget, string, () => void][] = [[document, "selectionchange", soon], [window, "pointerdown", down], [window, "pointerup", up], [window, "pointercancel", up], [window, "resize", place]];
+  const on: [EventTarget, string, (e: Event) => void][] = [[document, "selectionchange", soon], [window, "pointerdown", down], [window, "pointerup", up], [window, "pointercancel", up], [window, "resize", place], [window, "pagehide", (e) => { if (e.isTrusted) clear(); }], [window, "click", (e) => { if (e.isTrusted && e.composedPath()[0] === stop) clear(); }]];
+  // Clear is heard here, not on its button, because some sites stop clicks on their way down the page.
+  // Leaving the page turns it off, so coming back with the Back button needs a new click.
+  // Only real events count: a page could fake one to turn it off unseen, and the next click on the icon would turn it on.
   for (const [t, k, f] of on) t.addEventListener(k, f, true);
   const clear = () => {
     clearTimeout(timer); host.remove();
     for (const [t, k, f] of on) t.removeEventListener(k, f, true);
     delete w.__bta;
   };
-  stop.addEventListener("click", clear);
   w.__bta = { clear };
   // A sentence selected before the click is looked up right away.
   look();
 }
 
-if (w.__bta) w.__bta.clear(); else run();
+// A page can have an element or a frame with this name. Only our own mark counts.
+if (Object.hasOwn(w, "__bta") && typeof w.__bta?.clear === "function") w.__bta.clear(); else run();

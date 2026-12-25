@@ -8,7 +8,7 @@ export function sentences(text: string): { text: string; start: number }[] {
     if (s.trim()) out.push({ text: s.trim(), start: from + lead });
     from = to;
   };
-  for (const m of text.matchAll(/[.!?…]+["”’)\]]*(?=\s)|\n+/g)) {
+  for (const m of text.matchAll(/(?<![.!?…])[.!?…]+["”’)\]]*(?=\s)|\n+/g)) {
     const end = m.index + m[0].length;
     if (m[0] === "." && ABBR.test(text.slice(from, end))) continue;
     push(end);

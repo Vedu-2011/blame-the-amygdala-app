@@ -57,7 +57,8 @@ export function Paste() {
       </div>
       <form onSubmit={(e) => { e.preventDefault(); run(text); }}>
         <label htmlFor="claim">Paste a sentence, or a whole article, about the brain</label>
-        <textarea ref={box} id="claim" rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder="The amygdala lit up, so…" aria-describedby="private" />
+        {/* Off, so the browser keeps no copy for a reload and sends nothing to an online spell checker. */}
+        <textarea ref={box} id="claim" rows={4} autoComplete="off" spellCheck={false} {...{ writingsuggestions: "false" }} value={text} onChange={(e) => setText(e.target.value)} placeholder="The amygdala lit up, so…" aria-describedby="private" />
         <div className="row"><button className="btn big" type="submit">Look it up</button><p aria-live="polite">{empty && "Paste a sentence first."}</p></div>
       </form>
       <div className="tries" role="group" aria-labelledby="tries-h">

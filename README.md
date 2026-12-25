@@ -13,7 +13,7 @@ It doesn't say whether your sentence is right. I tried automatic flags, most wer
 - **Chrome extension:** click it, then select a sentence about the brain. A note shows what it read, asks if it isn't sure, then shows the counts and the fair sentence. It marks nothing by itself.
 - **/method:** how it counts, how it looks up a sentence, the flags I took out, the test results, and the limits.
 
-No language model, no API key, no account. What you paste stays in your browser.
+No language model, no API key, no account. What you paste stays in your browser. The privacy page (`/privacy/`) says what the host sees and what the extension reads.
 
 ## Results
 
@@ -90,7 +90,7 @@ npm ci
 npx playwright install chromium   # a test browser, which also draws the extension's icons
 npm run ext                       # builds the extension and its zip
 npm run build                     # writes the site to out/
-npm start                         # http://localhost:3180
+npm start                         # http://127.0.0.1:3180
 ```
 
 `npm start` keeps running, so open a second terminal in the same folder for the tests:

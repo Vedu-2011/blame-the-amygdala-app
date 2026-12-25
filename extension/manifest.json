@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Blame the Amygdala",
   "version": "1.1.0",
-  "description": "Select a sentence about the brain and see what published brain-scan studies of that area mention. Nothing leaves your device.",
+  "description": "Select a sentence about the brain and see what published brain-scan studies of that area mention. It sends and saves nothing.",
   "permissions": ["activeTab", "scripting"],
   "background": { "service_worker": "background.js" },
   "action": { "default_title": "Look up a brain sentence on this page", "default_icon": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" } },

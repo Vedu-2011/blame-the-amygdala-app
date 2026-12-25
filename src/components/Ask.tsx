@@ -75,7 +75,7 @@ function Choose({ kind, order, why, now, pick, head }: { kind: Kind; order: stri
       {all && (
         <div className="find">
           <label htmlFor={id}>Search the {order.length} {things} I have counts for</label>
-          <input ref={box} id={id} type="search" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input ref={box} id={id} type="search" autoComplete="off" spellCheck={false} {...{ writingsuggestions: "false" }} value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
       )}
       {list.length ? <ul className={all ? "choices all" : "choices"} aria-labelledby={`${id}h`}>{list.map(button)}</ul> : <p className="why">I don’t have counts for “{q.trim()}”.</p>}

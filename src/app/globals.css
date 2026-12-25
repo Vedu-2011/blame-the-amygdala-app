@@ -209,6 +209,8 @@ section.game { position: relative; background: var(--night); color: var(--light)
 .chances li { display: grid; grid-template-columns: 7.2em 1fr 3em; gap: 10px; align-items: center; } .chances span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .chances i { height: 14px; border-radius: 3px; background: var(--night-2); overflow: hidden; } .chances b { display: block; height: 100%; background: var(--field); transform-origin: 0 50%; }
 .chances .is-true { color: #ffd640; } .chances .is-true b { background: #ffd640; }
+/* Tablets: the brain and the words share the width, so neither covers the other. */
+@media (min-width: 761px) and (max-width: 1160px) { .game { --brain: min(42vw, (100svh - 130px) * .816); } .game-brain { width: var(--brain); } .game-words { max-width: min(560px, 100% - var(--brain) - 24px); } }
 @media (max-width: 760px) { section.game { align-items: start; padding-top: 78px; } .game-brain { position: relative; right: auto; top: 0; translate: none; margin: auto; width: min(100%, 38svh * .816); } .game .btn { min-height: 48px; } }
 
 /* Extension */

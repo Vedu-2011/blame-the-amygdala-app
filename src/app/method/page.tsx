@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { tags } from "@/lib/site";
 import Link from "next/link";
 import { counts, halves } from "@/lib/counts";
 import { Brain } from "@/components/Brain";
@@ -8,7 +8,7 @@ import readerResults from "@/data/reader-results.json";
 import lookupResults from "@/data/lookup-results.json";
 import askResults from "@/data/ask-results.json";
 
-export const metadata: Metadata = { title: "Method", description: "Why one brain area can’t name a feeling, how the counts, the sentence lookup and the model work, and where they fail." };
+export const metadata = tags("/method/", "Why one brain area can’t name a feeling, how the counts, the sentence lookup and the model work, and where they fail.", "Method");
 
 const test = readerResults as unknown as { sealed: { right: number; total: number; baseline: number; strong: number; caught: number; wrong_flags: number } };
 const real = readerResults.real_text;

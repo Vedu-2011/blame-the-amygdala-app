@@ -295,6 +295,84 @@ test("the extension page's button shows a note for a selected sentence, then the
   expect(bad).toEqual([]);
 });
 
+test("on a small phone, Copy and Hide are both in sight in the extension note", async ({ page }) => {
+  for (const height of [812, 667, 553]) {
+    await page.setViewportSize({ width: 375, height });
+    await page.goto("/extension/", { waitUntil: "networkidle" });
+    for (const says of ["nucleus accumbens", "% mention anxiety"]) {
+      await page.getByRole("button", { name: "Try it on this page" }).click();
+      const note = page.locator(".note");
+      await expect(note).toContainText(says);
+      // What a finger would hit at the middle of each button is that button, not something lying over it.
+      for (const name of ["Copy", "Hide"])
+        await expect.poll(() => note.getByRole("button", { name, exact: true }).evaluate((b) => { const r = b.getBoundingClientRect(); return (b.getRootNode() as ShadowRoot).elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === b; }), { message: `${name} at ${height}` }).toBe(true);
+    }
+    // Back to a question: there is nothing to copy. Back to the counts: one Copy, not two.
+    const note = page.locator(".note");
+    await note.getByRole("button", { name: "Change the feeling or ability" }).click();
+    await expect(note.getByRole("button", { name: "Copy", exact: true })).toHaveCount(0);
+    await note.getByRole("button", { name: "Keep it" }).click();
+    await expect(note.getByRole("button", { name: "Copy", exact: true })).toHaveCount(1);
+  }
+  // A window that gets shorter moves Copy down beside Hide. A keyboard user on Copy stays on it.
+  await page.setViewportSize({ width: 1000, height: 1000 });
+  await page.goto("/extension/", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Try it on this page" }).click();
+  const copy = page.locator(".note").getByRole("button", { name: "Copy", exact: true });
+  await copy.focus();
+  await expect(page.locator(".note .end .copy")).toHaveCount(0);
+  await page.setViewportSize({ width: 1000, height: 480 });
+  await expect(page.locator(".note .end .copy")).toHaveCount(1);
+  await expect(copy).toBeFocused();
+});
+
+test("guess the study: the brain never covers the words on a tablet", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/guess/");
+  const over = () => page.evaluate(() => {
+    const c = document.querySelector(".game-brain")!.getBoundingClientRect(), r = document.createRange(), w = document.createTreeWalker(document.querySelector(".game-words")!, NodeFilter.SHOW_TEXT);
+    const boxes = [...document.querySelectorAll(".picks button, .chances i")].map((e) => e.getBoundingClientRect());
+    while (w.nextNode()) { r.selectNodeContents(w.currentNode); boxes.push(...r.getClientRects()); }
+    // Headings are set tight, so a line's box may reach a few pixels past its letters.
+    return boxes.filter((q) => Math.min(q.right, c.right) - Math.max(q.left, c.left) > 0 && Math.min(q.bottom, c.bottom) - Math.max(q.top, c.top) > 6).length;
+  });
+  const sizes = [[700, 1000], [761, 1000], [768, 1024], [820, 1180], [912, 1368], [1024, 768], [1024, 1366], [1100, 900], [1160, 900], [1161, 900]];
+  for (const step of ["question", "answer"]) {
+    if (step === "answer") await page.getByRole("button", { name: "Fear", exact: true }).click();
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      expect(await over(), `${step} at ${width}`).toBe(0);
+      await noSideways(page);
+    }
+  }
+});
+
+test("guess the study: a whole lap of the 80 studies, and the page still answers", async ({ page }) => {
+  test.setTimeout(90000);
+  const bad = watch(page);
+  await page.goto("/guess/");
+  await expect(page.locator(".picks button").first()).toBeEnabled();
+  // Everything happens inside the page, so a step that never ends or keeps getting slower shows up here.
+  const run = await page.evaluate(async () => {
+    const frame = () => new Promise(requestAnimationFrame), left: string[] = [];
+    let worst = 0;
+    const press = async (sel: string, then: string) => {
+      const t = performance.now(); (document.querySelector(sel) as HTMLButtonElement).click();
+      for (let i = 0; i < 60 && !document.querySelector(then); i++) await frame();
+      worst = Math.max(worst, performance.now() - t);
+      if (!document.querySelector(then)) left.push(sel);
+    };
+    for (let i = 0; i < 81; i++) { await press(`.picks button:nth-child(${(i % 8) + 1})`, ".game .btn"); await press(".game .btn", ".picks button:not(:disabled)"); }
+    return { left, worst, canvases: document.querySelectorAll("canvas").length };
+  });
+  expect(run.left).toEqual([]);
+  expect(run.canvases).toBe(1);
+  expect(run.worst).toBeLessThan(1000);
+  await page.locator(".picks button").first().click();
+  await expect(page.locator(".game-words")).toContainText("out of 82");
+  expect(bad).toEqual([]);
+});
+
 test("guess the study: you, then the model, then the next one", async ({ page }) => {
   const bad = watch(page);
   await page.goto("/guess/");
@@ -313,7 +391,7 @@ test("guess the study: you, then the model, then the next one", async ({ page })
   expect(bad).toEqual([]);
 });
 
-for (const path of ["/", "/guess/", "/method/", "/extension/"])
+for (const path of ["/", "/guess/", "/method/", "/extension/", "/privacy/"])
   test(`${path} has no axe problems and no sideways scroll`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const bad = watch(page);

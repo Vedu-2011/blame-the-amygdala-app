@@ -1,5 +1,5 @@
 import { defineConfig } from "@playwright/test";
-const url = `http://localhost:${process.env.PORT ?? 3180}`;
+const url = `http://127.0.0.1:${process.env.PORT ?? 3180}`;
 export default defineConfig({
   testDir: "tests/e2e", timeout: 30000, workers: 3, fullyParallel: true, reporter: "line",
   use: { baseURL: process.env.BASE_URL ?? url },

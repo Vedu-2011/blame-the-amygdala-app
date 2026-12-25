@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import { tags } from "@/lib/site";
 import { RunHere } from "@/components/RunHere";
-export const metadata: Metadata = { title: "Chrome extension", description: "Select a sentence about the brain in any article, and see what published studies of that area mention." };
+export const metadata = tags("/extension/", "Select a sentence about the brain in any article, and see what published studies of that area mention.", "Chrome extension");
 
 export default function Extension() {
   return (
@@ -44,7 +44,7 @@ export default function Extension() {
           <li>Press Load unpacked and pick the unzipped folder.</li>
           <li>Open an article, click the struck-out A in the toolbar, and select a sentence.</li>
         </ol>
-        <p className="why">It reads only the text you select, only after you click it, and only on your device. It marks nothing by itself and doesn’t judge the sentence. It asks for no access to your history or your other tabs, and it sends nothing anywhere. Click again to turn it off.</p>
+        <p className="why">It reads only selected text, only after you click it, and only on your device. It marks nothing by itself and doesn’t judge the sentence. It asks for no access to your history or your other tabs, and it sends nothing anywhere. Click again to turn it off.</p>
         </div>
       </section>
     </>

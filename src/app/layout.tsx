@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/epilogue/wght.css";
-import "@fontsource-variable/literata/wght.css";
-import "@fontsource-variable/literata/wght-italic.css";
+import Link from "next/link";
+import "./fonts.css";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 
@@ -22,6 +21,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
           <p className="foot-name">Blame the Amygdala</p>
           <p>About published, group-level studies. Not health advice, and not a test of anyone’s brain.</p>
           <p>Study data: <a href="https://github.com/neuroquery/neuroquery_data">NeuroQuery</a>, by Jérôme Dockès and colleagues. They did not review this site.</p>
+          <p><Link href="/privacy/" prefetch={false}>Privacy</Link></p>
         </footer>
       </body>
     </html>

@@ -7,8 +7,11 @@ import { Reveal } from "@/components/Reveal";
 import { counts, halves } from "@/lib/counts";
 import type { P3 } from "@/lib/model";
 import { EXAMPLE } from "@/lib/example";
+import { tags } from "@/lib/site";
 import { place } from "@/lib/view";
 import pack from "../../public/data/studies.json";
+
+export const metadata = tags("/", "A brain area lit up, so someone felt something? See what published brain-scan studies with a result there really mention.");
 
 const num = (n: number) => n.toLocaleString("en-US");
 /** The first study in the guessing game. */

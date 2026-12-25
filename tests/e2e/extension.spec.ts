@@ -11,11 +11,11 @@ async function open(viewport: { width: number; height: number } | null) {
   const m = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
   expect(m.permissions).toEqual(["activeTab", "scripting"]);
   expect(m.host_permissions).toBeUndefined();
-  const ctx = await chromium.launchPersistentContext("", { ...browser, headless: true, viewport, args: [`--disable-extensions-except=${dir}`, `--load-extension=${dir}`, "--enable-unsafe-extension-debugging", "--mute-audio"] });
+  const ctx = await chromium.launchPersistentContext("", { ...browser, headless: true, viewport, ignoreDefaultArgs: ["--disable-back-forward-cache"], args: [`--disable-extensions-except=${dir}`, `--load-extension=${dir}`, "--enable-unsafe-extension-debugging", "--mute-audio"] });
   const sw = ctx.serviceWorkers()[0] ?? (await ctx.waitForEvent("serviceworker"));
   const id = new URL(sw.url()).host;
   const page = await ctx.newPage();
-  await page.goto(`${process.env.BASE_URL ?? `http://localhost:${process.env.PORT ?? 3180}`}/extension/`, { waitUntil: "networkidle" });
+  await page.goto(`${process.env.BASE_URL ?? `http://127.0.0.1:${process.env.PORT ?? 3180}`}/extension/`, { waitUntil: "networkidle" });
   const before = await page.locator(".sample").innerHTML();
   const asked: string[] = [];
   page.on("request", (r) => asked.push(r.url()));
@@ -96,10 +96,101 @@ test("says so when a spot has no count, and asks only for the area when a nickna
   await select(1);
   // The note before this one has a "Nucleus accumbens" button too, so wait for the new one.
   await expect(note).toContainText("“Reward center” is a nickname");
+  // The whole list has a search box. The browser is told to keep nothing typed there, and to send it to no spell checker.
+  await note.getByRole("button", { name: /show all/ }).click();
+  await expect(note.locator("input")).toHaveAttribute("autocomplete", "off");
+  await expect(note.locator("input")).toHaveAttribute("spellcheck", "false");
+  await expect(note.locator("input")).toHaveAttribute("writingsuggestions", "false");
   await note.getByRole("button", { name: "Nucleus accumbens" }).click();
   await expect(note).toContainText("% mention reward");
   await line2.evaluate((e, h) => { e.innerHTML = h; }, was);
   expect(await page.locator(".sample").innerHTML()).toBe(before);
   expect(asked).toEqual([]);
+  await ctx.close();
+});
+
+test("leaving the page turns it off, so Back needs a new click, and a page can't block it with something of the same name", async ({ viewport }) => {
+  const { ctx, page, click, note, select } = await open(viewport);
+  await click();
+  await select(0);
+  await expect(note).toBeVisible();
+  // A full load, not a link inside the site: the browser keeps the old page alive and brings it back.
+  await page.evaluate(() => { (window as { kept?: number }).kept = 1; location.href = "/privacy/?away"; });
+  await expect(page).toHaveURL(/away/);
+  // Not page.goBack(): it waits for a load, and a page that was kept alive doesn't load again.
+  await page.evaluate(() => { setTimeout(() => history.back(), 50); });
+  await expect(page).toHaveURL(/\/extension\/$/);
+  await expect.poll(() => page.evaluate(() => (window as { kept?: number }).kept).catch(() => 0)).toBe(1);
+  await expect(page.locator("#blame-the-amygdala .bar")).toHaveCount(0);
+  await select(1);
+  await page.waitForTimeout(900);
+  await expect(note).toHaveCount(0);
+  await page.evaluate(() => { const e = document.createElement("form"); e.id = "__bta"; document.body.append(e); });
+  await click();
+  await expect(note).toBeVisible();
+  // A frame from another site with that name can't even be looked at.
+  await click();
+  await expect(page.locator("#blame-the-amygdala")).toHaveCount(0);
+  await page.evaluate(() => { document.getElementById("__bta")!.remove(); const f = document.createElement("iframe"); f.name = "__bta"; f.src = "data:text/html,x"; document.body.append(f); });
+  await page.waitForTimeout(300);
+  await select(0);
+  await click();
+  await expect(note).toBeVisible();
+  await ctx.close();
+});
+
+test("the try-it note goes away when you move to another page of the site", async ({ page }) => {
+  await page.goto("/extension/", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Try it on this page" }).click();
+  await expect(page.locator(".note")).toBeVisible();
+  await page.getByRole("link", { name: "Method" }).click();
+  await expect(page).toHaveURL(/method/);
+  await expect(page.locator("#blame-the-amygdala .bar")).toHaveCount(0);
+  await page.goBack();
+  await page.getByRole("button", { name: "Try it on this page" }).click();
+  await expect(page.locator(".note")).toBeVisible();
+});
+
+test("the try-it note stays away when you leave before its script has loaded", async ({ page }) => {
+  let send = () => {}; const held = new Promise<void>((r) => (send = r));
+  await page.route("**/extension-page.js", async (r) => { await held; await r.continue(); });
+  await page.goto("/extension/", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Try it on this page" }).click();
+  await page.getByRole("link", { name: "Method" }).click();
+  await expect(page).toHaveURL(/method/);
+  const came = page.waitForResponse(/extension-page\.js/);
+  send(); await (await came).finished();
+  await page.waitForTimeout(500);
+  await expect(page.locator("#blame-the-amygdala")).toHaveCount(0);
+});
+
+test("Clear works on a site that blocks clicks, and the icon stops it on a site that blocks every press", async ({ viewport }) => {
+  const { ctx, page, click, note, select } = await open(viewport);
+  const ours = page.locator("#blame-the-amygdala"), hold = () => page.evaluate(() => { (window as any).was = document.getElementById("blame-the-amygdala"); });
+  // Gone from the page, and what was removed reads nothing more either.
+  const off = async () => {
+    await expect(ours).toHaveCount(0);
+    const inside = () => page.evaluate(() => (window as any).was.shadowRoot.innerHTML as string), before = await inside();
+    await select(1); await page.waitForTimeout(900);
+    expect(await inside()).toBe(before);
+    await expect(ours).toHaveCount(0);
+  };
+  await page.evaluate(() => document.addEventListener("click", (e) => e.stopPropagation(), true));
+  await click();
+  await select(0);
+  await expect(note).toBeVisible();
+  // A page can't turn it off unseen with a made-up event, or the next click on the icon would turn it on.
+  await page.evaluate(() => { dispatchEvent(new Event("pagehide")); document.getElementById("blame-the-amygdala")!.shadowRoot!.querySelector<HTMLElement>(".bar button")!.click(); });
+  await expect(note).toBeVisible();
+  await hold();
+  await page.locator(".bar button", { hasText: "Clear" }).click();
+  await off();
+  await page.evaluate(() => { for (const k of ["click", "pagehide", "pointerdown", "pointerup"]) window.addEventListener(k, (e) => e.stopImmediatePropagation(), true); });
+  await select(0);
+  await click();
+  await expect(note).toBeVisible();
+  await hold();
+  await click();
+  await off();
   await ctx.close();
 });

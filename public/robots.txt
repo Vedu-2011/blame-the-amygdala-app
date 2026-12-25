@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blame-the-amygdala.vercel.app/sitemap.xml
